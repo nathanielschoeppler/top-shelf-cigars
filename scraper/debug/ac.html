@@ -129,7 +129,7 @@ var BCData = {};
        const decoder = new TextDecoder();
        return decoder.decode(bytes);
     }
-    window.bodl = JSON.parse(decodeBase64("eyJzZXNzaW9uIjp7ImlkIjoiMGNlNzA3OWQtZDExMS00ZWY1LWIwY2ItMTkyYmE0ZTM5NmNiIiwiZmlyc3RfdG91Y2hfdGltZXN0YW1wIjoiMjAyNi0xMi0xMFQyMjo0ODo0MiIsImZpcnN0X3RvdWNoX3JlZmVycmFsX3VybCI6IiIsImZpcnN0X3RvdWNoX3JlcXVlc3RfdXJsIjoiaHR0cHM6Ly9hdGxhbnRpY2NpZ2FyLmNvbS9jaWdhcnMvYWxsLWNpZ2Fycy8ifSwic2hvcHBlciI6eyJ2aXNpdG9yX2lkIjoiIiwiY3VzdG9tZXJfaWQiOm51bGwsImVtYWlsIjpudWxsLCJmaXJzdF9uYW1lIjpudWxsLCJsYXN0X25hbWUiOm51bGx9LCJkYXRhX2NvbnNlbnQiOnsiZnVuY3Rpb25hbCI6dHJ1ZSwiYW5hbHl0aWNzIjp0cnVlLCJhZHZlcnRpc2luZyI6dHJ1ZX0sImV2ZW50cyI6W3siYm9kbF92MV9wcm9kdWN0X2NhdGVnb3J5X3ZpZXdlZCI6eyJldmVudF9pZCI6ImI1ZjM4ODBlLTQzZTktNGVmMC04ZTlkLTU5N2VlODU0NWJlOCIsImNoYW5uZWxfaWQiOjEsImNhdGVnb3J5X2lkIjozODAsImNhdGVnb3J5X25hbWUiOiJBbGwgQ2lnYXJzIiwibGluZV9pdGVtcyI6W3sicHJvZHVjdF9pZCI6IjQ1OTU3Iiwic2t1IjpudWxsLCJ2YXJpYW50X2lkIjpudWxsLCJwcm9kdWN0X25hbWUiOiJNZWVyYXBmZWwgRXJuZXN0IERvdWJsZSBSb2J1c3RvICg1LTMvNHg1MikiLCJnaWZ0X2NlcnRpZmljYXRlX2lkIjpudWxsLCJnaWZ0X2NlcnRpZmljYXRlX25hbWUiOm51bGwsImdpZnRfY2VydGlmaWNhdGVfdGhlbWUiOm51bGwsInB1cmNoYXNlX3ByaWNlIjo5NzAuMCwic2FsZV9wcmljZSI6OTcwLjAsImJhc2VfcHJpY2UiOm51bGwsInJldGFpbF9wcmljZSI6bnVsbCwicXVhbnRpdHkiOm51bGwsImRpc2NvdW50IjpudWxsLCJjb3Vwb25fYW1vdW50IjpudWxsLCJpbmRleCI6MCwiYnJhbmRfbmFtZSI6Ik1lZXJhcGZlbCBFcm5lc3QiLCJjYXRlZ29yeV9uYW1lcyI6WyJBbGwgQ2lnYXJzIl0sImN1cnJlbmN5IjoiVVNEIn0seyJwcm9kdWN0X2lkIjoiNDU5NTAiLCJza3UiOm51bGwsInZhcmlhbnRfaWQiOm51bGwsInByb2R1Y3RfbmFtZSI6Ik1lZXJhcGZlbCBNZWlyIERvdWJsZSBSb2J1c3RvICg1LTMvNHg1MikiLCJnaWZ0X2NlcnRpZmljYXRlX2lkIjpudWxsLCJnaWZ0X2NlcnRpZmljYXRlX25hbWUiOm51bGwsImdpZnRfY2VydGlmaWNhdGVfdGhlbWUiOm51bGwsInB1cmNoYXNlX3ByaWNlIjo5NzAuMCwic2FsZV9wcmljZSI6OTcwLjAsImJhc2VfcHJpY2UiOm51bGwsInJldGFpbF9wcmljZSI6bnVsbCwicXVhbnRpdHkiOm51bGwsImRpc2NvdW50IjpudWxsLCJjb3Vwb25fYW1vdW50IjpudWxsLCJpbmRleCI6MSwiYnJhbmRfbmFtZSI6Ik1lZXJhcGZlbCBNZWlyIiwiY2F0ZWdvcnlfbmFtZXMiOlsiQWxsIENpZ2FycyJdLCJjdXJyZW5jeSI6IlVTRCJ9LHsicHJvZHVjdF9pZCI6IjM3MjYwIiwic2t1IjpudWxsLCJ2YXJpYW50X2lkIjpudWxsLCJwcm9kdWN0X25hbWUiOiJMYSBGbG9yIERvbWluaWNhbmEgTGlnZXJvIEwtR3JhbnUiLCJnaWZ0X2NlcnRpZmljYXRlX2lkIjpudWxsLCJnaWZ0X2NlcnRpZmljYXRlX25hbWUiOm51bGwsImdpZnRfY2VydGlmaWNhdGVfdGhlbWUiOm51bGwsInB1cmNoYXNlX3ByaWNlIjoxMDcxLjAsInNhbGVfcHJpY2UiOjEwNzEuMCwiYmFzZV9wcmljZSI6bnVsbCwicmV0YWlsX3ByaWNlIjoxMTkwLjAsInF1YW50aXR5IjowLCJkaXNjb3VudCI6MTE5LjAsImNvdXBvbl9hbW91bnQiOm51bGwsImluZGV4IjoyLCJicmFuZF9uYW1lIjoiTGEgRmxvciBEb21pbmljYW5hIExpZ2VybyIsImNhdGVnb3J5X25hbWVzIjpbIkFsbCBDaWdhcnMiXSwiY3VycmVuY3kiOiJVU0QifSx7InByb2R1Y3RfaWQiOiI0MzgzMiIsInNrdSI6bnVsbCwidmFyaWFudF9pZCI6bnVsbCwicHJvZHVjdF9uYW1lIjoiQnlyb24gMjFzdCBDZW50dXJ5IEVsZWdhbnRlcyAoNi0xLzh4NTUpIiwiZ2lmdF9jZXJ0aWZpY2F0ZV9pZCI6bnVsbCwiZ2lmdF9jZXJ0aWZpY2F0ZV9uYW1lIjpudWxsLCJnaWZ0X2NlcnRpZmljYXRlX3RoZW1lIjpudWxsLCJwdXJjaGFzZV9wcmljZSI6MTEzNy40NSwic2FsZV9wcmljZSI6MTEzNy40NSwiYmFzZV9wcmljZSI6bnVsbCwicmV0YWlsX3ByaWNlIjoxMTM3LjUsInF1YW50aXR5IjowLCJkaXNjb3VudCI6MC4wNSwiY291cG9uX2Ftb3VudCI6bnVsbCwiaW5kZXgiOjMsImJyYW5kX25hbWUiOiJCeXJvbiAyMXN0IENlbnR1cnkiLCJjYXRlZ29yeV9uYW1lcyI6WyJBbGwgQ2lnYXJzIl0sImN1cnJlbmN5IjoiVVNEIn0seyJwcm9kdWN0X2lkIjoiNDE5MTIiLCJza3UiOm51bGwsInZhcmlhbnRfaWQiOm51bGwsInByb2R1Y3RfbmFtZSI6IkF0YWJleVx0Uml0b3MgKDYgMS84eDU1KSIsImdpZnRfY2VydGlmaWNhdGVfaWQiOm51bGwsImdpZnRfY2VydGlmaWNhdGVfbmFtZSI6bnVsbCwiZ2lmdF9jZXJ0aWZpY2F0ZV90aGVtZSI6bnVsbCwicHVyY2hhc2VfcHJpY2UiOjExMzcuNDUsInNhbGVfcHJpY2UiOjExMzcuNDUsImJhc2VfcHJpY2UiOm51bGwsInJldGFpbF9wcmljZSI6MTEzNy41LCJxdWFudGl0eSI6MiwiZGlzY291bnQiOjAuMDUsImNvdXBvbl9hbW91bnQiOm51bGwsImluZGV4Ijo0LCJicmFuZF9uYW1lIjoiQXRhYmV5IiwiY2F0ZWdvcnlfbmFtZXMiOlsiQWxsIENpZ2FycyJdLCJjdXJyZW5jeSI6IlVTRCJ9LHsicHJvZHVjdF9pZCI6IjQ1ODI5Iiwic2t1IjpudWxsLCJ2YXJpYW50X2lkIjpudWxsLCJwcm9kdWN0X25hbWUiOiJBdGFiZXkgU3Bpcml0dXMgKDctMS8yeDQwKSIsImdpZnRfY2VydGlmaWNhdGVfaWQiOm51bGwsImdpZnRfY2VydGlmaWNhdGVfbmFtZSI6bnVsbCwiZ2lmdF9jZXJ0aWZpY2F0ZV90aGVtZSI6bnVsbCwicHVyY2hhc2VfcHJpY2UiOjEwMzcuNDUsInNhbGVfcHJpY2UiOjEwMzcuNDUsImJhc2VfcHJpY2UiOm51bGwsInJldGFpbF9wcmljZSI6MTAzNy41LCJxdWFudGl0eSI6MywiZGlzY291bnQiOjAuMDUsImNvdXBvbl9hbW91bnQiOm51bGwsImluZGV4Ijo1LCJicmFuZF9uYW1lIjoiQXRhYmV5IiwiY2F0ZWdvcnlfbmFtZXMiOlsiQWxsIENpZ2FycyJdLCJjdXJyZW5jeSI6IlVTRCJ9LHsicHJvZHVjdF9pZCI6IjQxOTE2Iiwic2t1IjpudWxsLCJ2YXJpYW50X2lkIjpudWxsLCJwcm9kdWN0X25hbWUiOiJCeXJvbiAxOXRoIENlbnR1cnkgR3JhbmQgUG9lbWFzICg2eDU2KSIsImdpZnRfY2VydGlmaWNhdGVfaWQiOm51bGwsImdpZnRfY2VydGlmaWNhdGVfbmFtZSI6bnVsbCwiZ2lmdF9jZXJ0aWZpY2F0ZV90aGVtZSI6bnVsbCwicHVyY2hhc2VfcHJpY2UiOjExMzcuNDUsInNhbGVfcHJpY2UiOjExMzcuNDUsImJhc2VfcHJpY2UiOm51bGwsInJldGFpbF9wcmljZSI6MTEzNy41LCJxdWFudGl0eSI6MCwiZGlzY291bnQiOjAuMDUsImNvdXBvbl9hbW91bnQiOm51bGwsImluZGV4Ijo2LCJicmFuZF9uYW1lIjoiQnlyb24gMTl0aCBDZW50dXJ5IiwiY2F0ZWdvcnlfbmFtZXMiOlsiQWxsIENpZ2FycyJdLCJjdXJyZW5jeSI6IlVTRCJ9LHsicHJvZHVjdF9pZCI6IjQxOTE3Iiwic2t1IjpudWxsLCJ2YXJpYW50X2lkIjpudWxsLCJwcm9kdWN0X25hbWUiOiJCeXJvbiAyMHRoIENlbnR1cnkgSGFiYW5lcm9zICg2eDU2KSIsImdpZnRfY2VydGlmaWNhdGVfaWQiOm51bGwsImdpZnRfY2VydGlmaWNhdGVfbmFtZSI6bnVsbCwiZ2lmdF9jZXJ0aWZpY2F0ZV90aGVtZSI6bnVsbCwicHVyY2hhc2VfcHJpY2UiOjExMzcuNDUsInNhbGVfcHJpY2UiOjExMzcuNDUsImJhc2VfcHJpY2UiOm51bGwsInJldGFpbF9wcmljZSI6MTEzNy41LCJxdWFudGl0eSI6MCwiZGlzY291bnQiOjAuMDUsImNvdXBvbl9hbW91bnQiOm51bGwsImluZGV4Ijo3LCJicmFuZF9uYW1lIjoiQnlyb24gMjB0aCBDZW50dXJ5IiwiY2F0ZWdvcnlfbmFtZXMiOlsiQWxsIENpZ2FycyJdLCJjdXJyZW5jeSI6IlVTRCJ9LHsicHJvZHVjdF9pZCI6IjQ1ODA1Iiwic2t1IjpudWxsLCJ2YXJpYW50X2lkIjpudWxsLCJwcm9kdWN0X25hbWUiOiJEb24gUGVwaW4gR2FyY2lhIDIwdGggQW5uaXZlcnNhcnkgTEUgMjAyMyBUb3JvIiwiZ2lmdF9jZXJ0aWZpY2F0ZV9pZCI6bnVsbCwiZ2lmdF9jZXJ0aWZpY2F0ZV9uYW1lIjpudWxsLCJnaWZ0X2NlcnRpZmljYXRlX3RoZW1lIjpudWxsLCJwdXJjaGFzZV9wcmljZSI6NTIwLjAsInNhbGVfcHJpY2UiOjUyMC4wLCJiYXNlX3ByaWNlIjpudWxsLCJyZXRhaWxfcHJpY2UiOjgwMC4wLCJxdWFudGl0eSI6MCwiZGlzY291bnQiOjI4MC4wLCJjb3Vwb25fYW1vdW50IjpudWxsLCJpbmRleCI6OCwiYnJhbmRfbmFtZSI6IkRvbiBQZXBpbiBHYXJjaWEgMjB0aCBBbm5pdmVyc2FyeSBMRSAyMDIzIiwiY2F0ZWdvcnlfbmFtZXMiOlsiQWxsIENpZ2FycyJdLCJjdXJyZW5jeSI6IlVTRCJ9LHsicHJvZHVjdF9pZCI6IjQyNTYyIiwic2t1IjpudWxsLCJ2YXJpYW50X2lkIjpudWxsLCJwcm9kdWN0X25hbWUiOiJMYXJzIFRldGVucyBHcmFzcyBCaWcgVG9ycGVkbyAyMC1QYWNrIiwiZ2lmdF9jZXJ0aWZpY2F0ZV9pZCI6bnVsbCwiZ2lmdF9jZXJ0aWZpY2F0ZV9uYW1lIjpudWxsLCJnaWZ0X2NlcnRpZmljYXRlX3RoZW1lIjpudWxsLCJwdXJjaGFzZV9wcmljZSI6Mjg4LjAsInNhbGVfcHJpY2UiOjI4OC4wLCJiYXNlX3ByaWNlIjpudWxsLCJyZXRhaWxfcHJpY2UiOjkwMC4wLCJxdWFudGl0eSI6bnVsbCwiZGlzY291bnQiOjYxMi4wLCJjb3Vwb25fYW1vdW50IjpudWxsLCJpbmRleCI6OSwiYnJhbmRfbmFtZSI6IkxhcnMgVGV0ZW5zIiwiY2F0ZWdvcnlfbmFtZXMiOlsiQWxsIENpZ2FycyJdLCJjdXJyZW5jeSI6IlVTRCJ9LHsicHJvZHVjdF9pZCI6IjQ1MTg2Iiwic2t1IjpudWxsLCJ2YXJpYW50X2lkIjpudWxsLCJwcm9kdWN0X25hbWUiOiJBcnR1cm8gRnVlbnRlIE9wdXNYIEZvcmJpZGRlbiBFbCBCZXNvIFByb2hpYmlkbyIsImdpZnRfY2VydGlmaWNhdGVfaWQiOm51bGwsImdpZnRfY2VydGlmaWNhdGVfbmFtZSI6bnVsbCwiZ2lmdF9jZXJ0aWZpY2F0ZV90aGVtZSI6bnVsbCwicHVyY2hhc2VfcHJpY2UiOjU0Ljc2LCJzYWxlX3ByaWNlIjo1NC43NiwiYmFzZV9wcmljZSI6bnVsbCwicmV0YWlsX3ByaWNlIjpudWxsLCJxdWFudGl0eSI6MzYsImRpc2NvdW50IjpudWxsLCJjb3Vwb25fYW1vdW50IjpudWxsLCJpbmRleCI6MTAsImJyYW5kX25hbWUiOiJBcnR1cm8gRnVlbnRlIE9wdXNYIEZvcmJpZGRlbiIsImNhdGVnb3J5X25hbWVzIjpbIkFsbCBDaWdhcnMiXSwiY3VycmVuY3kiOiJVU0QifSx7InByb2R1Y3RfaWQiOiI0ODAzMSIsInNrdSI6bnVsbCwidmFyaWFudF9pZCI6bnVsbCwicHJvZHVjdF9uYW1lIjoiQXJ0dXJvIEZ1ZW50ZSBPcHVzWCBUZW1wbG8gZGUgT3JvICMxICg2LTEvOHg1MCkiLCJnaWZ0X2NlcnRpZmljYXRlX2lkIjpudWxsLCJnaWZ0X2NlcnRpZmljYXRlX25hbWUiOm51bGwsImdpZnRfY2VydGlmaWNhdGVfdGhlbWUiOm51bGwsInB1cmNoYXNlX3ByaWNlIjo1OC4wOCwic2FsZV9wcmljZSI6NTguMDgsImJhc2VfcHJpY2UiOm51bGwsInJldGFpbF9wcmljZSI6bnVsbCwicXVhbnRpdHkiOjg2LCJkaXNjb3VudCI6bnVsbCwiY291cG9uX2Ftb3VudCI6bnVsbCwiaW5kZXgiOjExLCJicmFuZF9uYW1lIjoiQXJ0dXJvIEZ1ZW50ZSBPcHVzWCBUZW1wbG8gZGUgT3JvIiwiY2F0ZWdvcnlfbmFtZXMiOlsiQWxsIENpZ2FycyJdLCJjdXJyZW5jeSI6IlVTRCJ9LHsicHJvZHVjdF9pZCI6IjQ4MDMzIiwic2t1IjpudWxsLCJ2YXJpYW50X2lkIjpudWxsLCJwcm9kdWN0X25hbWUiOiJBcnR1cm8gRnVlbnRlIE9wdXNYIFRlbXBsbyBkZSBPcm8gIzEzICg2eDU4KSIsImdpZnRfY2VydGlmaWNhdGVfaWQiOm51bGwsImdpZnRfY2VydGlmaWNhdGVfbmFtZSI6bnVsbCwiZ2lmdF9jZXJ0aWZpY2F0ZV90aGVtZSI6bnVsbCwicHVyY2hhc2VfcHJpY2UiOjYzLjk5LCJzYWxlX3ByaWNlIjo2My45OSwiYmFzZV9wcmljZSI6bnVsbCwicmV0YWlsX3ByaWNlIjpudWxsLCJxdWFudGl0eSI6MzcsImRpc2NvdW50IjpudWxsLCJjb3Vwb25fYW1vdW50IjpudWxsLCJpbmRleCI6MTIsImJyYW5kX25hbWUiOiJBcnR1cm8gRnVlbnRlIE9wdXNYIFRlbXBsbyBkZSBPcm8iLCJjYXRlZ29yeV9uYW1lcyI6WyJBbGwgQ2lnYXJzIl0sImN1cnJlbmN5IjoiVVNEIn0seyJwcm9kdWN0X2lkIjoiNDgwMzIiLCJza3UiOm51bGwsInZhcmlhbnRfaWQiOm51bGwsInByb2R1Y3RfbmFtZSI6IkFydHVybyBGdWVudGUgT3B1c1ggVGVtcGxvIGRlIE9ybyAjOCAoNi0xLzh4NTUpIiwiZ2lmdF9jZXJ0aWZpY2F0ZV9pZCI6bnVsbCwiZ2lmdF9jZXJ0aWZpY2F0ZV9uYW1lIjpudWxsLCJnaWZ0X2NlcnRpZmljYXRlX3RoZW1lIjpudWxsLCJwdXJjaGFzZV9wcmljZSI6NjMuMCwic2FsZV9wcmljZSI6NjMuMCwiYmFzZV9wcmljZSI6bnVsbCwicmV0YWlsX3ByaWNlIjpudWxsLCJxdWFudGl0eSI6NzcsImRpc2NvdW50IjpudWxsLCJjb3Vwb25fYW1vdW50IjpudWxsLCJpbmRleCI6MTMsImJyYW5kX25hbWUiOiJBcnR1cm8gRnVlbnRlIE9wdXNYIFRlbXBsbyBkZSBPcm8iLCJjYXRlZ29yeV9uYW1lcyI6WyJBbGwgQ2lnYXJzIl0sImN1cnJlbmN5IjoiVVNEIn0seyJwcm9kdWN0X2lkIjoiNDgwMjIiLCJza3UiOm51bGwsInZhcmlhbnRfaWQiOm51bGwsInByb2R1Y3RfbmFtZSI6IkFydHVybyBGdWVudGUgT3B1c1ggVG95bWFrZXIncyBWaW50YWdlIFNlcmllcyBCZWxpY29zbyBYWFggMjAxNCIsImdpZnRfY2VydGlmaWNhdGVfaWQiOm51bGwsImdpZnRfY2VydGlmaWNhdGVfbmFtZSI6bnVsbCwiZ2lmdF9jZXJ0aWZpY2F0ZV90aGVtZSI6bnVsbCwicHVyY2hhc2VfcHJpY2UiOjQ3LjI1LCJzYWxlX3ByaWNlIjo0Ny4yNSwiYmFzZV9wcmljZSI6bnVsbCwicmV0YWlsX3ByaWNlIjpudWxsLCJxdWFudGl0eSI6MTMsImRpc2NvdW50IjpudWxsLCJjb3Vwb25fYW1vdW50IjpudWxsLCJpbmRleCI6MTQsImJyYW5kX25hbWUiOiJBcnR1cm8gRnVlbnRlIE9wdXNYIFRveW1ha2VyJ3MgVmludGFnZSBTZXJpZXMiLCJjYXRlZ29yeV9uYW1lcyI6WyJBbGwgQ2lnYXJzIl0sImN1cnJlbmN5IjoiVVNEIn0seyJwcm9kdWN0X2lkIjoiNDgwMjgiLCJza3UiOm51bGwsInZhcmlhbnRfaWQiOm51bGwsInByb2R1Y3RfbmFtZSI6IkFydHVybyBGdWVudGUgT3B1c1ggVG95bWFrZXIncyBWaW50YWdlIFNlcmllcyBGb3JiaWRkZW4gT3NjdXJvIEVsIEdyYW4gUm9idXN0byAyMDIxIiwiZ2lmdF9jZXJ0aWZpY2F0ZV9pZCI6bnVsbCwiZ2lmdF9jZXJ0aWZpY2F0ZV9uYW1lIjpudWxsLCJnaWZ0X2NlcnRpZmljYXRlX3RoZW1lIjpudWxsLCJwdXJjaGFzZV9wcmljZSI6NTcuMDksInNhbGVfcHJpY2UiOjU3LjA5LCJiYXNlX3ByaWNlIjpudWxsLCJyZXRhaWxfcHJpY2UiOm51bGwsInF1YW50aXR5IjoyLCJkaXNjb3VudCI6bnVsbCwiY291cG9uX2Ftb3VudCI6bnVsbCwiaW5kZXgiOjE1LCJicmFuZF9uYW1lIjoiQXJ0dXJvIEZ1ZW50ZSBPcHVzWCBUb3ltYWtlcidzIFZpbnRhZ2UgU2VyaWVzIiwiY2F0ZWdvcnlfbmFtZXMiOlsiQWxsIENpZ2FycyJdLCJjdXJyZW5jeSI6IlVTRCJ9LHsicHJvZHVjdF9pZCI6IjQ4MDIzIiwic2t1IjpudWxsLCJ2YXJpYW50X2lkIjpudWxsLCJwcm9kdWN0X25hbWUiOiJBcnR1cm8gRnVlbnRlIE9wdXNYIFRveW1ha2VyJ3MgVmludGFnZSBTZXJpZXMgVG95bWFrZXIgMjAyMCIsImdpZnRfY2VydGlmaWNhdGVfaWQiOm51bGwsImdpZnRfY2VydGlmaWNhdGVfbmFtZSI6bnVsbCwiZ2lmdF9jZXJ0aWZpY2F0ZV90aGVtZSI6bnVsbCwicHVyY2hhc2VfcHJpY2UiOjU5LjA3LCJzYWxlX3ByaWNlIjo1OS4wNywiYmFzZV9wcmljZSI6bnVsbCwicmV0YWlsX3ByaWNlIjpudWxsLCJxdWFudGl0eSI6MTYsImRpc2NvdW50IjpudWxsLCJjb3Vwb25fYW1vdW50IjpudWxsLCJpbmRleCI6MTYsImJyYW5kX25hbWUiOiJBcnR1cm8gRnVlbnRlIE9wdXNYIFRveW1ha2VyJ3MgVmludGFnZSBTZXJpZXMiLCJjYXRlZ29yeV9uYW1lcyI6WyJBbGwgQ2lnYXJzIl0sImN1cnJlbmN5IjoiVVNEIn0seyJwcm9kdWN0X2lkIjoiMzU5NjUiLCJza3UiOm51bGwsInZhcmlhbnRfaWQiOm51bGwsInByb2R1Y3RfbmFtZSI6IkRhdmlkb2ZmIEFuaXZlcnNhcmlvIFNlcmllcyBEb3VibGUgXCJSXCIiLCJnaWZ0X2NlcnRpZmljYXRlX2lkIjpudWxsLCJnaWZ0X2NlcnRpZmljYXRlX25hbWUiOm51bGwsImdpZnRfY2VydGlmaWNhdGVfdGhlbWUiOm51bGwsInB1cmNoYXNlX3ByaWNlIjoxMTcwLjAsInNhbGVfcHJpY2UiOjExNzAuMCwiYmFzZV9wcmljZSI6bnVsbCwicmV0YWlsX3ByaWNlIjpudWxsLCJxdWFudGl0eSI6bnVsbCwiZGlzY291bnQiOm51bGwsImNvdXBvbl9hbW91bnQiOm51bGwsImluZGV4IjoxNywiYnJhbmRfbmFtZSI6IkRhdmlkb2ZmIEFuaXZlcnNhcmlvIFNlcmllcyIsImNhdGVnb3J5X25hbWVzIjpbIkFsbCBDaWdhcnMiXSwiY3VycmVuY3kiOiJVU0QifSx7InByb2R1Y3RfaWQiOiI0NTQ3NyIsInNrdSI6bnVsbCwidmFyaWFudF9pZCI6bnVsbCwicHJvZHVjdF9uYW1lIjoiTWVlcmFwZmVsIFJpY2hhcmQgRG91YmxlIFJvYnVzdG8gKDUtMy80eDUyKSIsImdpZnRfY2VydGlmaWNhdGVfaWQiOm51bGwsImdpZnRfY2VydGlmaWNhdGVfbmFtZSI6bnVsbCwiZ2lmdF9jZXJ0aWZpY2F0ZV90aGVtZSI6bnVsbCwicHVyY2hhc2VfcHJpY2UiOjk3MC4wLCJzYWxlX3ByaWNlIjo5NzAuMCwiYmFzZV9wcmljZSI6bnVsbCwicmV0YWlsX3ByaWNlIjpudWxsLCJxdWFudGl0eSI6MCwiZGlzY291bnQiOm51bGwsImNvdXBvbl9hbW91bnQiOm51bGwsImluZGV4IjoxOCwiYnJhbmRfbmFtZSI6Ik1lZXJhcGZlbCBSaWNoYXJkIiwiY2F0ZWdvcnlfbmFtZXMiOlsiQWxsIENpZ2FycyJdLCJjdXJyZW5jeSI6IlVTRCJ9LHsicHJvZHVjdF9pZCI6IjQ0MjcxIiwic2t1IjpudWxsLCJ2YXJpYW50X2lkIjpudWxsLCJwcm9kdWN0X25hbWUiOiJBcnR1cm8gRnVlbnRlIE9wdXNYIEZvcmJpZGRlbiBYIFBhc2lvbiBE4oCZYW1vciIsImdpZnRfY2VydGlmaWNhdGVfaWQiOm51bGwsImdpZnRfY2VydGlmaWNhdGVfbmFtZSI6bnVsbCwiZ2lmdF9jZXJ0aWZpY2F0ZV90aGVtZSI6bnVsbCwicHVyY2hhc2VfcHJpY2UiOjU3LjA4LCJzYWxlX3ByaWNlIjo1Ny4wOCwiYmFzZV9wcmljZSI6bnVsbCwicmV0YWlsX3ByaWNlIjpudWxsLCJxdWFudGl0eSI6MjUsImRpc2NvdW50IjpudWxsLCJjb3Vwb25fYW1vdW50IjpudWxsLCJpbmRleCI6MTksImJyYW5kX25hbWUiOiJBcnR1cm8gRnVlbnRlIE9wdXNYIEZvcmJpZGRlbiIsImNhdGVnb3J5X25hbWVzIjpbIkFsbCBDaWdhcnMiXSwiY3VycmVuY3kiOiJVU0QifSx7InByb2R1Y3RfaWQiOiIzODMxOSIsInNrdSI6bnVsbCwidmFyaWFudF9pZCI6bnVsbCwicHJvZHVjdF9uYW1lIjoiRGF2aWRvZmYgUm95YWwgU2VyaWVzIFJvYnVzdG8iLCJnaWZ0X2NlcnRpZmljYXRlX2lkIjpudWxsLCJnaWZ0X2NlcnRpZmljYXRlX25hbWUiOm51bGwsImdpZnRfY2VydGlmaWNhdGVfdGhlbWUiOm51bGwsInB1cmNoYXNlX3ByaWNlIjoxMjAwLjAsInNhbGVfcHJpY2UiOjEyMDAuMCwiYmFzZV9wcmljZSI6bnVsbCwicmV0YWlsX3ByaWNlIjpudWxsLCJxdWFudGl0eSI6MSwiZGlzY291bnQiOm51bGwsImNvdXBvbl9hbW91bnQiOm51bGwsImluZGV4IjoyMCwiYnJhbmRfbmFtZSI6IkRhdmlkb2ZmIFJveWFsIFNlcmllcyIsImNhdGVnb3J5X25hbWVzIjpbIkFsbCBDaWdhcnMiXSwiY3VycmVuY3kiOiJVU0QifSx7InByb2R1Y3RfaWQiOiI0MzkwNiIsInNrdSI6bnVsbCwidmFyaWFudF9pZCI6bnVsbCwicHJvZHVjdF9uYW1lIjoiQXJ0dXJvIEZ1ZW50ZSBPcHVzWCBPWE8gT3JvIE9zY3VybyBSb2J1c3RvIiwiZ2lmdF9jZXJ0aWZpY2F0ZV9pZCI6bnVsbCwiZ2lmdF9jZXJ0aWZpY2F0ZV9uYW1lIjpudWxsLCJnaWZ0X2NlcnRpZmljYXRlX3RoZW1lIjpudWxsLCJwdXJjaGFzZV9wcmljZSI6MzYuODUsInNhbGVfcHJpY2UiOjM2Ljg1LCJiYXNlX3ByaWNlIjpudWxsLCJyZXRhaWxfcHJpY2UiOm51bGwsInF1YW50aXR5IjoyLCJkaXNjb3VudCI6bnVsbCwiY291cG9uX2Ftb3VudCI6bnVsbCwiaW5kZXgiOjIxLCJicmFuZF9uYW1lIjoiQXJ0dXJvIEZ1ZW50ZSBPcHVzWCBPWE8gT3JvIE9zY3VybyIsImNhdGVnb3J5X25hbWVzIjpbIkFsbCBDaWdhcnMiXSwiY3VycmVuY3kiOiJVU0QifSx7InByb2R1Y3RfaWQiOiI0NzQ5MiIsInNrdSI6bnVsbCwidmFyaWFudF9pZCI6bnVsbCwicHJvZHVjdF9uYW1lIjoiQmFuZG9sZXJvIFByZW1pdW0gQnJhdm9zICg1IDEvNHg1MikiLCJnaWZ0X2NlcnRpZmljYXRlX2lkIjpudWxsLCJnaWZ0X2NlcnRpZmljYXRlX25hbWUiOm51bGwsImdpZnRfY2VydGlmaWNhdGVfdGhlbWUiOm51bGwsInB1cmNoYXNlX3ByaWNlIjo4ODcuNSwic2FsZV9wcmljZSI6ODg3LjUsImJhc2VfcHJpY2UiOm51bGwsInJldGFpbF9wcmljZSI6bnVsbCwicXVhbnRpdHkiOjAsImRpc2NvdW50IjpudWxsLCJjb3Vwb25fYW1vdW50IjpudWxsLCJpbmRleCI6MjIsImJyYW5kX25hbWUiOiJCYW5kb2xlcm8gUHJlbWl1bSIsImNhdGVnb3J5X25hbWVzIjpbIkFsbCBDaWdhcnMiXSwiY3VycmVuY3kiOiJVU0QifSx7InByb2R1Y3RfaWQiOiI0Njc5NiIsInNrdSI6bnVsbCwidmFyaWFudF9pZCI6bnVsbCwicHJvZHVjdF9uYW1lIjoiUGFkcm9uIExpbWl0ZWQgRWRpdGlvbnMgNjB0aCBBbm5pdmVyc2FyeSBQZXJmZWN0byBNYWR1cm8gKDYtMS8yeDU2KSIsImdpZnRfY2VydGlmaWNhdGVfaWQiOm51bGwsImdpZnRfY2VydGlmaWNhdGVfbmFtZSI6bnVsbCwiZ2lmdF9jZXJ0aWZpY2F0ZV90aGVtZSI6bnVsbCwicHVyY2hhc2VfcHJpY2UiOjc3LjAsInNhbGVfcHJpY2UiOjc3LjAsImJhc2VfcHJpY2UiOm51bGwsInJldGFpbF9wcmljZSI6bnVsbCwicXVhbnRpdHkiOjAsImRpc2NvdW50IjpudWxsLCJjb3Vwb25fYW1vdW50IjpudWxsLCJpbmRleCI6MjMsImJyYW5kX25hbWUiOiJQYWRyb24gTGltaXRlZCBFZGl0aW9ucyIsImNhdGVnb3J5X25hbWVzIjpbIkFsbCBDaWdhcnMiXSwiY3VycmVuY3kiOiJVU0QifV19fV19"));
+    window.bodl = JSON.parse(decodeBase64("eyJzZXNzaW9uIjp7ImlkIjoiMTk3YmJkY2YtNTQ4OS00MjRmLWFmNjUtOWMyNzQxNWE3NTZlIiwiZmlyc3RfdG91Y2hfdGltZXN0YW1wIjoiMjAyNi0xMi0xMVQxMjowMzowOSIsImZpcnN0X3RvdWNoX3JlZmVycmFsX3VybCI6IiIsImZpcnN0X3RvdWNoX3JlcXVlc3RfdXJsIjoiaHR0cHM6Ly9hdGxhbnRpY2NpZ2FyLmNvbS9jaWdhcnMvYWxsLWNpZ2Fycy8ifSwic2hvcHBlciI6eyJ2aXNpdG9yX2lkIjoiIiwiY3VzdG9tZXJfaWQiOm51bGwsImVtYWlsIjpudWxsLCJmaXJzdF9uYW1lIjpudWxsLCJsYXN0X25hbWUiOm51bGx9LCJkYXRhX2NvbnNlbnQiOnsiZnVuY3Rpb25hbCI6dHJ1ZSwiYW5hbHl0aWNzIjp0cnVlLCJhZHZlcnRpc2luZyI6dHJ1ZX0sImV2ZW50cyI6W3siYm9kbF92MV9wcm9kdWN0X2NhdGVnb3J5X3ZpZXdlZCI6eyJldmVudF9pZCI6ImU1ZjZmYjVmLWU1NmMtNDdjYi1iMDEzLWM1Yjk3ZTU2OTYwZSIsImNoYW5uZWxfaWQiOjEsImNhdGVnb3J5X2lkIjozODAsImNhdGVnb3J5X25hbWUiOiJBbGwgQ2lnYXJzIiwibGluZV9pdGVtcyI6W3sicHJvZHVjdF9pZCI6IjQ1OTU3Iiwic2t1IjpudWxsLCJ2YXJpYW50X2lkIjpudWxsLCJwcm9kdWN0X25hbWUiOiJNZWVyYXBmZWwgRXJuZXN0IERvdWJsZSBSb2J1c3RvICg1LTMvNHg1MikiLCJnaWZ0X2NlcnRpZmljYXRlX2lkIjpudWxsLCJnaWZ0X2NlcnRpZmljYXRlX25hbWUiOm51bGwsImdpZnRfY2VydGlmaWNhdGVfdGhlbWUiOm51bGwsInB1cmNoYXNlX3ByaWNlIjo5NzAuMCwic2FsZV9wcmljZSI6OTcwLjAsImJhc2VfcHJpY2UiOm51bGwsInJldGFpbF9wcmljZSI6bnVsbCwicXVhbnRpdHkiOm51bGwsImRpc2NvdW50IjpudWxsLCJjb3Vwb25fYW1vdW50IjpudWxsLCJpbmRleCI6MCwiYnJhbmRfbmFtZSI6Ik1lZXJhcGZlbCBFcm5lc3QiLCJjYXRlZ29yeV9uYW1lcyI6WyJBbGwgQ2lnYXJzIl0sImN1cnJlbmN5IjoiVVNEIn0seyJwcm9kdWN0X2lkIjoiNDU5NTAiLCJza3UiOm51bGwsInZhcmlhbnRfaWQiOm51bGwsInByb2R1Y3RfbmFtZSI6Ik1lZXJhcGZlbCBNZWlyIERvdWJsZSBSb2J1c3RvICg1LTMvNHg1MikiLCJnaWZ0X2NlcnRpZmljYXRlX2lkIjpudWxsLCJnaWZ0X2NlcnRpZmljYXRlX25hbWUiOm51bGwsImdpZnRfY2VydGlmaWNhdGVfdGhlbWUiOm51bGwsInB1cmNoYXNlX3ByaWNlIjo5NzAuMCwic2FsZV9wcmljZSI6OTcwLjAsImJhc2VfcHJpY2UiOm51bGwsInJldGFpbF9wcmljZSI6bnVsbCwicXVhbnRpdHkiOm51bGwsImRpc2NvdW50IjpudWxsLCJjb3Vwb25fYW1vdW50IjpudWxsLCJpbmRleCI6MSwiYnJhbmRfbmFtZSI6Ik1lZXJhcGZlbCBNZWlyIiwiY2F0ZWdvcnlfbmFtZXMiOlsiQWxsIENpZ2FycyJdLCJjdXJyZW5jeSI6IlVTRCJ9LHsicHJvZHVjdF9pZCI6IjM3MjYwIiwic2t1IjpudWxsLCJ2YXJpYW50X2lkIjpudWxsLCJwcm9kdWN0X25hbWUiOiJMYSBGbG9yIERvbWluaWNhbmEgTGlnZXJvIEwtR3JhbnUiLCJnaWZ0X2NlcnRpZmljYXRlX2lkIjpudWxsLCJnaWZ0X2NlcnRpZmljYXRlX25hbWUiOm51bGwsImdpZnRfY2VydGlmaWNhdGVfdGhlbWUiOm51bGwsInB1cmNoYXNlX3ByaWNlIjoxMDcxLjAsInNhbGVfcHJpY2UiOjEwNzEuMCwiYmFzZV9wcmljZSI6bnVsbCwicmV0YWlsX3ByaWNlIjoxMTkwLjAsInF1YW50aXR5IjowLCJkaXNjb3VudCI6MTE5LjAsImNvdXBvbl9hbW91bnQiOm51bGwsImluZGV4IjoyLCJicmFuZF9uYW1lIjoiTGEgRmxvciBEb21pbmljYW5hIExpZ2VybyIsImNhdGVnb3J5X25hbWVzIjpbIkFsbCBDaWdhcnMiXSwiY3VycmVuY3kiOiJVU0QifSx7InByb2R1Y3RfaWQiOiI0MzgzMiIsInNrdSI6bnVsbCwidmFyaWFudF9pZCI6bnVsbCwicHJvZHVjdF9uYW1lIjoiQnlyb24gMjFzdCBDZW50dXJ5IEVsZWdhbnRlcyAoNi0xLzh4NTUpIiwiZ2lmdF9jZXJ0aWZpY2F0ZV9pZCI6bnVsbCwiZ2lmdF9jZXJ0aWZpY2F0ZV9uYW1lIjpudWxsLCJnaWZ0X2NlcnRpZmljYXRlX3RoZW1lIjpudWxsLCJwdXJjaGFzZV9wcmljZSI6MTEzNy40NSwic2FsZV9wcmljZSI6MTEzNy40NSwiYmFzZV9wcmljZSI6bnVsbCwicmV0YWlsX3ByaWNlIjoxMTM3LjUsInF1YW50aXR5IjowLCJkaXNjb3VudCI6MC4wNSwiY291cG9uX2Ftb3VudCI6bnVsbCwiaW5kZXgiOjMsImJyYW5kX25hbWUiOiJCeXJvbiAyMXN0IENlbnR1cnkiLCJjYXRlZ29yeV9uYW1lcyI6WyJBbGwgQ2lnYXJzIl0sImN1cnJlbmN5IjoiVVNEIn0seyJwcm9kdWN0X2lkIjoiNDE5MTIiLCJza3UiOm51bGwsInZhcmlhbnRfaWQiOm51bGwsInByb2R1Y3RfbmFtZSI6IkF0YWJleVx0Uml0b3MgKDYgMS84eDU1KSIsImdpZnRfY2VydGlmaWNhdGVfaWQiOm51bGwsImdpZnRfY2VydGlmaWNhdGVfbmFtZSI6bnVsbCwiZ2lmdF9jZXJ0aWZpY2F0ZV90aGVtZSI6bnVsbCwicHVyY2hhc2VfcHJpY2UiOjExMzcuNDUsInNhbGVfcHJpY2UiOjExMzcuNDUsImJhc2VfcHJpY2UiOm51bGwsInJldGFpbF9wcmljZSI6MTEzNy41LCJxdWFudGl0eSI6MiwiZGlzY291bnQiOjAuMDUsImNvdXBvbl9hbW91bnQiOm51bGwsImluZGV4Ijo0LCJicmFuZF9uYW1lIjoiQXRhYmV5IiwiY2F0ZWdvcnlfbmFtZXMiOlsiQWxsIENpZ2FycyJdLCJjdXJyZW5jeSI6IlVTRCJ9LHsicHJvZHVjdF9pZCI6IjQ1ODI5Iiwic2t1IjpudWxsLCJ2YXJpYW50X2lkIjpudWxsLCJwcm9kdWN0X25hbWUiOiJBdGFiZXkgU3Bpcml0dXMgKDctMS8yeDQwKSIsImdpZnRfY2VydGlmaWNhdGVfaWQiOm51bGwsImdpZnRfY2VydGlmaWNhdGVfbmFtZSI6bnVsbCwiZ2lmdF9jZXJ0aWZpY2F0ZV90aGVtZSI6bnVsbCwicHVyY2hhc2VfcHJpY2UiOjEwMzcuNDUsInNhbGVfcHJpY2UiOjEwMzcuNDUsImJhc2VfcHJpY2UiOm51bGwsInJldGFpbF9wcmljZSI6MTAzNy41LCJxdWFudGl0eSI6MywiZGlzY291bnQiOjAuMDUsImNvdXBvbl9hbW91bnQiOm51bGwsImluZGV4Ijo1LCJicmFuZF9uYW1lIjoiQXRhYmV5IiwiY2F0ZWdvcnlfbmFtZXMiOlsiQWxsIENpZ2FycyJdLCJjdXJyZW5jeSI6IlVTRCJ9LHsicHJvZHVjdF9pZCI6IjQxOTE2Iiwic2t1IjpudWxsLCJ2YXJpYW50X2lkIjpudWxsLCJwcm9kdWN0X25hbWUiOiJCeXJvbiAxOXRoIENlbnR1cnkgR3JhbmQgUG9lbWFzICg2eDU2KSIsImdpZnRfY2VydGlmaWNhdGVfaWQiOm51bGwsImdpZnRfY2VydGlmaWNhdGVfbmFtZSI6bnVsbCwiZ2lmdF9jZXJ0aWZpY2F0ZV90aGVtZSI6bnVsbCwicHVyY2hhc2VfcHJpY2UiOjExMzcuNDUsInNhbGVfcHJpY2UiOjExMzcuNDUsImJhc2VfcHJpY2UiOm51bGwsInJldGFpbF9wcmljZSI6MTEzNy41LCJxdWFudGl0eSI6MCwiZGlzY291bnQiOjAuMDUsImNvdXBvbl9hbW91bnQiOm51bGwsImluZGV4Ijo2LCJicmFuZF9uYW1lIjoiQnlyb24gMTl0aCBDZW50dXJ5IiwiY2F0ZWdvcnlfbmFtZXMiOlsiQWxsIENpZ2FycyJdLCJjdXJyZW5jeSI6IlVTRCJ9LHsicHJvZHVjdF9pZCI6IjQxOTE3Iiwic2t1IjpudWxsLCJ2YXJpYW50X2lkIjpudWxsLCJwcm9kdWN0X25hbWUiOiJCeXJvbiAyMHRoIENlbnR1cnkgSGFiYW5lcm9zICg2eDU2KSIsImdpZnRfY2VydGlmaWNhdGVfaWQiOm51bGwsImdpZnRfY2VydGlmaWNhdGVfbmFtZSI6bnVsbCwiZ2lmdF9jZXJ0aWZpY2F0ZV90aGVtZSI6bnVsbCwicHVyY2hhc2VfcHJpY2UiOjExMzcuNDUsInNhbGVfcHJpY2UiOjExMzcuNDUsImJhc2VfcHJpY2UiOm51bGwsInJldGFpbF9wcmljZSI6MTEzNy41LCJxdWFudGl0eSI6MCwiZGlzY291bnQiOjAuMDUsImNvdXBvbl9hbW91bnQiOm51bGwsImluZGV4Ijo3LCJicmFuZF9uYW1lIjoiQnlyb24gMjB0aCBDZW50dXJ5IiwiY2F0ZWdvcnlfbmFtZXMiOlsiQWxsIENpZ2FycyJdLCJjdXJyZW5jeSI6IlVTRCJ9LHsicHJvZHVjdF9pZCI6IjQ1ODA1Iiwic2t1IjpudWxsLCJ2YXJpYW50X2lkIjpudWxsLCJwcm9kdWN0X25hbWUiOiJEb24gUGVwaW4gR2FyY2lhIDIwdGggQW5uaXZlcnNhcnkgTEUgMjAyMyBUb3JvIiwiZ2lmdF9jZXJ0aWZpY2F0ZV9pZCI6bnVsbCwiZ2lmdF9jZXJ0aWZpY2F0ZV9uYW1lIjpudWxsLCJnaWZ0X2NlcnRpZmljYXRlX3RoZW1lIjpudWxsLCJwdXJjaGFzZV9wcmljZSI6NTIwLjAsInNhbGVfcHJpY2UiOjUyMC4wLCJiYXNlX3ByaWNlIjpudWxsLCJyZXRhaWxfcHJpY2UiOjgwMC4wLCJxdWFudGl0eSI6MCwiZGlzY291bnQiOjI4MC4wLCJjb3Vwb25fYW1vdW50IjpudWxsLCJpbmRleCI6OCwiYnJhbmRfbmFtZSI6IkRvbiBQZXBpbiBHYXJjaWEgMjB0aCBBbm5pdmVyc2FyeSBMRSAyMDIzIiwiY2F0ZWdvcnlfbmFtZXMiOlsiQWxsIENpZ2FycyJdLCJjdXJyZW5jeSI6IlVTRCJ9LHsicHJvZHVjdF9pZCI6IjQyNTYyIiwic2t1IjpudWxsLCJ2YXJpYW50X2lkIjpudWxsLCJwcm9kdWN0X25hbWUiOiJMYXJzIFRldGVucyBHcmFzcyBCaWcgVG9ycGVkbyAyMC1QYWNrIiwiZ2lmdF9jZXJ0aWZpY2F0ZV9pZCI6bnVsbCwiZ2lmdF9jZXJ0aWZpY2F0ZV9uYW1lIjpudWxsLCJnaWZ0X2NlcnRpZmljYXRlX3RoZW1lIjpudWxsLCJwdXJjaGFzZV9wcmljZSI6Mjg4LjAsInNhbGVfcHJpY2UiOjI4OC4wLCJiYXNlX3ByaWNlIjpudWxsLCJyZXRhaWxfcHJpY2UiOjkwMC4wLCJxdWFudGl0eSI6bnVsbCwiZGlzY291bnQiOjYxMi4wLCJjb3Vwb25fYW1vdW50IjpudWxsLCJpbmRleCI6OSwiYnJhbmRfbmFtZSI6IkxhcnMgVGV0ZW5zIiwiY2F0ZWdvcnlfbmFtZXMiOlsiQWxsIENpZ2FycyJdLCJjdXJyZW5jeSI6IlVTRCJ9LHsicHJvZHVjdF9pZCI6IjQ1MTg2Iiwic2t1IjpudWxsLCJ2YXJpYW50X2lkIjpudWxsLCJwcm9kdWN0X25hbWUiOiJBcnR1cm8gRnVlbnRlIE9wdXNYIEZvcmJpZGRlbiBFbCBCZXNvIFByb2hpYmlkbyIsImdpZnRfY2VydGlmaWNhdGVfaWQiOm51bGwsImdpZnRfY2VydGlmaWNhdGVfbmFtZSI6bnVsbCwiZ2lmdF9jZXJ0aWZpY2F0ZV90aGVtZSI6bnVsbCwicHVyY2hhc2VfcHJpY2UiOjU0Ljc2LCJzYWxlX3ByaWNlIjo1NC43NiwiYmFzZV9wcmljZSI6bnVsbCwicmV0YWlsX3ByaWNlIjpudWxsLCJxdWFudGl0eSI6MzQsImRpc2NvdW50IjpudWxsLCJjb3Vwb25fYW1vdW50IjpudWxsLCJpbmRleCI6MTAsImJyYW5kX25hbWUiOiJBcnR1cm8gRnVlbnRlIE9wdXNYIEZvcmJpZGRlbiIsImNhdGVnb3J5X25hbWVzIjpbIkFsbCBDaWdhcnMiXSwiY3VycmVuY3kiOiJVU0QifSx7InByb2R1Y3RfaWQiOiI0ODAzMSIsInNrdSI6bnVsbCwidmFyaWFudF9pZCI6bnVsbCwicHJvZHVjdF9uYW1lIjoiQXJ0dXJvIEZ1ZW50ZSBPcHVzWCBUZW1wbG8gZGUgT3JvICMxICg2LTEvOHg1MCkiLCJnaWZ0X2NlcnRpZmljYXRlX2lkIjpudWxsLCJnaWZ0X2NlcnRpZmljYXRlX25hbWUiOm51bGwsImdpZnRfY2VydGlmaWNhdGVfdGhlbWUiOm51bGwsInB1cmNoYXNlX3ByaWNlIjo1OC4wOCwic2FsZV9wcmljZSI6NTguMDgsImJhc2VfcHJpY2UiOm51bGwsInJldGFpbF9wcmljZSI6bnVsbCwicXVhbnRpdHkiOjgyLCJkaXNjb3VudCI6bnVsbCwiY291cG9uX2Ftb3VudCI6bnVsbCwiaW5kZXgiOjExLCJicmFuZF9uYW1lIjoiQXJ0dXJvIEZ1ZW50ZSBPcHVzWCBUZW1wbG8gZGUgT3JvIiwiY2F0ZWdvcnlfbmFtZXMiOlsiQWxsIENpZ2FycyJdLCJjdXJyZW5jeSI6IlVTRCJ9LHsicHJvZHVjdF9pZCI6IjQ4MDMzIiwic2t1IjpudWxsLCJ2YXJpYW50X2lkIjpudWxsLCJwcm9kdWN0X25hbWUiOiJBcnR1cm8gRnVlbnRlIE9wdXNYIFRlbXBsbyBkZSBPcm8gIzEzICg2eDU4KSIsImdpZnRfY2VydGlmaWNhdGVfaWQiOm51bGwsImdpZnRfY2VydGlmaWNhdGVfbmFtZSI6bnVsbCwiZ2lmdF9jZXJ0aWZpY2F0ZV90aGVtZSI6bnVsbCwicHVyY2hhc2VfcHJpY2UiOjYzLjk5LCJzYWxlX3ByaWNlIjo2My45OSwiYmFzZV9wcmljZSI6bnVsbCwicmV0YWlsX3ByaWNlIjpudWxsLCJxdWFudGl0eSI6MzcsImRpc2NvdW50IjpudWxsLCJjb3Vwb25fYW1vdW50IjpudWxsLCJpbmRleCI6MTIsImJyYW5kX25hbWUiOiJBcnR1cm8gRnVlbnRlIE9wdXNYIFRlbXBsbyBkZSBPcm8iLCJjYXRlZ29yeV9uYW1lcyI6WyJBbGwgQ2lnYXJzIl0sImN1cnJlbmN5IjoiVVNEIn0seyJwcm9kdWN0X2lkIjoiNDgwMzIiLCJza3UiOm51bGwsInZhcmlhbnRfaWQiOm51bGwsInByb2R1Y3RfbmFtZSI6IkFydHVybyBGdWVudGUgT3B1c1ggVGVtcGxvIGRlIE9ybyAjOCAoNi0xLzh4NTUpIiwiZ2lmdF9jZXJ0aWZpY2F0ZV9pZCI6bnVsbCwiZ2lmdF9jZXJ0aWZpY2F0ZV9uYW1lIjpudWxsLCJnaWZ0X2NlcnRpZmljYXRlX3RoZW1lIjpudWxsLCJwdXJjaGFzZV9wcmljZSI6NjMuMCwic2FsZV9wcmljZSI6NjMuMCwiYmFzZV9wcmljZSI6bnVsbCwicmV0YWlsX3ByaWNlIjpudWxsLCJxdWFudGl0eSI6NzcsImRpc2NvdW50IjpudWxsLCJjb3Vwb25fYW1vdW50IjpudWxsLCJpbmRleCI6MTMsImJyYW5kX25hbWUiOiJBcnR1cm8gRnVlbnRlIE9wdXNYIFRlbXBsbyBkZSBPcm8iLCJjYXRlZ29yeV9uYW1lcyI6WyJBbGwgQ2lnYXJzIl0sImN1cnJlbmN5IjoiVVNEIn0seyJwcm9kdWN0X2lkIjoiNDgwMjIiLCJza3UiOm51bGwsInZhcmlhbnRfaWQiOm51bGwsInByb2R1Y3RfbmFtZSI6IkFydHVybyBGdWVudGUgT3B1c1ggVG95bWFrZXIncyBWaW50YWdlIFNlcmllcyBCZWxpY29zbyBYWFggMjAxNCIsImdpZnRfY2VydGlmaWNhdGVfaWQiOm51bGwsImdpZnRfY2VydGlmaWNhdGVfbmFtZSI6bnVsbCwiZ2lmdF9jZXJ0aWZpY2F0ZV90aGVtZSI6bnVsbCwicHVyY2hhc2VfcHJpY2UiOjQ3LjI1LCJzYWxlX3ByaWNlIjo0Ny4yNSwiYmFzZV9wcmljZSI6bnVsbCwicmV0YWlsX3ByaWNlIjpudWxsLCJxdWFudGl0eSI6NSwiZGlzY291bnQiOm51bGwsImNvdXBvbl9hbW91bnQiOm51bGwsImluZGV4IjoxNCwiYnJhbmRfbmFtZSI6IkFydHVybyBGdWVudGUgT3B1c1ggVG95bWFrZXIncyBWaW50YWdlIFNlcmllcyIsImNhdGVnb3J5X25hbWVzIjpbIkFsbCBDaWdhcnMiXSwiY3VycmVuY3kiOiJVU0QifSx7InByb2R1Y3RfaWQiOiI0ODAyOCIsInNrdSI6bnVsbCwidmFyaWFudF9pZCI6bnVsbCwicHJvZHVjdF9uYW1lIjoiQXJ0dXJvIEZ1ZW50ZSBPcHVzWCBUb3ltYWtlcidzIFZpbnRhZ2UgU2VyaWVzIEZvcmJpZGRlbiBPc2N1cm8gRWwgR3JhbiBSb2J1c3RvIDIwMjEiLCJnaWZ0X2NlcnRpZmljYXRlX2lkIjpudWxsLCJnaWZ0X2NlcnRpZmljYXRlX25hbWUiOm51bGwsImdpZnRfY2VydGlmaWNhdGVfdGhlbWUiOm51bGwsInB1cmNoYXNlX3ByaWNlIjo1Ny4wOSwic2FsZV9wcmljZSI6NTcuMDksImJhc2VfcHJpY2UiOm51bGwsInJldGFpbF9wcmljZSI6bnVsbCwicXVhbnRpdHkiOjAsImRpc2NvdW50IjpudWxsLCJjb3Vwb25fYW1vdW50IjpudWxsLCJpbmRleCI6MTUsImJyYW5kX25hbWUiOiJBcnR1cm8gRnVlbnRlIE9wdXNYIFRveW1ha2VyJ3MgVmludGFnZSBTZXJpZXMiLCJjYXRlZ29yeV9uYW1lcyI6WyJBbGwgQ2lnYXJzIl0sImN1cnJlbmN5IjoiVVNEIn0seyJwcm9kdWN0X2lkIjoiNDgwMjMiLCJza3UiOm51bGwsInZhcmlhbnRfaWQiOm51bGwsInByb2R1Y3RfbmFtZSI6IkFydHVybyBGdWVudGUgT3B1c1ggVG95bWFrZXIncyBWaW50YWdlIFNlcmllcyBUb3ltYWtlciAyMDIwIiwiZ2lmdF9jZXJ0aWZpY2F0ZV9pZCI6bnVsbCwiZ2lmdF9jZXJ0aWZpY2F0ZV9uYW1lIjpudWxsLCJnaWZ0X2NlcnRpZmljYXRlX3RoZW1lIjpudWxsLCJwdXJjaGFzZV9wcmljZSI6NTkuMDcsInNhbGVfcHJpY2UiOjU5LjA3LCJiYXNlX3ByaWNlIjpudWxsLCJyZXRhaWxfcHJpY2UiOm51bGwsInF1YW50aXR5IjoxNSwiZGlzY291bnQiOm51bGwsImNvdXBvbl9hbW91bnQiOm51bGwsImluZGV4IjoxNiwiYnJhbmRfbmFtZSI6IkFydHVybyBGdWVudGUgT3B1c1ggVG95bWFrZXIncyBWaW50YWdlIFNlcmllcyIsImNhdGVnb3J5X25hbWVzIjpbIkFsbCBDaWdhcnMiXSwiY3VycmVuY3kiOiJVU0QifSx7InByb2R1Y3RfaWQiOiIzNTk2NSIsInNrdSI6bnVsbCwidmFyaWFudF9pZCI6bnVsbCwicHJvZHVjdF9uYW1lIjoiRGF2aWRvZmYgQW5pdmVyc2FyaW8gU2VyaWVzIERvdWJsZSBcIlJcIiIsImdpZnRfY2VydGlmaWNhdGVfaWQiOm51bGwsImdpZnRfY2VydGlmaWNhdGVfbmFtZSI6bnVsbCwiZ2lmdF9jZXJ0aWZpY2F0ZV90aGVtZSI6bnVsbCwicHVyY2hhc2VfcHJpY2UiOjExNzAuMCwic2FsZV9wcmljZSI6MTE3MC4wLCJiYXNlX3ByaWNlIjpudWxsLCJyZXRhaWxfcHJpY2UiOm51bGwsInF1YW50aXR5IjpudWxsLCJkaXNjb3VudCI6bnVsbCwiY291cG9uX2Ftb3VudCI6bnVsbCwiaW5kZXgiOjE3LCJicmFuZF9uYW1lIjoiRGF2aWRvZmYgQW5pdmVyc2FyaW8gU2VyaWVzIiwiY2F0ZWdvcnlfbmFtZXMiOlsiQWxsIENpZ2FycyJdLCJjdXJyZW5jeSI6IlVTRCJ9LHsicHJvZHVjdF9pZCI6IjQ1NDc3Iiwic2t1IjpudWxsLCJ2YXJpYW50X2lkIjpudWxsLCJwcm9kdWN0X25hbWUiOiJNZWVyYXBmZWwgUmljaGFyZCBEb3VibGUgUm9idXN0byAoNS0zLzR4NTIpIiwiZ2lmdF9jZXJ0aWZpY2F0ZV9pZCI6bnVsbCwiZ2lmdF9jZXJ0aWZpY2F0ZV9uYW1lIjpudWxsLCJnaWZ0X2NlcnRpZmljYXRlX3RoZW1lIjpudWxsLCJwdXJjaGFzZV9wcmljZSI6OTcwLjAsInNhbGVfcHJpY2UiOjk3MC4wLCJiYXNlX3ByaWNlIjpudWxsLCJyZXRhaWxfcHJpY2UiOm51bGwsInF1YW50aXR5IjowLCJkaXNjb3VudCI6bnVsbCwiY291cG9uX2Ftb3VudCI6bnVsbCwiaW5kZXgiOjE4LCJicmFuZF9uYW1lIjoiTWVlcmFwZmVsIFJpY2hhcmQiLCJjYXRlZ29yeV9uYW1lcyI6WyJBbGwgQ2lnYXJzIl0sImN1cnJlbmN5IjoiVVNEIn0seyJwcm9kdWN0X2lkIjoiNDQyNzEiLCJza3UiOm51bGwsInZhcmlhbnRfaWQiOm51bGwsInByb2R1Y3RfbmFtZSI6IkFydHVybyBGdWVudGUgT3B1c1ggRm9yYmlkZGVuIFggUGFzaW9uIETigJlhbW9yIiwiZ2lmdF9jZXJ0aWZpY2F0ZV9pZCI6bnVsbCwiZ2lmdF9jZXJ0aWZpY2F0ZV9uYW1lIjpudWxsLCJnaWZ0X2NlcnRpZmljYXRlX3RoZW1lIjpudWxsLCJwdXJjaGFzZV9wcmljZSI6NTcuMDgsInNhbGVfcHJpY2UiOjU3LjA4LCJiYXNlX3ByaWNlIjpudWxsLCJyZXRhaWxfcHJpY2UiOm51bGwsInF1YW50aXR5IjoxNywiZGlzY291bnQiOm51bGwsImNvdXBvbl9hbW91bnQiOm51bGwsImluZGV4IjoxOSwiYnJhbmRfbmFtZSI6IkFydHVybyBGdWVudGUgT3B1c1ggRm9yYmlkZGVuIiwiY2F0ZWdvcnlfbmFtZXMiOlsiQWxsIENpZ2FycyJdLCJjdXJyZW5jeSI6IlVTRCJ9LHsicHJvZHVjdF9pZCI6IjM4MzE5Iiwic2t1IjpudWxsLCJ2YXJpYW50X2lkIjpudWxsLCJwcm9kdWN0X25hbWUiOiJEYXZpZG9mZiBSb3lhbCBTZXJpZXMgUm9idXN0byIsImdpZnRfY2VydGlmaWNhdGVfaWQiOm51bGwsImdpZnRfY2VydGlmaWNhdGVfbmFtZSI6bnVsbCwiZ2lmdF9jZXJ0aWZpY2F0ZV90aGVtZSI6bnVsbCwicHVyY2hhc2VfcHJpY2UiOjEyMDAuMCwic2FsZV9wcmljZSI6MTIwMC4wLCJiYXNlX3ByaWNlIjpudWxsLCJyZXRhaWxfcHJpY2UiOm51bGwsInF1YW50aXR5IjoxLCJkaXNjb3VudCI6bnVsbCwiY291cG9uX2Ftb3VudCI6bnVsbCwiaW5kZXgiOjIwLCJicmFuZF9uYW1lIjoiRGF2aWRvZmYgUm95YWwgU2VyaWVzIiwiY2F0ZWdvcnlfbmFtZXMiOlsiQWxsIENpZ2FycyJdLCJjdXJyZW5jeSI6IlVTRCJ9LHsicHJvZHVjdF9pZCI6IjQzOTA2Iiwic2t1IjpudWxsLCJ2YXJpYW50X2lkIjpudWxsLCJwcm9kdWN0X25hbWUiOiJBcnR1cm8gRnVlbnRlIE9wdXNYIE9YTyBPcm8gT3NjdXJvIFJvYnVzdG8iLCJnaWZ0X2NlcnRpZmljYXRlX2lkIjpudWxsLCJnaWZ0X2NlcnRpZmljYXRlX25hbWUiOm51bGwsImdpZnRfY2VydGlmaWNhdGVfdGhlbWUiOm51bGwsInB1cmNoYXNlX3ByaWNlIjozNi44NSwic2FsZV9wcmljZSI6MzYuODUsImJhc2VfcHJpY2UiOm51bGwsInJldGFpbF9wcmljZSI6bnVsbCwicXVhbnRpdHkiOjAsImRpc2NvdW50IjpudWxsLCJjb3Vwb25fYW1vdW50IjpudWxsLCJpbmRleCI6MjEsImJyYW5kX25hbWUiOiJBcnR1cm8gRnVlbnRlIE9wdXNYIE9YTyBPcm8gT3NjdXJvIiwiY2F0ZWdvcnlfbmFtZXMiOlsiQWxsIENpZ2FycyJdLCJjdXJyZW5jeSI6IlVTRCJ9LHsicHJvZHVjdF9pZCI6IjQ3NDkyIiwic2t1IjpudWxsLCJ2YXJpYW50X2lkIjpudWxsLCJwcm9kdWN0X25hbWUiOiJCYW5kb2xlcm8gUHJlbWl1bSBCcmF2b3MgKDUgMS80eDUyKSIsImdpZnRfY2VydGlmaWNhdGVfaWQiOm51bGwsImdpZnRfY2VydGlmaWNhdGVfbmFtZSI6bnVsbCwiZ2lmdF9jZXJ0aWZpY2F0ZV90aGVtZSI6bnVsbCwicHVyY2hhc2VfcHJpY2UiOjg4Ny41LCJzYWxlX3ByaWNlIjo4ODcuNSwiYmFzZV9wcmljZSI6bnVsbCwicmV0YWlsX3ByaWNlIjpudWxsLCJxdWFudGl0eSI6MCwiZGlzY291bnQiOm51bGwsImNvdXBvbl9hbW91bnQiOm51bGwsImluZGV4IjoyMiwiYnJhbmRfbmFtZSI6IkJhbmRvbGVybyBQcmVtaXVtIiwiY2F0ZWdvcnlfbmFtZXMiOlsiQWxsIENpZ2FycyJdLCJjdXJyZW5jeSI6IlVTRCJ9LHsicHJvZHVjdF9pZCI6IjQ2Nzk2Iiwic2t1IjpudWxsLCJ2YXJpYW50X2lkIjpudWxsLCJwcm9kdWN0X25hbWUiOiJQYWRyb24gTGltaXRlZCBFZGl0aW9ucyA2MHRoIEFubml2ZXJzYXJ5IFBlcmZlY3RvIE1hZHVybyAoNi0xLzJ4NTYpIiwiZ2lmdF9jZXJ0aWZpY2F0ZV9pZCI6bnVsbCwiZ2lmdF9jZXJ0aWZpY2F0ZV9uYW1lIjpudWxsLCJnaWZ0X2NlcnRpZmljYXRlX3RoZW1lIjpudWxsLCJwdXJjaGFzZV9wcmljZSI6NzcuMCwic2FsZV9wcmljZSI6NzcuMCwiYmFzZV9wcmljZSI6bnVsbCwicmV0YWlsX3ByaWNlIjpudWxsLCJxdWFudGl0eSI6MCwiZGlzY291bnQiOm51bGwsImNvdXBvbl9hbW91bnQiOm51bGwsImluZGV4IjoyMywiYnJhbmRfbmFtZSI6IlBhZHJvbiBMaW1pdGVkIEVkaXRpb25zIiwiY2F0ZWdvcnlfbmFtZXMiOlsiQWxsIENpZ2FycyJdLCJjdXJyZW5jeSI6IlVTRCJ9XX19XX0="));
  })()
 
  </script>
@@ -155,7 +155,7 @@ var BCData = {};
     
     xmlHttp.open('POST', 'https://bes.gcp.data.bigcommerce.com/nobot');
     xmlHttp.setRequestHeader('Content-Type', 'application/json');
-    xmlHttp.send('{"store_id":"999345893","timezone_offset":"-5.0","timestamp":"2026-12-10T22:48:42.15292500Z","visit_id":"e9ed6c95-0985-4899-b947-6bc856769a9b","channel_id":1}');
+    xmlHttp.send('{"store_id":"999345893","timezone_offset":"-5.0","timestamp":"2026-12-11T12:03:09.12501900Z","visit_id":"dd5e3cc4-da2b-49b2-af0d-c26ef60e84aa","channel_id":1}');
 })();
 </script>
 
@@ -1476,7 +1476,7 @@ full-width
         <a href="https://atlanticcigar.com/cigars/all-cigars/?sort=pricedesc&amp;_bc_fsnf=1&amp;Package+Qty=Pack+of+10" rel="nofollow"  data-faceted-search-facet>
           <span class="mobile-facet-checkmark"></span>
           Pack of 10
-          <span data-facet-item-count>(10)</span>
+          <span data-facet-item-count>(9)</span>
         </a>
       </li>
   </ul>
@@ -1679,7 +1679,7 @@ full-width
         <a href="https://atlanticcigar.com/cigars/all-cigars/?sort=pricedesc&amp;_bc_fsnf=1&amp;in_stock=1" rel="nofollow"  data-faceted-search-facet>
           <span class="mobile-facet-checkmark"></span>
           In Stock
-          <span data-facet-item-count>(3917)</span>
+          <span data-facet-item-count>(3912)</span>
         </a>
       </li>
   </ul>
@@ -2079,7 +2079,7 @@ full-width
         <a href="https://atlanticcigar.com/cigars/all-cigars/?sort=pricedesc&amp;_bc_fsnf=1&amp;Package+Qty=Pack+of+10" rel="nofollow"  data-faceted-search-facet>
           <span class="mobile-facet-checkmark"></span>
           Pack of 10
-          <span data-facet-item-count>(10)</span>
+          <span data-facet-item-count>(9)</span>
         </a>
       </li>
   </ul>
@@ -2282,7 +2282,7 @@ full-width
         <a href="https://atlanticcigar.com/cigars/all-cigars/?sort=pricedesc&amp;_bc_fsnf=1&amp;in_stock=1" rel="nofollow"  data-faceted-search-facet>
           <span class="mobile-facet-checkmark"></span>
           In Stock
-          <span data-facet-item-count>(3917)</span>
+          <span data-facet-item-count>(3912)</span>
         </a>
       </li>
   </ul>
@@ -3905,7 +3905,7 @@ Lars Tetens are back! One of our best-selling brands, these conditioned cigars a
           </h2>
         
         
-        <div class="product-item-price ots 36  ">
+        <div class="product-item-price ots 34  ">
               <div class="product-item-price">
                     <div
       class="
@@ -4055,7 +4055,7 @@ Forbidden X is the evolution of the Fuente Fuente Opus X. This line contains the
           </h2>
         
         
-        <div class="product-item-price ots 86  ">
+        <div class="product-item-price ots 82  ">
               <div class="product-item-price">
                     <div
       class="
@@ -4502,7 +4502,7 @@ The Arturo Fuente OpusX Templo de Oro is a distinguished addition to the legenda
           </h2>
         
         
-        <div class="product-item-price ots 13  ">
+        <div class="product-item-price ots 5  ">
               <div class="product-item-price">
                     <div
       class="
@@ -4603,26 +4603,14 @@ The Arturo Fuente OpusX Toymaker’s Vintage Series celebrates the legacy, craft
               Quick View
             </a>
           
+            <div class="alert alert-error">
+  
+
+  <div class="alert-message">
+      Out of Stock
+  </div>
+</div>
           
-                  <div class="catalog-atc" data-cart-action>
-                    <div data-product-cart-message></div>
-                      <button
-                        class="
-                          button
-                          button-primary
-                          button-product-item
-                          button-atc
-                        "
-                        data-quick-shop="add"
-                        data-product-id="48028"
-                      >
-                        <span class="button-text">
-                          Pick Options
-                        </span>
-                      </button>
-                  </div>
-                
-                
             
         </div>
     
@@ -4651,7 +4639,7 @@ The Arturo Fuente OpusX Toymaker’s Vintage Series celebrates the legacy, craft
           </h2>
         
         
-        <div class="product-item-price ots 2  ">
+        <div class="product-item-price ots 0  Out of Stock">
               <div class="product-item-price">
                     <div
       class="
@@ -4800,7 +4788,7 @@ The Arturo Fuente OpusX Toymaker’s Vintage Series Forbidden Oscuro represents 
           </h2>
         
         
-        <div class="product-item-price ots 16  ">
+        <div class="product-item-price ots 15  ">
               <div class="product-item-price">
                     <div
       class="
@@ -5209,7 +5197,7 @@ The Meerapfel Richard cigar pays homage to Richard Meerapfel, President Jeremiah
           </h2>
         
         
-        <div class="product-item-price ots 25  ">
+        <div class="product-item-price ots 17  ">
               <div class="product-item-price">
                     <div
       class="
@@ -5448,26 +5436,14 @@ Davidoff Royal Series Cigars are small production cigar line that's expertly and
               Quick View
             </a>
           
+            <div class="alert alert-error">
+  
+
+  <div class="alert-message">
+      Out of Stock
+  </div>
+</div>
           
-                  <div class="catalog-atc" data-cart-action>
-                    <div data-product-cart-message></div>
-                      <button
-                        class="
-                          button
-                          button-primary
-                          button-product-item
-                          button-atc
-                        "
-                        data-quick-shop="add"
-                        data-product-id="43906"
-                      >
-                        <span class="button-text">
-                          Pick Options
-                        </span>
-                      </button>
-                  </div>
-                
-                
             
         </div>
     
@@ -5496,7 +5472,7 @@ Davidoff Royal Series Cigars are small production cigar line that's expertly and
           </h2>
         
         
-        <div class="product-item-price ots 2  ">
+        <div class="product-item-price ots 0  Out of Stock">
               <div class="product-item-price">
                     <div
       class="
@@ -6329,7 +6305,7 @@ jQuery(document).ready(function($){
   <script>window.__webpack_public_path__ = "https://cdn11.bigcommerce.com/s-2ooutu2zpl/stencil/1da84950-7f0d-013f-8112-76000fb6a53d/e/44474e70-d569-013f-675e-664ef3527630/dist/";</script>
   <script src="https://cdn11.bigcommerce.com/s-2ooutu2zpl/stencil/1da84950-7f0d-013f-8112-76000fb6a53d/e/44474e70-d569-013f-675e-664ef3527630/dist/theme-bundle.main.js"></script>
   <script>
-    window.stencilBootstrap("pages/category", "{\"themeImageSizes\":{\"amp-product-image\":{\"width\":500,\"height\":500},\"core-product-picklist\":{\"width\":80,\"height\":200},\"core-blog-thumbnail\":{\"width\":800,\"height\":800},\"gallery\":{\"width\":650,\"height\":650},\"thumbnail\":{\"width\":80,\"height\":40},\"small\":{\"width\":300,\"height\":300},\"core-picklist-thumb\":{\"width\":80,\"height\":200},\"zoom\":{\"width\":2048,\"height\":2048},\"account-product-thumbnail\":{\"width\":440,\"height\":600},\"medium\":{\"width\":900,\"height\":900},\"large\":{\"width\":1280,\"height\":1280},\"account-logo\":{\"width\":200,\"height\":200}},\"validationRequired\":\"This field is required.\",\"validationEmail\":\"Your E-mail address appears to be invalid.\",\"validationNumber\":\"You can enter only numbers in this field.\",\"validationNumMax\":\"Please enter a number less than undefined.\",\"validationNumMin\":\"Please enter a number greater than undefined.\",\"validationNumRange\":\"Please enter a number greater than undefined and less than undefined.\",\"validationMaxLength\":\"Maximum undefined characters allowed.\",\"validationMinLength\":\"Minimum undefined characters allowed.\",\"validationMaxChecked\":\"Maximum undefined options allowed.\",\"validationMinChecked\":\"Please select minimum undefined options.\",\"validationMaxSelected\":\"Maximum undefined selection allowed.\",\"validationMinSelected\":\"Minimum undefined selection allowed.\",\"validationNotEqual\":\"Fields do not match.\",\"validationDifferent\":\"Fields cannot be the same as each other.\",\"addSuccess\":\"*product* successfully added to cart. *cart_link* or *checkout_link*.\",\"addToCart\":\"Add To Cart\",\"productYouSave\":\"(You save {amount})\",\"productIncludingTax\":\"(incl. tax)\",\"productExcludingTax\":\"(excl. tax)\",\"cartLink\":\"View Cart\",\"checkoutLink\":\"Check Out\",\"errorMessageGeneral\":\"We were unable to add this product to your cart. Please try again later. Contact us if you continue to have issues.\",\"homeLink\":\"continue shopping\",\"outOfStock\":\"Unfortunately, we do not have *quantity* in stock.\",\"preOrder\":\"Pre-Order\",\"soldOut\":\"Sold Out\",\"messagesWishlistAddSuccess\":\"*product* successfully added to *name*.\",\"messagesWishlistAddError\":\"*product* could not be added to Wish Lists.\",\"salePriceLabel\":\"Now:\",\"nonSalePriceLabel\":\"Was:\",\"retailPriceLabel\":\"MSRP:\",\"priceLabel\":\"\",\"urlsCart\":\"https://atlanticcigar.com/cart.php\",\"urlsCheckout\":\"https://atlanticcigar.com/checkout\",\"disableProductAjax\":false,\"productsPerPage\":24,\"slideshowAutoplay\":true,\"showCartAction\":true,\"vxEnabled\":false,\"vxStartUrl\":\"https://vx.atlanticcigar.com/verify\",\"vxPollUrl\":\"https://vx.atlanticcigar.com/poll\",\"vxCustomerId\":null,\"vxStorefrontToken\":\"eyJ0eXAiOiJKV1QiLCJhbGciOiJFUzI1NiJ9.eyJjaWQiOlsxXSwiY29ycyI6WyJodHRwczovL2F0bGFudGljY2lnYXIuY29tIl0sImVhdCI6MTc5NzA3MDQyMCwiaWF0IjoxNzk2ODk3NjIwLCJpc3MiOiJCQyIsInNpZCI6OTk5MzQ1ODkzLCJzdWIiOiJCQyIsInN1Yl90eXBlIjowLCJ0b2tlbl90eXBlIjoxfQ.gzRsoT-USaA9xxuKwFE8-VR78wLG_YQ4gTLCG8kPzTutTyWhdDkDNa0YX15NmuoLIZ1jxOGo-FMaaZlxxM9Bkg\",\"vxLoginUrl\":\"https://atlanticcigar.com/login.php\",\"vxCartUrl\":\"https://atlanticcigar.com/cart.php\",\"vxCheckoutUrl\":\"https://atlanticcigar.com/checkout\"}").load();
+    window.stencilBootstrap("pages/category", "{\"themeImageSizes\":{\"amp-product-image\":{\"width\":500,\"height\":500},\"core-product-picklist\":{\"width\":80,\"height\":200},\"core-blog-thumbnail\":{\"width\":800,\"height\":800},\"gallery\":{\"width\":650,\"height\":650},\"thumbnail\":{\"width\":80,\"height\":40},\"small\":{\"width\":300,\"height\":300},\"core-picklist-thumb\":{\"width\":80,\"height\":200},\"zoom\":{\"width\":2048,\"height\":2048},\"account-product-thumbnail\":{\"width\":440,\"height\":600},\"medium\":{\"width\":900,\"height\":900},\"large\":{\"width\":1280,\"height\":1280},\"account-logo\":{\"width\":200,\"height\":200}},\"validationRequired\":\"This field is required.\",\"validationEmail\":\"Your E-mail address appears to be invalid.\",\"validationNumber\":\"You can enter only numbers in this field.\",\"validationNumMax\":\"Please enter a number less than undefined.\",\"validationNumMin\":\"Please enter a number greater than undefined.\",\"validationNumRange\":\"Please enter a number greater than undefined and less than undefined.\",\"validationMaxLength\":\"Maximum undefined characters allowed.\",\"validationMinLength\":\"Minimum undefined characters allowed.\",\"validationMaxChecked\":\"Maximum undefined options allowed.\",\"validationMinChecked\":\"Please select minimum undefined options.\",\"validationMaxSelected\":\"Maximum undefined selection allowed.\",\"validationMinSelected\":\"Minimum undefined selection allowed.\",\"validationNotEqual\":\"Fields do not match.\",\"validationDifferent\":\"Fields cannot be the same as each other.\",\"addSuccess\":\"*product* successfully added to cart. *cart_link* or *checkout_link*.\",\"addToCart\":\"Add To Cart\",\"productYouSave\":\"(You save {amount})\",\"productIncludingTax\":\"(incl. tax)\",\"productExcludingTax\":\"(excl. tax)\",\"cartLink\":\"View Cart\",\"checkoutLink\":\"Check Out\",\"errorMessageGeneral\":\"We were unable to add this product to your cart. Please try again later. Contact us if you continue to have issues.\",\"homeLink\":\"continue shopping\",\"outOfStock\":\"Unfortunately, we do not have *quantity* in stock.\",\"preOrder\":\"Pre-Order\",\"soldOut\":\"Sold Out\",\"messagesWishlistAddSuccess\":\"*product* successfully added to *name*.\",\"messagesWishlistAddError\":\"*product* could not be added to Wish Lists.\",\"salePriceLabel\":\"Now:\",\"nonSalePriceLabel\":\"Was:\",\"retailPriceLabel\":\"MSRP:\",\"priceLabel\":\"\",\"urlsCart\":\"https://atlanticcigar.com/cart.php\",\"urlsCheckout\":\"https://atlanticcigar.com/checkout\",\"disableProductAjax\":false,\"productsPerPage\":24,\"slideshowAutoplay\":true,\"showCartAction\":true,\"vxEnabled\":false,\"vxStartUrl\":\"https://vx.atlanticcigar.com/verify\",\"vxPollUrl\":\"https://vx.atlanticcigar.com/poll\",\"vxCustomerId\":null,\"vxStorefrontToken\":\"eyJ0eXAiOiJKV1QiLCJhbGciOiJFUzI1NiJ9.eyJjaWQiOlsxXSwiY29ycyI6WyJodHRwczovL2F0bGFudGljY2lnYXIuY29tIl0sImVhdCI6MTc5NzE1NjgyMCwiaWF0IjoxNzk2OTg0MDIwLCJpc3MiOiJCQyIsInNpZCI6OTk5MzQ1ODkzLCJzdWIiOiJCQyIsInN1Yl90eXBlIjowLCJ0b2tlbl90eXBlIjoxfQ.OiyTbbuXAh3I5ievB_DB_b67eR10VgFEz81M6Dm_87UeighaHflVzEStff3A-wUPkjqPh4BgtD9T0z5c2ldWiw\",\"vxLoginUrl\":\"https://atlanticcigar.com/login.php\",\"vxCartUrl\":\"https://atlanticcigar.com/cart.php\",\"vxCheckoutUrl\":\"https://atlanticcigar.com/checkout\"}").load();
   </script>
   <script type="text/javascript" src="https://cdn11.bigcommerce.com/shared/js/csrf-protection-header-5eeddd5de78d98d146ef4fd71b2aedce4161903e.js"></script>
 <script type="text/javascript" src="https://cdn11.bigcommerce.com/r-f0807f2ef895dab6a91365df3c919197a35d0371/javascript/visitor_stencil.js"></script>
@@ -8617,8 +8593,8 @@ var suprCustomerGroup = '';
 suprCustomerGroup = "";
 
 
-if( 36 != ''){
-    suprInventory = 36;
+if( 34 != ''){
+    suprInventory = 34;
 }
 
 
@@ -8813,8 +8789,8 @@ var suprCustomerGroup = '';
 suprCustomerGroup = "";
 
 
-if( 86 != ''){
-    suprInventory = 86;
+if( 82 != ''){
+    suprInventory = 82;
 }
 
 
@@ -9389,8 +9365,8 @@ var suprCustomerGroup = '';
 suprCustomerGroup = "";
 
 
-if( 13 != ''){
-    suprInventory = 13;
+if( 5 != ''){
+    suprInventory = 5;
 }
 
 
@@ -9581,9 +9557,6 @@ var suprCustomerGroup = '';
 suprCustomerGroup = "";
 
 
-if( 2 != ''){
-    suprInventory = 2;
-}
 
 
 
@@ -9773,8 +9746,8 @@ var suprCustomerGroup = '';
 suprCustomerGroup = "";
 
 
-if( 16 != ''){
-    suprInventory = 16;
+if( 15 != ''){
+    suprInventory = 15;
 }
 
 
@@ -10343,8 +10316,8 @@ var suprCustomerGroup = '';
 suprCustomerGroup = "";
 
 
-if( 25 != ''){
-    suprInventory = 25;
+if( 17 != ''){
+    suprInventory = 17;
 }
 
 
@@ -10731,9 +10704,6 @@ var suprCustomerGroup = '';
 suprCustomerGroup = "";
 
 
-if( 2 != ''){
-    suprInventory = 2;
-}
 
 
 
@@ -11347,5 +11317,5 @@ $(document).on('setPosition init', '.slick-slider', function () {
 
 </script>
 
-<script>window.__CF$cv$params={r:'a67fcc6ebdf596e2',t:'MTc5Njk0MjkyMg==',u:'01a262250411726592e24e540152f62d',ut:'Cp7WVzt44JVLCERhgrEKoyw_1h9ADuuCndBBfYC2xgROrBVkPgEXFPejG5XOObraMOHUzJ1JWa_451aqiwPqd1As3RhHD21Fz0fMG4lSxMCNNH2jH3Jjj6wdjcdYd0NlVEP_hdB1HpY9uXBkPKg4aWcqVUt69R0r5SXGgN9d325qXE9q11SMWdnzwjEnSawQeQ',i:60};(function(){if(!document.body)return;var l=window.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/precursor/main.js?ray=a67fcc6ebdf596e2',s=document.createElement('script');s.src=o?new URL(u,o).href:u;document.head.appendChild(s);})();</script></body>
+<script>window.__CF$cv$params={r:'a684582dab2a61ac',t:'MTc5Njk5MDU4OQ==',u:'01a264fc5c5d708a8e0ffac2f299c411',ut:'Cv8SrRDuQAWa66oXVWXN1_pMnUN7-eMS2M_-I2kw4Uee8MEUvZ0nDeHx_EE4S79TEgKUWIR7BM8bTWZUOY3yFG05PqFiSPdImf55RkxPDv3shAOxTnPxvVZvHRpnlzGNs-yHewxWQWDg5A8t5JRkoJJ2QgwHuIK8M3nh34v5EVIVuGiDNkR_nFFbUEPct8qGkg',i:60};(function(){if(!document.body)return;var l=window.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/precursor/main.js?ray=a684582dab2a61ac',s=document.createElement('script');s.src=o?new URL(u,o).href:u;document.head.appendChild(s);})();</script></body>
 </html>

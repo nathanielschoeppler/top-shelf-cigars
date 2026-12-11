@@ -1,11 +1,11 @@
 {
- "lastChecked": "2026-12-10T22:48:30Z",
+ "lastChecked": "2026-12-11T12:02:35Z",
  "sources": [
   {
    "name": "Cigars.com",
-   "ok": false,
-   "count": 0,
-   "seen": 0
+   "ok": true,
+   "count": 4,
+   "seen": 168
   },
   {
    "name": "Famous Smoke Shop",
@@ -34,8 +34,8 @@
   {
    "name": "Atlantic Cigar",
    "ok": true,
-   "count": 49,
-   "seen": 94
+   "count": 48,
+   "seen": 92
   }
  ],
  "deals": [
@@ -54,7 +54,7 @@
    "url": "https://www.cigars.com/item/davidoff-aniversario-series/no.-3/DAA3.html",
    "freeShipping": false,
    "firstSeen": "2026-12-06T12:10:13Z",
-   "lastSeen": "2026-12-10T05:42:57Z",
+   "lastSeen": "2026-12-11T12:02:35Z",
    "ends": "2026-12-12",
    "perk": "Free Wooden Travel Case"
   },
@@ -73,7 +73,7 @@
    "url": "https://www.cigars.com/item/davidoff-colorado-claro/double-r/DACCDR.html",
    "freeShipping": false,
    "firstSeen": "2026-12-06T12:10:13Z",
-   "lastSeen": "2026-12-10T05:42:57Z",
+   "lastSeen": "2026-12-11T12:02:35Z",
    "ends": "2026-12-12",
    "perk": "Free Wooden Travel Case"
   },
@@ -92,7 +92,7 @@
    "url": "https://www.cigars.com/item/davidoff-special-series/double-r/DASDR.html",
    "freeShipping": false,
    "firstSeen": "2026-12-06T12:10:13Z",
-   "lastSeen": "2026-12-10T05:42:57Z",
+   "lastSeen": "2026-12-11T12:02:35Z",
    "ends": "2026-12-12",
    "perk": "Free Wooden Travel Case"
   },
@@ -111,26 +111,9 @@
    "url": "https://www.cigars.com/item/davidoff-colorado-claro/special-t/DACCST.html",
    "freeShipping": false,
    "firstSeen": "2026-12-06T12:10:13Z",
-   "lastSeen": "2026-12-10T05:42:57Z",
+   "lastSeen": "2026-12-11T12:02:35Z",
    "ends": "2026-12-12",
    "perk": "Free Wooden Travel Case"
-  },
-  {
-   "id": "ac-arturo-fuente-opusx-oxo-oro-oscuro-robusto",
-   "format": "single",
-   "retailer": "Atlantic Cigar",
-   "brand": "Arturo Fuente",
-   "line": "OpusX OXO Oro Oscuro Robusto",
-   "pack": "Single cigar",
-   "count": 1,
-   "price": 36.85,
-   "msrp": 36.85,
-   "strength": "Full",
-   "url": "https://atlanticcigar.com/arturo-fuente-opusx-oxo-oro-oscuro-robusto/",
-   "freeShipping": false,
-   "firstSeen": "2026-12-09T01:51:37Z",
-   "lastSeen": "2026-12-10T22:48:30Z",
-   "image": "https://cdn11.bigcommerce.com/s-2ooutu2zpl/images/stencil/640w/products/43906/50702/AF-01-101X__85057.1623359001.jpg?c=2"
   },
   {
    "id": "ac-atabey-sabios-5-1-4x52",
@@ -147,7 +130,7 @@
    "url": "https://atlanticcigar.com/atabey-sabios-5-1-4x52/",
    "freeShipping": false,
    "firstSeen": "2026-11-05T17:28:04Z",
-   "lastSeen": "2026-12-10T22:48:30Z",
+   "lastSeen": "2026-12-11T12:02:35Z",
    "image": "https://cdn11.bigcommerce.com/s-2ooutu2zpl/images/stencil/640w/products/45294/53738/Atabey-Sabios-Box__46183.1676407699.jpg?c=2"
   },
   {
@@ -164,7 +147,7 @@
    "url": "https://atlanticcigar.com/arturo-fuente-rare-pink-vintage-1960-s-black-pink-vs-work-of-art/",
    "freeShipping": false,
    "firstSeen": "2026-12-09T01:51:37Z",
-   "lastSeen": "2026-12-10T22:48:30Z",
+   "lastSeen": "2026-12-11T12:02:35Z",
    "image": "https://cdn11.bigcommerce.com/s-2ooutu2zpl/images/stencil/640w/products/48038/61404/AF-01-858M__22834.1796153846.png?c=2"
   },
   {
@@ -181,7 +164,7 @@
    "url": "https://atlanticcigar.com/arturo-fuente-casa-fuente-belicoso-fino/",
    "freeShipping": false,
    "firstSeen": "2026-12-09T01:51:37Z",
-   "lastSeen": "2026-12-10T22:48:30Z",
+   "lastSeen": "2026-12-11T12:02:35Z",
    "image": "https://cdn11.bigcommerce.com/s-2ooutu2zpl/images/stencil/640w/products/44265/51430/AFCF-01-100E__88362.1639424712.jpg?c=2"
   },
   {
@@ -198,7 +181,7 @@
    "url": "https://atlanticcigar.com/arturo-fuente-opusx-perfecxion-4/",
    "freeShipping": false,
    "firstSeen": "2026-12-09T01:51:37Z",
-   "lastSeen": "2026-12-10T22:48:30Z",
+   "lastSeen": "2026-12-11T12:02:35Z",
    "image": "https://cdn11.bigcommerce.com/s-2ooutu2zpl/images/stencil/640w/products/37724/40599/AF-01-904E__79387.1509506428.jpg?c=2"
   },
   {
@@ -215,7 +198,7 @@
    "url": "https://atlanticcigar.com/arturo-fuente-casa-fuente-robusto/",
    "freeShipping": false,
    "firstSeen": "2026-12-09T01:51:37Z",
-   "lastSeen": "2026-12-10T22:48:30Z",
+   "lastSeen": "2026-12-11T12:02:35Z",
    "image": "https://cdn11.bigcommerce.com/s-2ooutu2zpl/images/stencil/640w/products/44270/51427/AFCF-01-105E__98607.1639423649.jpg?c=2"
   },
   {
@@ -232,7 +215,7 @@
    "url": "https://atlanticcigar.com/arturo-fuente-opusx-perfecxion-x/",
    "freeShipping": false,
    "firstSeen": "2026-12-09T01:51:37Z",
-   "lastSeen": "2026-12-10T22:48:30Z",
+   "lastSeen": "2026-12-11T12:02:35Z",
    "image": "https://cdn11.bigcommerce.com/s-2ooutu2zpl/images/stencil/640w/products/37750/40627/Perfecxion-X7204__23326.1509506471.jpg?c=2"
   },
   {
@@ -250,7 +233,7 @@
    "url": "https://atlanticcigar.com/atabey-brujos-4-7-8x52/",
    "freeShipping": false,
    "firstSeen": "2026-11-05T17:28:04Z",
-   "lastSeen": "2026-12-10T22:48:30Z",
+   "lastSeen": "2026-12-11T12:02:35Z",
    "image": "https://cdn11.bigcommerce.com/s-2ooutu2zpl/images/stencil/640w/products/41909/46403/ABY-01-100E__84788.1545082975.jpg?c=2"
   },
   {
@@ -267,7 +250,7 @@
    "url": "https://atlanticcigar.com/arturo-fuente-rare-pink-vintage-1960s-series-queen-of-hearts/",
    "freeShipping": false,
    "firstSeen": "2026-12-09T01:51:37Z",
-   "lastSeen": "2026-12-10T22:48:30Z",
+   "lastSeen": "2026-12-11T12:02:35Z",
    "image": "https://cdn11.bigcommerce.com/s-2ooutu2zpl/images/stencil/640w/products/45184/53402/Arturo-Fuente-Rare-Pink-Vintage-1960s-Series-Queen-of-Hearts-Box__66136.1670881708.jpg?c=2"
   },
   {
@@ -284,7 +267,7 @@
    "url": "https://atlanticcigar.com/arturo-fuente-opusx-pussy-cat/",
    "freeShipping": false,
    "firstSeen": "2026-12-09T01:51:37Z",
-   "lastSeen": "2026-12-10T22:48:30Z",
+   "lastSeen": "2026-12-11T12:02:35Z",
    "image": "https://cdn11.bigcommerce.com/s-2ooutu2zpl/images/stencil/640w/products/42228/47047/AF-01-916E__61334.1557930876.jpg?c=2"
   },
   {
@@ -301,7 +284,7 @@
    "url": "https://atlanticcigar.com/arturo-fuente-rare-pink-vintage-1960s-series-signature/",
    "freeShipping": false,
    "firstSeen": "2026-12-09T01:51:37Z",
-   "lastSeen": "2026-12-10T22:48:30Z",
+   "lastSeen": "2026-12-11T12:02:35Z",
    "image": "https://cdn11.bigcommerce.com/s-2ooutu2zpl/images/stencil/640w/products/45191/53426/Arturo-Fuente-Rare-Pink-Vintage-1960s-Series-Signature-Box__69919.1670956499.jpg?c=2"
   },
   {
@@ -318,7 +301,7 @@
    "url": "https://atlanticcigar.com/davidoff-grand-cru-series-grand-cru-toro-1/",
    "freeShipping": false,
    "firstSeen": "2026-11-05T17:28:04Z",
-   "lastSeen": "2026-12-10T22:48:30Z",
+   "lastSeen": "2026-12-11T12:02:35Z",
    "image": "https://cdn11.bigcommerce.com/s-2ooutu2zpl/images/stencil/640w/products/36593/39365/DAV-01-256E__96180.1509503931.jpg?c=2"
   },
   {
@@ -335,7 +318,7 @@
    "url": "https://atlanticcigar.com/padron-1926-series-no-40-torpedo-maduro/",
    "freeShipping": false,
    "firstSeen": "2026-11-10T20:56:47Z",
-   "lastSeen": "2026-12-10T22:48:30Z",
+   "lastSeen": "2026-12-11T12:02:35Z",
    "image": "https://cdn11.bigcommerce.com/s-2ooutu2zpl/images/stencil/640w/products/37808/40686/No-40-Torpedo-Maduro9087__86072.1509506584.jpg?c=2"
   },
   {
@@ -352,7 +335,7 @@
    "url": "https://atlanticcigar.com/padron-1926-series-no-40-torpedo-natural/",
    "freeShipping": false,
    "firstSeen": "2026-11-13T19:07:49Z",
-   "lastSeen": "2026-12-10T22:48:30Z",
+   "lastSeen": "2026-12-11T12:02:35Z",
    "image": "https://cdn11.bigcommerce.com/s-2ooutu2zpl/images/stencil/640w/products/37818/40695/No-40-Torpedo-Natural9089__99137.1509506598.jpg?c=2"
   },
   {
@@ -370,7 +353,7 @@
    "url": "https://atlanticcigar.com/paul-garmirian-35th-anniversary-connoisseur-6x52/",
    "freeShipping": false,
    "firstSeen": "2026-11-05T17:28:04Z",
-   "lastSeen": "2026-12-10T22:48:30Z",
+   "lastSeen": "2026-12-11T12:02:35Z",
    "image": "https://cdn11.bigcommerce.com/s-2ooutu2zpl/images/stencil/640w/products/47246/59638/Paul_Garmirian_35th_Anniversary_Connoisseur_Box__12492.1761153413.jpg?c=2"
   },
   {
@@ -387,7 +370,7 @@
    "url": "https://atlanticcigar.com/arturo-fuente-rare-pink-vintage-1960s-series-work-of-art/",
    "freeShipping": false,
    "firstSeen": "2026-12-09T01:51:37Z",
-   "lastSeen": "2026-12-10T22:48:30Z",
+   "lastSeen": "2026-12-11T12:02:35Z",
    "image": "https://cdn11.bigcommerce.com/s-2ooutu2zpl/images/stencil/640w/products/43905/50705/AF-01-852E__96001.1623360806.jpg?c=2"
   },
   {
@@ -405,7 +388,7 @@
    "url": "https://atlanticcigar.com/viaje-full-moon-13th-anniversary-maduro-limited-edition-gran-toro-bp-6x60/",
    "freeShipping": false,
    "firstSeen": "2026-11-11T16:02:12Z",
-   "lastSeen": "2026-12-10T22:48:30Z",
+   "lastSeen": "2026-12-11T12:02:35Z",
    "image": "https://cdn11.bigcommerce.com/s-2ooutu2zpl/images/stencil/640w/products/47943/61268/2eb0e535-7c9b-4d22-b9e3-43cce91ab47f__04615.1793284903.png?c=2"
   },
   {
@@ -423,7 +406,7 @@
    "url": "https://atlanticcigar.com/viaje-full-moon-13th-anniversary-natural-limited-edition-gran-toro-bp-6x60/",
    "freeShipping": false,
    "firstSeen": "2026-11-11T16:02:12Z",
-   "lastSeen": "2026-12-10T22:48:30Z",
+   "lastSeen": "2026-12-11T12:02:35Z",
    "image": "https://cdn11.bigcommerce.com/s-2ooutu2zpl/images/stencil/640w/products/47942/61266/24b3e881-00e1-4667-96a6-3351d316b82a__93900.1793284847.png?c=2"
   },
   {
@@ -440,7 +423,7 @@
    "url": "https://atlanticcigar.com/padron-1926-series-no-1-natural/",
    "freeShipping": false,
    "firstSeen": "2026-11-05T17:28:04Z",
-   "lastSeen": "2026-12-10T22:48:30Z",
+   "lastSeen": "2026-12-11T12:02:35Z",
    "image": "https://cdn11.bigcommerce.com/s-2ooutu2zpl/images/stencil/640w/products/37524/40393/No-1-Natural9071__04523.1509506119.jpg?c=2"
   },
   {
@@ -457,7 +440,7 @@
    "url": "https://atlanticcigar.com/davidoff-signature-series-toro/",
    "freeShipping": false,
    "firstSeen": "2026-11-05T17:28:04Z",
-   "lastSeen": "2026-12-10T22:48:30Z",
+   "lastSeen": "2026-12-11T12:02:35Z",
    "image": "https://cdn11.bigcommerce.com/s-2ooutu2zpl/images/stencil/640w/products/39875/42937/DAV-01-179N__93469.1509509874.jpg?c=2"
   },
   {
@@ -474,7 +457,7 @@
    "url": "https://atlanticcigar.com/davidoff-millennium-series-robusto-1/",
    "freeShipping": false,
    "firstSeen": "2026-11-05T17:28:04Z",
-   "lastSeen": "2026-12-10T22:48:30Z",
+   "lastSeen": "2026-12-11T12:02:35Z",
    "image": "https://cdn11.bigcommerce.com/s-2ooutu2zpl/images/stencil/640w/products/38378/58501/Davidoff_Millennium_Series_Robusto_Box__86558.1742326677.jpg?c=2"
   },
   {
@@ -492,7 +475,7 @@
    "url": "https://atlanticcigar.com/liga-privada-h99-connecticut-corojo-super-ancho-6x60/",
    "freeShipping": false,
    "firstSeen": "2026-11-05T17:28:04Z",
-   "lastSeen": "2026-12-10T22:48:30Z",
+   "lastSeen": "2026-12-11T12:02:35Z",
    "image": "https://cdn11.bigcommerce.com/s-2ooutu2zpl/images/stencil/640w/products/46493/59400/Liga_Privada_H99_Connecticut_Corojo_Super_Ancho_Box__55873.1793295117.jpg?c=2"
   },
   {
@@ -510,7 +493,7 @@
    "url": "https://atlanticcigar.com/didier-elie-collection-san-andres-6x60/",
    "freeShipping": false,
    "firstSeen": "2026-11-05T17:28:04Z",
-   "lastSeen": "2026-12-10T22:48:30Z",
+   "lastSeen": "2026-12-11T12:02:35Z",
    "image": "https://cdn11.bigcommerce.com/s-2ooutu2zpl/images/stencil/640w/products/47616/60435/Didier_Elie_Collection_San_Andres_Box__85354.1775240350.jpg?c=2"
   },
   {
@@ -528,7 +511,7 @@
    "url": "https://atlanticcigar.com/didier-jill-collection-habano-maduro-6x60/",
    "freeShipping": false,
    "firstSeen": "2026-11-05T17:28:04Z",
-   "lastSeen": "2026-12-10T22:48:30Z",
+   "lastSeen": "2026-12-11T12:02:35Z",
    "image": "https://cdn11.bigcommerce.com/s-2ooutu2zpl/images/stencil/640w/products/47612/60430/Didier_Jill_Collection_Habano_Maduro_Box__31564.1775239591.jpg?c=2"
   },
   {
@@ -545,7 +528,7 @@
    "url": "https://atlanticcigar.com/padron-1926-series-no-9-maduro/",
    "freeShipping": false,
    "firstSeen": "2026-11-10T20:56:47Z",
-   "lastSeen": "2026-12-10T22:48:30Z",
+   "lastSeen": "2026-12-11T12:02:35Z",
    "image": "https://cdn11.bigcommerce.com/s-2ooutu2zpl/images/stencil/640w/products/37548/40419/PAD-01-263M__03676.1509506155.jpg?c=2"
   },
   {
@@ -562,7 +545,7 @@
    "url": "https://atlanticcigar.com/padron-1926-series-no-9-natural/",
    "freeShipping": false,
    "firstSeen": "2026-11-05T17:28:04Z",
-   "lastSeen": "2026-12-10T22:48:30Z",
+   "lastSeen": "2026-12-11T12:02:35Z",
    "image": "https://cdn11.bigcommerce.com/s-2ooutu2zpl/images/stencil/640w/products/37562/40433/No-9-Natural9085__90953.1509506178.jpg?c=2"
   },
   {
@@ -579,7 +562,7 @@
    "url": "https://atlanticcigar.com/davidoff-aniversario-series-no-3-tubos/",
    "freeShipping": false,
    "firstSeen": "2026-11-05T17:28:04Z",
-   "lastSeen": "2026-12-10T22:48:30Z",
+   "lastSeen": "2026-12-11T12:02:35Z",
    "image": "https://cdn11.bigcommerce.com/s-2ooutu2zpl/images/stencil/640w/products/40236/43308/DAV-01-452N__40222.1509510500.jpg?c=2"
   },
   {
@@ -596,7 +579,7 @@
    "url": "https://atlanticcigar.com/davidoff-grand-cru-series-grand-cru-robusto-1/",
    "freeShipping": false,
    "firstSeen": "2026-11-05T17:28:04Z",
-   "lastSeen": "2026-12-10T22:48:30Z",
+   "lastSeen": "2026-12-11T12:02:35Z",
    "image": "https://cdn11.bigcommerce.com/s-2ooutu2zpl/images/stencil/640w/products/36573/39343/DAV-01-255E__31243.1509503909.jpg?c=2"
   },
   {
@@ -613,7 +596,7 @@
    "url": "https://atlanticcigar.com/ashton-estate-sun-grown-esg-24-perfecto/",
    "freeShipping": false,
    "firstSeen": "2026-11-05T17:28:04Z",
-   "lastSeen": "2026-12-10T22:48:30Z",
+   "lastSeen": "2026-12-11T12:02:35Z",
    "image": "https://cdn11.bigcommerce.com/s-2ooutu2zpl/images/stencil/640w/products/36140/38869/ESG-NO24__94111.1509503055.jpg?c=2"
   },
   {
@@ -631,7 +614,7 @@
    "url": "https://atlanticcigar.com/el-septimo-the-sacred-arts-collection-rembrandt-7x54/",
    "freeShipping": false,
    "firstSeen": "2026-11-05T17:28:04Z",
-   "lastSeen": "2026-12-10T22:48:30Z",
+   "lastSeen": "2026-12-11T12:02:35Z",
    "image": "https://cdn11.bigcommerce.com/s-2ooutu2zpl/images/stencil/640w/products/45609/54692/El-Septimo-The-Sacred-Arts-Collection-Rembrandt-Box__72969.1687791081.jpg?c=2"
   },
   {
@@ -648,7 +631,7 @@
    "url": "https://atlanticcigar.com/davidoff-aniversario-series-special-r/",
    "freeShipping": false,
    "firstSeen": "2026-11-05T17:28:04Z",
-   "lastSeen": "2026-12-10T22:48:30Z",
+   "lastSeen": "2026-12-11T12:02:35Z",
    "image": "https://cdn11.bigcommerce.com/s-2ooutu2zpl/images/stencil/640w/products/39216/42218/DAV-01-400N__27737.1509508611.jpg?c=2"
   },
   {
@@ -665,7 +648,7 @@
    "url": "https://atlanticcigar.com/ashton-estate-sun-grown-esg-22-belicoso/",
    "freeShipping": false,
    "firstSeen": "2026-11-05T17:28:04Z",
-   "lastSeen": "2026-12-10T22:48:30Z",
+   "lastSeen": "2026-12-11T12:02:35Z",
    "image": "https://cdn11.bigcommerce.com/s-2ooutu2zpl/images/stencil/640w/products/36116/38838/ASH-01-802S__63554.1509502922.jpg?c=2"
   },
   {
@@ -682,7 +665,7 @@
    "url": "https://atlanticcigar.com/davidoff-signature-series-6000/",
    "freeShipping": false,
    "firstSeen": "2026-11-05T17:28:04Z",
-   "lastSeen": "2026-12-10T22:48:30Z",
+   "lastSeen": "2026-12-11T12:02:35Z",
    "image": "https://cdn11.bigcommerce.com/s-2ooutu2zpl/images/stencil/640w/products/38388/41345/DAV-01-355N__71623.1509507303.jpg?c=2"
   },
   {
@@ -699,7 +682,7 @@
    "url": "https://atlanticcigar.com/davidoff-signature-series-no-2/",
    "freeShipping": false,
    "firstSeen": "2026-11-05T17:28:04Z",
-   "lastSeen": "2026-12-10T22:48:30Z",
+   "lastSeen": "2026-12-11T12:02:35Z",
    "image": "https://cdn11.bigcommerce.com/s-2ooutu2zpl/images/stencil/640w/products/40895/44461/DAV-01-301N__61973.1518200353.jpg?c=2"
   },
   {
@@ -716,7 +699,7 @@
    "url": "https://atlanticcigar.com/davidoff-aniversario-series-special-t/",
    "freeShipping": false,
    "firstSeen": "2026-11-05T17:28:04Z",
-   "lastSeen": "2026-12-10T22:48:30Z",
+   "lastSeen": "2026-12-11T12:02:35Z",
    "image": "https://cdn11.bigcommerce.com/s-2ooutu2zpl/images/stencil/640w/products/39269/42275/DAV-01-404N__86773.1509508677.jpg?c=2"
   },
   {
@@ -733,7 +716,7 @@
    "url": "https://atlanticcigar.com/arturo-fuente-don-carlos-edicion-de-aniversario-80th-eye-of-the-bull/",
    "freeShipping": false,
    "firstSeen": "2026-12-09T01:51:37Z",
-   "lastSeen": "2026-12-10T22:48:30Z",
+   "lastSeen": "2026-12-11T12:02:35Z",
    "image": "https://cdn11.bigcommerce.com/s-2ooutu2zpl/images/stencil/640w/products/45765/56120/Arturo_Fuente_Don_Carlos_Edicion_de_Aniversario_80th_Eye_of_the_Bull_Box__46879.1702404714.jpg?c=2"
   },
   {
@@ -751,7 +734,7 @@
    "url": "https://atlanticcigar.com/el-septimo-the-sacred-arts-collection-leonardo-da-vinci-7-50x40/",
    "freeShipping": false,
    "firstSeen": "2026-11-05T17:28:04Z",
-   "lastSeen": "2026-12-10T22:48:30Z",
+   "lastSeen": "2026-12-11T12:02:35Z",
    "image": "https://cdn11.bigcommerce.com/s-2ooutu2zpl/images/stencil/640w/products/46029/56019/El_Septimo_The_Sacred_Arts_Collection_Leonardo_da_Vinci_Box__29299.1701795008.jpg?c=2"
   },
   {
@@ -768,7 +751,7 @@
    "url": "https://atlanticcigar.com/padron-1926-series-no-2-belicoso-maduro/",
    "freeShipping": false,
    "firstSeen": "2026-11-05T17:28:04Z",
-   "lastSeen": "2026-12-10T22:48:30Z",
+   "lastSeen": "2026-12-11T12:02:35Z",
    "image": "https://cdn11.bigcommerce.com/s-2ooutu2zpl/images/stencil/640w/products/37581/40452/No-2-Belicoso-Maduro9073__36826.1509506197.jpg?c=2"
   },
   {
@@ -785,7 +768,7 @@
    "url": "https://atlanticcigar.com/padron-1926-series-no-2-belicoso-natural/",
    "freeShipping": false,
    "firstSeen": "2026-12-09T01:51:37Z",
-   "lastSeen": "2026-12-10T22:48:30Z",
+   "lastSeen": "2026-12-11T12:02:35Z",
    "image": "https://cdn11.bigcommerce.com/s-2ooutu2zpl/images/stencil/640w/products/37600/40472/No-2-Belicoso-Natural9075__10933.1509506220.jpg?c=2"
   },
   {
@@ -803,7 +786,7 @@
    "url": "https://atlanticcigar.com/the-tabernacle-broadleaf-knight-commander-figurado-6-3-4x52/",
    "freeShipping": false,
    "firstSeen": "2026-12-10T05:42:57Z",
-   "lastSeen": "2026-12-10T22:48:30Z",
+   "lastSeen": "2026-12-11T12:02:35Z",
    "image": "https://cdn11.bigcommerce.com/s-2ooutu2zpl/images/stencil/640w/products/45641/55707/The-Tabernacle-Broadleaf-Knight-Commander-Figurado-Box__28942.1698676489.jpg?c=2"
   },
   {
@@ -820,7 +803,7 @@
    "url": "https://atlanticcigar.com/la-aroma-de-cuba-noblesse-monarchy/",
    "freeShipping": false,
    "firstSeen": "2026-12-09T01:51:37Z",
-   "lastSeen": "2026-12-10T22:48:30Z",
+   "lastSeen": "2026-12-11T12:02:35Z",
    "image": "https://cdn11.bigcommerce.com/s-2ooutu2zpl/images/stencil/640w/products/46425/57208/La_Aroma_De_Cuba_Noblesse_Monarchy_Box__32182.1717624618.jpg?c=2"
   },
   {
@@ -837,7 +820,7 @@
    "url": "https://atlanticcigar.com/paul-garmirian-20th-anniversary-l-e-belicoso/",
    "freeShipping": false,
    "firstSeen": "2026-12-09T01:51:37Z",
-   "lastSeen": "2026-12-10T22:48:30Z",
+   "lastSeen": "2026-12-11T12:02:35Z",
    "image": "https://cdn11.bigcommerce.com/s-2ooutu2zpl/images/stencil/640w/products/40706/43835/PG-01-304CM__99327.1509511424.jpg?c=2"
   },
   {
@@ -854,7 +837,7 @@
    "url": "https://atlanticcigar.com/ashton-estate-sun-grown-esg-20-churchill-1/",
    "freeShipping": false,
    "firstSeen": "2026-12-10T05:42:57Z",
-   "lastSeen": "2026-12-10T22:48:30Z",
+   "lastSeen": "2026-12-11T12:02:35Z",
    "image": "https://cdn11.bigcommerce.com/s-2ooutu2zpl/images/stencil/640w/products/36100/38821/ESG-20-Churchill7287__18177.1509502895.jpg?c=2"
   },
   {
@@ -871,7 +854,7 @@
    "url": "https://atlanticcigar.com/ashton-estate-sun-grown-esg-23-toro/",
    "freeShipping": false,
    "firstSeen": "2026-12-10T05:42:57Z",
-   "lastSeen": "2026-12-10T22:48:30Z",
+   "lastSeen": "2026-12-11T12:02:35Z",
    "image": "https://cdn11.bigcommerce.com/s-2ooutu2zpl/images/stencil/640w/products/36119/38840/ESG-23-Toro7290__49435.1509502946.jpg?c=2"
   },
   {
@@ -888,7 +871,7 @@
    "url": "https://atlanticcigar.com/davidoff-millennium-series-robusto-tubos-1/",
    "freeShipping": false,
    "firstSeen": "2026-12-10T05:42:57Z",
-   "lastSeen": "2026-12-10T22:48:30Z",
+   "lastSeen": "2026-12-11T12:02:35Z",
    "image": "https://cdn11.bigcommerce.com/s-2ooutu2zpl/images/stencil/640w/products/38652/58497/Davidoff_Millennium_Series_Robusto_Tubos_Box__79481.1742325984.jpg?c=2"
   },
   {
@@ -906,7 +889,7 @@
    "url": "https://atlanticcigar.com/montecristo-90th-anniversary-nacional-5-1-2x56/",
    "freeShipping": false,
    "firstSeen": "2026-12-10T05:42:57Z",
-   "lastSeen": "2026-12-10T22:48:30Z",
+   "lastSeen": "2026-12-11T12:02:35Z",
    "image": "https://cdn11.bigcommerce.com/s-2ooutu2zpl/images/stencil/640w/products/47096/59469/Montecristo_90th_Anniversary_Nacional_Box__36465.1756921375.jpg?c=2"
   },
   {
@@ -923,7 +906,7 @@
    "url": "https://atlanticcigar.com/rocky-patel-dbs-sixty/",
    "freeShipping": false,
    "firstSeen": "2026-12-10T05:42:57Z",
-   "lastSeen": "2026-12-10T22:48:30Z",
+   "lastSeen": "2026-12-11T12:02:35Z",
    "image": "https://cdn11.bigcommerce.com/s-2ooutu2zpl/images/stencil/640w/products/45197/53519/Rocky-Patel-DBS-Sixty-Box__41958.1672174812.jpg?c=2"
   },
   {
@@ -940,7 +923,7 @@
    "url": "https://atlanticcigar.com/davidoff-aniversario-series-short-perfecto/",
    "freeShipping": false,
    "firstSeen": "2026-12-10T22:48:30Z",
-   "lastSeen": "2026-12-10T22:48:30Z",
+   "lastSeen": "2026-12-11T12:02:35Z",
    "image": "https://cdn11.bigcommerce.com/s-2ooutu2zpl/images/stencil/640w/products/39342/42363/DAV-01-406N__99653.1509508765.jpg?c=2"
   },
   {
@@ -957,7 +940,7 @@
    "url": "https://atlanticcigar.com/diamond-crown-pyramid-7/",
    "freeShipping": false,
    "firstSeen": "2026-12-10T22:48:30Z",
-   "lastSeen": "2026-12-10T22:48:30Z",
+   "lastSeen": "2026-12-11T12:02:35Z",
    "image": "https://cdn11.bigcommerce.com/s-2ooutu2zpl/images/stencil/640w/products/38717/59856/Diamond_Crown_Pyramid_7_Box__74585.1763502240.jpg?c=2"
   },
   {
