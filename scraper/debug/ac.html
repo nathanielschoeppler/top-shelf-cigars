@@ -129,7 +129,7 @@ var BCData = {};
        const decoder = new TextDecoder();
        return decoder.decode(bytes);
     }
-    window.bodl = JSON.parse(decodeBase64("eyJzZXNzaW9uIjp7ImlkIjoiMTk3YmJkY2YtNTQ4OS00MjRmLWFmNjUtOWMyNzQxNWE3NTZlIiwiZmlyc3RfdG91Y2hfdGltZXN0YW1wIjoiMjAyNi0xMi0xMVQxMjowMzowOSIsImZpcnN0X3RvdWNoX3JlZmVycmFsX3VybCI6IiIsImZpcnN0X3RvdWNoX3JlcXVlc3RfdXJsIjoiaHR0cHM6Ly9hdGxhbnRpY2NpZ2FyLmNvbS9jaWdhcnMvYWxsLWNpZ2Fycy8ifSwic2hvcHBlciI6eyJ2aXNpdG9yX2lkIjoiIiwiY3VzdG9tZXJfaWQiOm51bGwsImVtYWlsIjpudWxsLCJmaXJzdF9uYW1lIjpudWxsLCJsYXN0X25hbWUiOm51bGx9LCJkYXRhX2NvbnNlbnQiOnsiZnVuY3Rpb25hbCI6dHJ1ZSwiYW5hbHl0aWNzIjp0cnVlLCJhZHZlcnRpc2luZyI6dHJ1ZX0sImV2ZW50cyI6W3siYm9kbF92MV9wcm9kdWN0X2NhdGVnb3J5X3ZpZXdlZCI6eyJldmVudF9pZCI6ImU1ZjZmYjVmLWU1NmMtNDdjYi1iMDEzLWM1Yjk3ZTU2OTYwZSIsImNoYW5uZWxfaWQiOjEsImNhdGVnb3J5X2lkIjozODAsImNhdGVnb3J5X25hbWUiOiJBbGwgQ2lnYXJzIiwibGluZV9pdGVtcyI6W3sicHJvZHVjdF9pZCI6IjQ1OTU3Iiwic2t1IjpudWxsLCJ2YXJpYW50X2lkIjpudWxsLCJwcm9kdWN0X25hbWUiOiJNZWVyYXBmZWwgRXJuZXN0IERvdWJsZSBSb2J1c3RvICg1LTMvNHg1MikiLCJnaWZ0X2NlcnRpZmljYXRlX2lkIjpudWxsLCJnaWZ0X2NlcnRpZmljYXRlX25hbWUiOm51bGwsImdpZnRfY2VydGlmaWNhdGVfdGhlbWUiOm51bGwsInB1cmNoYXNlX3ByaWNlIjo5NzAuMCwic2FsZV9wcmljZSI6OTcwLjAsImJhc2VfcHJpY2UiOm51bGwsInJldGFpbF9wcmljZSI6bnVsbCwicXVhbnRpdHkiOm51bGwsImRpc2NvdW50IjpudWxsLCJjb3Vwb25fYW1vdW50IjpudWxsLCJpbmRleCI6MCwiYnJhbmRfbmFtZSI6Ik1lZXJhcGZlbCBFcm5lc3QiLCJjYXRlZ29yeV9uYW1lcyI6WyJBbGwgQ2lnYXJzIl0sImN1cnJlbmN5IjoiVVNEIn0seyJwcm9kdWN0X2lkIjoiNDU5NTAiLCJza3UiOm51bGwsInZhcmlhbnRfaWQiOm51bGwsInByb2R1Y3RfbmFtZSI6Ik1lZXJhcGZlbCBNZWlyIERvdWJsZSBSb2J1c3RvICg1LTMvNHg1MikiLCJnaWZ0X2NlcnRpZmljYXRlX2lkIjpudWxsLCJnaWZ0X2NlcnRpZmljYXRlX25hbWUiOm51bGwsImdpZnRfY2VydGlmaWNhdGVfdGhlbWUiOm51bGwsInB1cmNoYXNlX3ByaWNlIjo5NzAuMCwic2FsZV9wcmljZSI6OTcwLjAsImJhc2VfcHJpY2UiOm51bGwsInJldGFpbF9wcmljZSI6bnVsbCwicXVhbnRpdHkiOm51bGwsImRpc2NvdW50IjpudWxsLCJjb3Vwb25fYW1vdW50IjpudWxsLCJpbmRleCI6MSwiYnJhbmRfbmFtZSI6Ik1lZXJhcGZlbCBNZWlyIiwiY2F0ZWdvcnlfbmFtZXMiOlsiQWxsIENpZ2FycyJdLCJjdXJyZW5jeSI6IlVTRCJ9LHsicHJvZHVjdF9pZCI6IjM3MjYwIiwic2t1IjpudWxsLCJ2YXJpYW50X2lkIjpudWxsLCJwcm9kdWN0X25hbWUiOiJMYSBGbG9yIERvbWluaWNhbmEgTGlnZXJvIEwtR3JhbnUiLCJnaWZ0X2NlcnRpZmljYXRlX2lkIjpudWxsLCJnaWZ0X2NlcnRpZmljYXRlX25hbWUiOm51bGwsImdpZnRfY2VydGlmaWNhdGVfdGhlbWUiOm51bGwsInB1cmNoYXNlX3ByaWNlIjoxMDcxLjAsInNhbGVfcHJpY2UiOjEwNzEuMCwiYmFzZV9wcmljZSI6bnVsbCwicmV0YWlsX3ByaWNlIjoxMTkwLjAsInF1YW50aXR5IjowLCJkaXNjb3VudCI6MTE5LjAsImNvdXBvbl9hbW91bnQiOm51bGwsImluZGV4IjoyLCJicmFuZF9uYW1lIjoiTGEgRmxvciBEb21pbmljYW5hIExpZ2VybyIsImNhdGVnb3J5X25hbWVzIjpbIkFsbCBDaWdhcnMiXSwiY3VycmVuY3kiOiJVU0QifSx7InByb2R1Y3RfaWQiOiI0MzgzMiIsInNrdSI6bnVsbCwidmFyaWFudF9pZCI6bnVsbCwicHJvZHVjdF9uYW1lIjoiQnlyb24gMjFzdCBDZW50dXJ5IEVsZWdhbnRlcyAoNi0xLzh4NTUpIiwiZ2lmdF9jZXJ0aWZpY2F0ZV9pZCI6bnVsbCwiZ2lmdF9jZXJ0aWZpY2F0ZV9uYW1lIjpudWxsLCJnaWZ0X2NlcnRpZmljYXRlX3RoZW1lIjpudWxsLCJwdXJjaGFzZV9wcmljZSI6MTEzNy40NSwic2FsZV9wcmljZSI6MTEzNy40NSwiYmFzZV9wcmljZSI6bnVsbCwicmV0YWlsX3ByaWNlIjoxMTM3LjUsInF1YW50aXR5IjowLCJkaXNjb3VudCI6MC4wNSwiY291cG9uX2Ftb3VudCI6bnVsbCwiaW5kZXgiOjMsImJyYW5kX25hbWUiOiJCeXJvbiAyMXN0IENlbnR1cnkiLCJjYXRlZ29yeV9uYW1lcyI6WyJBbGwgQ2lnYXJzIl0sImN1cnJlbmN5IjoiVVNEIn0seyJwcm9kdWN0X2lkIjoiNDE5MTIiLCJza3UiOm51bGwsInZhcmlhbnRfaWQiOm51bGwsInByb2R1Y3RfbmFtZSI6IkF0YWJleVx0Uml0b3MgKDYgMS84eDU1KSIsImdpZnRfY2VydGlmaWNhdGVfaWQiOm51bGwsImdpZnRfY2VydGlmaWNhdGVfbmFtZSI6bnVsbCwiZ2lmdF9jZXJ0aWZpY2F0ZV90aGVtZSI6bnVsbCwicHVyY2hhc2VfcHJpY2UiOjExMzcuNDUsInNhbGVfcHJpY2UiOjExMzcuNDUsImJhc2VfcHJpY2UiOm51bGwsInJldGFpbF9wcmljZSI6MTEzNy41LCJxdWFudGl0eSI6MiwiZGlzY291bnQiOjAuMDUsImNvdXBvbl9hbW91bnQiOm51bGwsImluZGV4Ijo0LCJicmFuZF9uYW1lIjoiQXRhYmV5IiwiY2F0ZWdvcnlfbmFtZXMiOlsiQWxsIENpZ2FycyJdLCJjdXJyZW5jeSI6IlVTRCJ9LHsicHJvZHVjdF9pZCI6IjQ1ODI5Iiwic2t1IjpudWxsLCJ2YXJpYW50X2lkIjpudWxsLCJwcm9kdWN0X25hbWUiOiJBdGFiZXkgU3Bpcml0dXMgKDctMS8yeDQwKSIsImdpZnRfY2VydGlmaWNhdGVfaWQiOm51bGwsImdpZnRfY2VydGlmaWNhdGVfbmFtZSI6bnVsbCwiZ2lmdF9jZXJ0aWZpY2F0ZV90aGVtZSI6bnVsbCwicHVyY2hhc2VfcHJpY2UiOjEwMzcuNDUsInNhbGVfcHJpY2UiOjEwMzcuNDUsImJhc2VfcHJpY2UiOm51bGwsInJldGFpbF9wcmljZSI6MTAzNy41LCJxdWFudGl0eSI6MywiZGlzY291bnQiOjAuMDUsImNvdXBvbl9hbW91bnQiOm51bGwsImluZGV4Ijo1LCJicmFuZF9uYW1lIjoiQXRhYmV5IiwiY2F0ZWdvcnlfbmFtZXMiOlsiQWxsIENpZ2FycyJdLCJjdXJyZW5jeSI6IlVTRCJ9LHsicHJvZHVjdF9pZCI6IjQxOTE2Iiwic2t1IjpudWxsLCJ2YXJpYW50X2lkIjpudWxsLCJwcm9kdWN0X25hbWUiOiJCeXJvbiAxOXRoIENlbnR1cnkgR3JhbmQgUG9lbWFzICg2eDU2KSIsImdpZnRfY2VydGlmaWNhdGVfaWQiOm51bGwsImdpZnRfY2VydGlmaWNhdGVfbmFtZSI6bnVsbCwiZ2lmdF9jZXJ0aWZpY2F0ZV90aGVtZSI6bnVsbCwicHVyY2hhc2VfcHJpY2UiOjExMzcuNDUsInNhbGVfcHJpY2UiOjExMzcuNDUsImJhc2VfcHJpY2UiOm51bGwsInJldGFpbF9wcmljZSI6MTEzNy41LCJxdWFudGl0eSI6MCwiZGlzY291bnQiOjAuMDUsImNvdXBvbl9hbW91bnQiOm51bGwsImluZGV4Ijo2LCJicmFuZF9uYW1lIjoiQnlyb24gMTl0aCBDZW50dXJ5IiwiY2F0ZWdvcnlfbmFtZXMiOlsiQWxsIENpZ2FycyJdLCJjdXJyZW5jeSI6IlVTRCJ9LHsicHJvZHVjdF9pZCI6IjQxOTE3Iiwic2t1IjpudWxsLCJ2YXJpYW50X2lkIjpudWxsLCJwcm9kdWN0X25hbWUiOiJCeXJvbiAyMHRoIENlbnR1cnkgSGFiYW5lcm9zICg2eDU2KSIsImdpZnRfY2VydGlmaWNhdGVfaWQiOm51bGwsImdpZnRfY2VydGlmaWNhdGVfbmFtZSI6bnVsbCwiZ2lmdF9jZXJ0aWZpY2F0ZV90aGVtZSI6bnVsbCwicHVyY2hhc2VfcHJpY2UiOjExMzcuNDUsInNhbGVfcHJpY2UiOjExMzcuNDUsImJhc2VfcHJpY2UiOm51bGwsInJldGFpbF9wcmljZSI6MTEzNy41LCJxdWFudGl0eSI6MCwiZGlzY291bnQiOjAuMDUsImNvdXBvbl9hbW91bnQiOm51bGwsImluZGV4Ijo3LCJicmFuZF9uYW1lIjoiQnlyb24gMjB0aCBDZW50dXJ5IiwiY2F0ZWdvcnlfbmFtZXMiOlsiQWxsIENpZ2FycyJdLCJjdXJyZW5jeSI6IlVTRCJ9LHsicHJvZHVjdF9pZCI6IjQ1ODA1Iiwic2t1IjpudWxsLCJ2YXJpYW50X2lkIjpudWxsLCJwcm9kdWN0X25hbWUiOiJEb24gUGVwaW4gR2FyY2lhIDIwdGggQW5uaXZlcnNhcnkgTEUgMjAyMyBUb3JvIiwiZ2lmdF9jZXJ0aWZpY2F0ZV9pZCI6bnVsbCwiZ2lmdF9jZXJ0aWZpY2F0ZV9uYW1lIjpudWxsLCJnaWZ0X2NlcnRpZmljYXRlX3RoZW1lIjpudWxsLCJwdXJjaGFzZV9wcmljZSI6NTIwLjAsInNhbGVfcHJpY2UiOjUyMC4wLCJiYXNlX3ByaWNlIjpudWxsLCJyZXRhaWxfcHJpY2UiOjgwMC4wLCJxdWFudGl0eSI6MCwiZGlzY291bnQiOjI4MC4wLCJjb3Vwb25fYW1vdW50IjpudWxsLCJpbmRleCI6OCwiYnJhbmRfbmFtZSI6IkRvbiBQZXBpbiBHYXJjaWEgMjB0aCBBbm5pdmVyc2FyeSBMRSAyMDIzIiwiY2F0ZWdvcnlfbmFtZXMiOlsiQWxsIENpZ2FycyJdLCJjdXJyZW5jeSI6IlVTRCJ9LHsicHJvZHVjdF9pZCI6IjQyNTYyIiwic2t1IjpudWxsLCJ2YXJpYW50X2lkIjpudWxsLCJwcm9kdWN0X25hbWUiOiJMYXJzIFRldGVucyBHcmFzcyBCaWcgVG9ycGVkbyAyMC1QYWNrIiwiZ2lmdF9jZXJ0aWZpY2F0ZV9pZCI6bnVsbCwiZ2lmdF9jZXJ0aWZpY2F0ZV9uYW1lIjpudWxsLCJnaWZ0X2NlcnRpZmljYXRlX3RoZW1lIjpudWxsLCJwdXJjaGFzZV9wcmljZSI6Mjg4LjAsInNhbGVfcHJpY2UiOjI4OC4wLCJiYXNlX3ByaWNlIjpudWxsLCJyZXRhaWxfcHJpY2UiOjkwMC4wLCJxdWFudGl0eSI6bnVsbCwiZGlzY291bnQiOjYxMi4wLCJjb3Vwb25fYW1vdW50IjpudWxsLCJpbmRleCI6OSwiYnJhbmRfbmFtZSI6IkxhcnMgVGV0ZW5zIiwiY2F0ZWdvcnlfbmFtZXMiOlsiQWxsIENpZ2FycyJdLCJjdXJyZW5jeSI6IlVTRCJ9LHsicHJvZHVjdF9pZCI6IjQ1MTg2Iiwic2t1IjpudWxsLCJ2YXJpYW50X2lkIjpudWxsLCJwcm9kdWN0X25hbWUiOiJBcnR1cm8gRnVlbnRlIE9wdXNYIEZvcmJpZGRlbiBFbCBCZXNvIFByb2hpYmlkbyIsImdpZnRfY2VydGlmaWNhdGVfaWQiOm51bGwsImdpZnRfY2VydGlmaWNhdGVfbmFtZSI6bnVsbCwiZ2lmdF9jZXJ0aWZpY2F0ZV90aGVtZSI6bnVsbCwicHVyY2hhc2VfcHJpY2UiOjU0Ljc2LCJzYWxlX3ByaWNlIjo1NC43NiwiYmFzZV9wcmljZSI6bnVsbCwicmV0YWlsX3ByaWNlIjpudWxsLCJxdWFudGl0eSI6MzQsImRpc2NvdW50IjpudWxsLCJjb3Vwb25fYW1vdW50IjpudWxsLCJpbmRleCI6MTAsImJyYW5kX25hbWUiOiJBcnR1cm8gRnVlbnRlIE9wdXNYIEZvcmJpZGRlbiIsImNhdGVnb3J5X25hbWVzIjpbIkFsbCBDaWdhcnMiXSwiY3VycmVuY3kiOiJVU0QifSx7InByb2R1Y3RfaWQiOiI0ODAzMSIsInNrdSI6bnVsbCwidmFyaWFudF9pZCI6bnVsbCwicHJvZHVjdF9uYW1lIjoiQXJ0dXJvIEZ1ZW50ZSBPcHVzWCBUZW1wbG8gZGUgT3JvICMxICg2LTEvOHg1MCkiLCJnaWZ0X2NlcnRpZmljYXRlX2lkIjpudWxsLCJnaWZ0X2NlcnRpZmljYXRlX25hbWUiOm51bGwsImdpZnRfY2VydGlmaWNhdGVfdGhlbWUiOm51bGwsInB1cmNoYXNlX3ByaWNlIjo1OC4wOCwic2FsZV9wcmljZSI6NTguMDgsImJhc2VfcHJpY2UiOm51bGwsInJldGFpbF9wcmljZSI6bnVsbCwicXVhbnRpdHkiOjgyLCJkaXNjb3VudCI6bnVsbCwiY291cG9uX2Ftb3VudCI6bnVsbCwiaW5kZXgiOjExLCJicmFuZF9uYW1lIjoiQXJ0dXJvIEZ1ZW50ZSBPcHVzWCBUZW1wbG8gZGUgT3JvIiwiY2F0ZWdvcnlfbmFtZXMiOlsiQWxsIENpZ2FycyJdLCJjdXJyZW5jeSI6IlVTRCJ9LHsicHJvZHVjdF9pZCI6IjQ4MDMzIiwic2t1IjpudWxsLCJ2YXJpYW50X2lkIjpudWxsLCJwcm9kdWN0X25hbWUiOiJBcnR1cm8gRnVlbnRlIE9wdXNYIFRlbXBsbyBkZSBPcm8gIzEzICg2eDU4KSIsImdpZnRfY2VydGlmaWNhdGVfaWQiOm51bGwsImdpZnRfY2VydGlmaWNhdGVfbmFtZSI6bnVsbCwiZ2lmdF9jZXJ0aWZpY2F0ZV90aGVtZSI6bnVsbCwicHVyY2hhc2VfcHJpY2UiOjYzLjk5LCJzYWxlX3ByaWNlIjo2My45OSwiYmFzZV9wcmljZSI6bnVsbCwicmV0YWlsX3ByaWNlIjpudWxsLCJxdWFudGl0eSI6MzcsImRpc2NvdW50IjpudWxsLCJjb3Vwb25fYW1vdW50IjpudWxsLCJpbmRleCI6MTIsImJyYW5kX25hbWUiOiJBcnR1cm8gRnVlbnRlIE9wdXNYIFRlbXBsbyBkZSBPcm8iLCJjYXRlZ29yeV9uYW1lcyI6WyJBbGwgQ2lnYXJzIl0sImN1cnJlbmN5IjoiVVNEIn0seyJwcm9kdWN0X2lkIjoiNDgwMzIiLCJza3UiOm51bGwsInZhcmlhbnRfaWQiOm51bGwsInByb2R1Y3RfbmFtZSI6IkFydHVybyBGdWVudGUgT3B1c1ggVGVtcGxvIGRlIE9ybyAjOCAoNi0xLzh4NTUpIiwiZ2lmdF9jZXJ0aWZpY2F0ZV9pZCI6bnVsbCwiZ2lmdF9jZXJ0aWZpY2F0ZV9uYW1lIjpudWxsLCJnaWZ0X2NlcnRpZmljYXRlX3RoZW1lIjpudWxsLCJwdXJjaGFzZV9wcmljZSI6NjMuMCwic2FsZV9wcmljZSI6NjMuMCwiYmFzZV9wcmljZSI6bnVsbCwicmV0YWlsX3ByaWNlIjpudWxsLCJxdWFudGl0eSI6NzcsImRpc2NvdW50IjpudWxsLCJjb3Vwb25fYW1vdW50IjpudWxsLCJpbmRleCI6MTMsImJyYW5kX25hbWUiOiJBcnR1cm8gRnVlbnRlIE9wdXNYIFRlbXBsbyBkZSBPcm8iLCJjYXRlZ29yeV9uYW1lcyI6WyJBbGwgQ2lnYXJzIl0sImN1cnJlbmN5IjoiVVNEIn0seyJwcm9kdWN0X2lkIjoiNDgwMjIiLCJza3UiOm51bGwsInZhcmlhbnRfaWQiOm51bGwsInByb2R1Y3RfbmFtZSI6IkFydHVybyBGdWVudGUgT3B1c1ggVG95bWFrZXIncyBWaW50YWdlIFNlcmllcyBCZWxpY29zbyBYWFggMjAxNCIsImdpZnRfY2VydGlmaWNhdGVfaWQiOm51bGwsImdpZnRfY2VydGlmaWNhdGVfbmFtZSI6bnVsbCwiZ2lmdF9jZXJ0aWZpY2F0ZV90aGVtZSI6bnVsbCwicHVyY2hhc2VfcHJpY2UiOjQ3LjI1LCJzYWxlX3ByaWNlIjo0Ny4yNSwiYmFzZV9wcmljZSI6bnVsbCwicmV0YWlsX3ByaWNlIjpudWxsLCJxdWFudGl0eSI6NSwiZGlzY291bnQiOm51bGwsImNvdXBvbl9hbW91bnQiOm51bGwsImluZGV4IjoxNCwiYnJhbmRfbmFtZSI6IkFydHVybyBGdWVudGUgT3B1c1ggVG95bWFrZXIncyBWaW50YWdlIFNlcmllcyIsImNhdGVnb3J5X25hbWVzIjpbIkFsbCBDaWdhcnMiXSwiY3VycmVuY3kiOiJVU0QifSx7InByb2R1Y3RfaWQiOiI0ODAyOCIsInNrdSI6bnVsbCwidmFyaWFudF9pZCI6bnVsbCwicHJvZHVjdF9uYW1lIjoiQXJ0dXJvIEZ1ZW50ZSBPcHVzWCBUb3ltYWtlcidzIFZpbnRhZ2UgU2VyaWVzIEZvcmJpZGRlbiBPc2N1cm8gRWwgR3JhbiBSb2J1c3RvIDIwMjEiLCJnaWZ0X2NlcnRpZmljYXRlX2lkIjpudWxsLCJnaWZ0X2NlcnRpZmljYXRlX25hbWUiOm51bGwsImdpZnRfY2VydGlmaWNhdGVfdGhlbWUiOm51bGwsInB1cmNoYXNlX3ByaWNlIjo1Ny4wOSwic2FsZV9wcmljZSI6NTcuMDksImJhc2VfcHJpY2UiOm51bGwsInJldGFpbF9wcmljZSI6bnVsbCwicXVhbnRpdHkiOjAsImRpc2NvdW50IjpudWxsLCJjb3Vwb25fYW1vdW50IjpudWxsLCJpbmRleCI6MTUsImJyYW5kX25hbWUiOiJBcnR1cm8gRnVlbnRlIE9wdXNYIFRveW1ha2VyJ3MgVmludGFnZSBTZXJpZXMiLCJjYXRlZ29yeV9uYW1lcyI6WyJBbGwgQ2lnYXJzIl0sImN1cnJlbmN5IjoiVVNEIn0seyJwcm9kdWN0X2lkIjoiNDgwMjMiLCJza3UiOm51bGwsInZhcmlhbnRfaWQiOm51bGwsInByb2R1Y3RfbmFtZSI6IkFydHVybyBGdWVudGUgT3B1c1ggVG95bWFrZXIncyBWaW50YWdlIFNlcmllcyBUb3ltYWtlciAyMDIwIiwiZ2lmdF9jZXJ0aWZpY2F0ZV9pZCI6bnVsbCwiZ2lmdF9jZXJ0aWZpY2F0ZV9uYW1lIjpudWxsLCJnaWZ0X2NlcnRpZmljYXRlX3RoZW1lIjpudWxsLCJwdXJjaGFzZV9wcmljZSI6NTkuMDcsInNhbGVfcHJpY2UiOjU5LjA3LCJiYXNlX3ByaWNlIjpudWxsLCJyZXRhaWxfcHJpY2UiOm51bGwsInF1YW50aXR5IjoxNSwiZGlzY291bnQiOm51bGwsImNvdXBvbl9hbW91bnQiOm51bGwsImluZGV4IjoxNiwiYnJhbmRfbmFtZSI6IkFydHVybyBGdWVudGUgT3B1c1ggVG95bWFrZXIncyBWaW50YWdlIFNlcmllcyIsImNhdGVnb3J5X25hbWVzIjpbIkFsbCBDaWdhcnMiXSwiY3VycmVuY3kiOiJVU0QifSx7InByb2R1Y3RfaWQiOiIzNTk2NSIsInNrdSI6bnVsbCwidmFyaWFudF9pZCI6bnVsbCwicHJvZHVjdF9uYW1lIjoiRGF2aWRvZmYgQW5pdmVyc2FyaW8gU2VyaWVzIERvdWJsZSBcIlJcIiIsImdpZnRfY2VydGlmaWNhdGVfaWQiOm51bGwsImdpZnRfY2VydGlmaWNhdGVfbmFtZSI6bnVsbCwiZ2lmdF9jZXJ0aWZpY2F0ZV90aGVtZSI6bnVsbCwicHVyY2hhc2VfcHJpY2UiOjExNzAuMCwic2FsZV9wcmljZSI6MTE3MC4wLCJiYXNlX3ByaWNlIjpudWxsLCJyZXRhaWxfcHJpY2UiOm51bGwsInF1YW50aXR5IjpudWxsLCJkaXNjb3VudCI6bnVsbCwiY291cG9uX2Ftb3VudCI6bnVsbCwiaW5kZXgiOjE3LCJicmFuZF9uYW1lIjoiRGF2aWRvZmYgQW5pdmVyc2FyaW8gU2VyaWVzIiwiY2F0ZWdvcnlfbmFtZXMiOlsiQWxsIENpZ2FycyJdLCJjdXJyZW5jeSI6IlVTRCJ9LHsicHJvZHVjdF9pZCI6IjQ1NDc3Iiwic2t1IjpudWxsLCJ2YXJpYW50X2lkIjpudWxsLCJwcm9kdWN0X25hbWUiOiJNZWVyYXBmZWwgUmljaGFyZCBEb3VibGUgUm9idXN0byAoNS0zLzR4NTIpIiwiZ2lmdF9jZXJ0aWZpY2F0ZV9pZCI6bnVsbCwiZ2lmdF9jZXJ0aWZpY2F0ZV9uYW1lIjpudWxsLCJnaWZ0X2NlcnRpZmljYXRlX3RoZW1lIjpudWxsLCJwdXJjaGFzZV9wcmljZSI6OTcwLjAsInNhbGVfcHJpY2UiOjk3MC4wLCJiYXNlX3ByaWNlIjpudWxsLCJyZXRhaWxfcHJpY2UiOm51bGwsInF1YW50aXR5IjowLCJkaXNjb3VudCI6bnVsbCwiY291cG9uX2Ftb3VudCI6bnVsbCwiaW5kZXgiOjE4LCJicmFuZF9uYW1lIjoiTWVlcmFwZmVsIFJpY2hhcmQiLCJjYXRlZ29yeV9uYW1lcyI6WyJBbGwgQ2lnYXJzIl0sImN1cnJlbmN5IjoiVVNEIn0seyJwcm9kdWN0X2lkIjoiNDQyNzEiLCJza3UiOm51bGwsInZhcmlhbnRfaWQiOm51bGwsInByb2R1Y3RfbmFtZSI6IkFydHVybyBGdWVudGUgT3B1c1ggRm9yYmlkZGVuIFggUGFzaW9uIETigJlhbW9yIiwiZ2lmdF9jZXJ0aWZpY2F0ZV9pZCI6bnVsbCwiZ2lmdF9jZXJ0aWZpY2F0ZV9uYW1lIjpudWxsLCJnaWZ0X2NlcnRpZmljYXRlX3RoZW1lIjpudWxsLCJwdXJjaGFzZV9wcmljZSI6NTcuMDgsInNhbGVfcHJpY2UiOjU3LjA4LCJiYXNlX3ByaWNlIjpudWxsLCJyZXRhaWxfcHJpY2UiOm51bGwsInF1YW50aXR5IjoxNywiZGlzY291bnQiOm51bGwsImNvdXBvbl9hbW91bnQiOm51bGwsImluZGV4IjoxOSwiYnJhbmRfbmFtZSI6IkFydHVybyBGdWVudGUgT3B1c1ggRm9yYmlkZGVuIiwiY2F0ZWdvcnlfbmFtZXMiOlsiQWxsIENpZ2FycyJdLCJjdXJyZW5jeSI6IlVTRCJ9LHsicHJvZHVjdF9pZCI6IjM4MzE5Iiwic2t1IjpudWxsLCJ2YXJpYW50X2lkIjpudWxsLCJwcm9kdWN0X25hbWUiOiJEYXZpZG9mZiBSb3lhbCBTZXJpZXMgUm9idXN0byIsImdpZnRfY2VydGlmaWNhdGVfaWQiOm51bGwsImdpZnRfY2VydGlmaWNhdGVfbmFtZSI6bnVsbCwiZ2lmdF9jZXJ0aWZpY2F0ZV90aGVtZSI6bnVsbCwicHVyY2hhc2VfcHJpY2UiOjEyMDAuMCwic2FsZV9wcmljZSI6MTIwMC4wLCJiYXNlX3ByaWNlIjpudWxsLCJyZXRhaWxfcHJpY2UiOm51bGwsInF1YW50aXR5IjoxLCJkaXNjb3VudCI6bnVsbCwiY291cG9uX2Ftb3VudCI6bnVsbCwiaW5kZXgiOjIwLCJicmFuZF9uYW1lIjoiRGF2aWRvZmYgUm95YWwgU2VyaWVzIiwiY2F0ZWdvcnlfbmFtZXMiOlsiQWxsIENpZ2FycyJdLCJjdXJyZW5jeSI6IlVTRCJ9LHsicHJvZHVjdF9pZCI6IjQzOTA2Iiwic2t1IjpudWxsLCJ2YXJpYW50X2lkIjpudWxsLCJwcm9kdWN0X25hbWUiOiJBcnR1cm8gRnVlbnRlIE9wdXNYIE9YTyBPcm8gT3NjdXJvIFJvYnVzdG8iLCJnaWZ0X2NlcnRpZmljYXRlX2lkIjpudWxsLCJnaWZ0X2NlcnRpZmljYXRlX25hbWUiOm51bGwsImdpZnRfY2VydGlmaWNhdGVfdGhlbWUiOm51bGwsInB1cmNoYXNlX3ByaWNlIjozNi44NSwic2FsZV9wcmljZSI6MzYuODUsImJhc2VfcHJpY2UiOm51bGwsInJldGFpbF9wcmljZSI6bnVsbCwicXVhbnRpdHkiOjAsImRpc2NvdW50IjpudWxsLCJjb3Vwb25fYW1vdW50IjpudWxsLCJpbmRleCI6MjEsImJyYW5kX25hbWUiOiJBcnR1cm8gRnVlbnRlIE9wdXNYIE9YTyBPcm8gT3NjdXJvIiwiY2F0ZWdvcnlfbmFtZXMiOlsiQWxsIENpZ2FycyJdLCJjdXJyZW5jeSI6IlVTRCJ9LHsicHJvZHVjdF9pZCI6IjQ3NDkyIiwic2t1IjpudWxsLCJ2YXJpYW50X2lkIjpudWxsLCJwcm9kdWN0X25hbWUiOiJCYW5kb2xlcm8gUHJlbWl1bSBCcmF2b3MgKDUgMS80eDUyKSIsImdpZnRfY2VydGlmaWNhdGVfaWQiOm51bGwsImdpZnRfY2VydGlmaWNhdGVfbmFtZSI6bnVsbCwiZ2lmdF9jZXJ0aWZpY2F0ZV90aGVtZSI6bnVsbCwicHVyY2hhc2VfcHJpY2UiOjg4Ny41LCJzYWxlX3ByaWNlIjo4ODcuNSwiYmFzZV9wcmljZSI6bnVsbCwicmV0YWlsX3ByaWNlIjpudWxsLCJxdWFudGl0eSI6MCwiZGlzY291bnQiOm51bGwsImNvdXBvbl9hbW91bnQiOm51bGwsImluZGV4IjoyMiwiYnJhbmRfbmFtZSI6IkJhbmRvbGVybyBQcmVtaXVtIiwiY2F0ZWdvcnlfbmFtZXMiOlsiQWxsIENpZ2FycyJdLCJjdXJyZW5jeSI6IlVTRCJ9LHsicHJvZHVjdF9pZCI6IjQ2Nzk2Iiwic2t1IjpudWxsLCJ2YXJpYW50X2lkIjpudWxsLCJwcm9kdWN0X25hbWUiOiJQYWRyb24gTGltaXRlZCBFZGl0aW9ucyA2MHRoIEFubml2ZXJzYXJ5IFBlcmZlY3RvIE1hZHVybyAoNi0xLzJ4NTYpIiwiZ2lmdF9jZXJ0aWZpY2F0ZV9pZCI6bnVsbCwiZ2lmdF9jZXJ0aWZpY2F0ZV9uYW1lIjpudWxsLCJnaWZ0X2NlcnRpZmljYXRlX3RoZW1lIjpudWxsLCJwdXJjaGFzZV9wcmljZSI6NzcuMCwic2FsZV9wcmljZSI6NzcuMCwiYmFzZV9wcmljZSI6bnVsbCwicmV0YWlsX3ByaWNlIjpudWxsLCJxdWFudGl0eSI6MCwiZGlzY291bnQiOm51bGwsImNvdXBvbl9hbW91bnQiOm51bGwsImluZGV4IjoyMywiYnJhbmRfbmFtZSI6IlBhZHJvbiBMaW1pdGVkIEVkaXRpb25zIiwiY2F0ZWdvcnlfbmFtZXMiOlsiQWxsIENpZ2FycyJdLCJjdXJyZW5jeSI6IlVTRCJ9XX19XX0="));
+    window.bodl = JSON.parse(decodeBase64("eyJzZXNzaW9uIjp7ImlkIjoiYmRlOGUzODItZDU3YS00MzQ0LThjNGYtMmRmZjIxNDQ3Y2RiIiwiZmlyc3RfdG91Y2hfdGltZXN0YW1wIjoiMjAyNi0xMi0xMlQwNTo1NDowOCIsImZpcnN0X3RvdWNoX3JlZmVycmFsX3VybCI6IiIsImZpcnN0X3RvdWNoX3JlcXVlc3RfdXJsIjoiaHR0cHM6Ly9hdGxhbnRpY2NpZ2FyLmNvbS9jaWdhcnMvYWxsLWNpZ2Fycy8ifSwic2hvcHBlciI6eyJ2aXNpdG9yX2lkIjoiIiwiY3VzdG9tZXJfaWQiOm51bGwsImVtYWlsIjpudWxsLCJmaXJzdF9uYW1lIjpudWxsLCJsYXN0X25hbWUiOm51bGx9LCJkYXRhX2NvbnNlbnQiOnsiZnVuY3Rpb25hbCI6dHJ1ZSwiYW5hbHl0aWNzIjp0cnVlLCJhZHZlcnRpc2luZyI6dHJ1ZX0sImV2ZW50cyI6W3siYm9kbF92MV9wcm9kdWN0X2NhdGVnb3J5X3ZpZXdlZCI6eyJldmVudF9pZCI6Ijg5NmJjNWRhLTdmMTYtNGQ2Ny05NWE5LThhOGQ2NDk4OTliZiIsImNoYW5uZWxfaWQiOjEsImNhdGVnb3J5X2lkIjozODAsImNhdGVnb3J5X25hbWUiOiJBbGwgQ2lnYXJzIiwibGluZV9pdGVtcyI6W3sicHJvZHVjdF9pZCI6IjQ1OTUwIiwic2t1IjpudWxsLCJ2YXJpYW50X2lkIjpudWxsLCJwcm9kdWN0X25hbWUiOiJNZWVyYXBmZWwgTWVpciBEb3VibGUgUm9idXN0byAoNS0zLzR4NTIpIiwiZ2lmdF9jZXJ0aWZpY2F0ZV9pZCI6bnVsbCwiZ2lmdF9jZXJ0aWZpY2F0ZV9uYW1lIjpudWxsLCJnaWZ0X2NlcnRpZmljYXRlX3RoZW1lIjpudWxsLCJwdXJjaGFzZV9wcmljZSI6OTcwLjAsInNhbGVfcHJpY2UiOjk3MC4wLCJiYXNlX3ByaWNlIjpudWxsLCJyZXRhaWxfcHJpY2UiOm51bGwsInF1YW50aXR5IjpudWxsLCJkaXNjb3VudCI6bnVsbCwiY291cG9uX2Ftb3VudCI6bnVsbCwiaW5kZXgiOjAsImJyYW5kX25hbWUiOiJNZWVyYXBmZWwgTWVpciIsImNhdGVnb3J5X25hbWVzIjpbIkFsbCBDaWdhcnMiXSwiY3VycmVuY3kiOiJVU0QifSx7InByb2R1Y3RfaWQiOiIzNzI2MCIsInNrdSI6bnVsbCwidmFyaWFudF9pZCI6bnVsbCwicHJvZHVjdF9uYW1lIjoiTGEgRmxvciBEb21pbmljYW5hIExpZ2VybyBMLUdyYW51IiwiZ2lmdF9jZXJ0aWZpY2F0ZV9pZCI6bnVsbCwiZ2lmdF9jZXJ0aWZpY2F0ZV9uYW1lIjpudWxsLCJnaWZ0X2NlcnRpZmljYXRlX3RoZW1lIjpudWxsLCJwdXJjaGFzZV9wcmljZSI6MTA3MS4wLCJzYWxlX3ByaWNlIjoxMDcxLjAsImJhc2VfcHJpY2UiOm51bGwsInJldGFpbF9wcmljZSI6MTE5MC4wLCJxdWFudGl0eSI6MCwiZGlzY291bnQiOjExOS4wLCJjb3Vwb25fYW1vdW50IjpudWxsLCJpbmRleCI6MSwiYnJhbmRfbmFtZSI6IkxhIEZsb3IgRG9taW5pY2FuYSBMaWdlcm8iLCJjYXRlZ29yeV9uYW1lcyI6WyJBbGwgQ2lnYXJzIl0sImN1cnJlbmN5IjoiVVNEIn0seyJwcm9kdWN0X2lkIjoiNDM4MzIiLCJza3UiOm51bGwsInZhcmlhbnRfaWQiOm51bGwsInByb2R1Y3RfbmFtZSI6IkJ5cm9uIDIxc3QgQ2VudHVyeSBFbGVnYW50ZXMgKDYtMS84eDU1KSIsImdpZnRfY2VydGlmaWNhdGVfaWQiOm51bGwsImdpZnRfY2VydGlmaWNhdGVfbmFtZSI6bnVsbCwiZ2lmdF9jZXJ0aWZpY2F0ZV90aGVtZSI6bnVsbCwicHVyY2hhc2VfcHJpY2UiOjExMzcuNDUsInNhbGVfcHJpY2UiOjExMzcuNDUsImJhc2VfcHJpY2UiOm51bGwsInJldGFpbF9wcmljZSI6MTEzNy41LCJxdWFudGl0eSI6MCwiZGlzY291bnQiOjAuMDUsImNvdXBvbl9hbW91bnQiOm51bGwsImluZGV4IjoyLCJicmFuZF9uYW1lIjoiQnlyb24gMjFzdCBDZW50dXJ5IiwiY2F0ZWdvcnlfbmFtZXMiOlsiQWxsIENpZ2FycyJdLCJjdXJyZW5jeSI6IlVTRCJ9LHsicHJvZHVjdF9pZCI6IjQxOTEyIiwic2t1IjpudWxsLCJ2YXJpYW50X2lkIjpudWxsLCJwcm9kdWN0X25hbWUiOiJBdGFiZXlcdFJpdG9zICg2IDEvOHg1NSkiLCJnaWZ0X2NlcnRpZmljYXRlX2lkIjpudWxsLCJnaWZ0X2NlcnRpZmljYXRlX25hbWUiOm51bGwsImdpZnRfY2VydGlmaWNhdGVfdGhlbWUiOm51bGwsInB1cmNoYXNlX3ByaWNlIjoxMTM3LjQ1LCJzYWxlX3ByaWNlIjoxMTM3LjQ1LCJiYXNlX3ByaWNlIjpudWxsLCJyZXRhaWxfcHJpY2UiOjExMzcuNSwicXVhbnRpdHkiOjEsImRpc2NvdW50IjowLjA1LCJjb3Vwb25fYW1vdW50IjpudWxsLCJpbmRleCI6MywiYnJhbmRfbmFtZSI6IkF0YWJleSIsImNhdGVnb3J5X25hbWVzIjpbIkFsbCBDaWdhcnMiXSwiY3VycmVuY3kiOiJVU0QifSx7InByb2R1Y3RfaWQiOiI0NTgyOSIsInNrdSI6bnVsbCwidmFyaWFudF9pZCI6bnVsbCwicHJvZHVjdF9uYW1lIjoiQXRhYmV5IFNwaXJpdHVzICg3LTEvMng0MCkiLCJnaWZ0X2NlcnRpZmljYXRlX2lkIjpudWxsLCJnaWZ0X2NlcnRpZmljYXRlX25hbWUiOm51bGwsImdpZnRfY2VydGlmaWNhdGVfdGhlbWUiOm51bGwsInB1cmNoYXNlX3ByaWNlIjoxMDM3LjQ1LCJzYWxlX3ByaWNlIjoxMDM3LjQ1LCJiYXNlX3ByaWNlIjpudWxsLCJyZXRhaWxfcHJpY2UiOjEwMzcuNSwicXVhbnRpdHkiOjIsImRpc2NvdW50IjowLjA1LCJjb3Vwb25fYW1vdW50IjpudWxsLCJpbmRleCI6NCwiYnJhbmRfbmFtZSI6IkF0YWJleSIsImNhdGVnb3J5X25hbWVzIjpbIkFsbCBDaWdhcnMiXSwiY3VycmVuY3kiOiJVU0QifSx7InByb2R1Y3RfaWQiOiI0MTkxNiIsInNrdSI6bnVsbCwidmFyaWFudF9pZCI6bnVsbCwicHJvZHVjdF9uYW1lIjoiQnlyb24gMTl0aCBDZW50dXJ5IEdyYW5kIFBvZW1hcyAoNng1NikiLCJnaWZ0X2NlcnRpZmljYXRlX2lkIjpudWxsLCJnaWZ0X2NlcnRpZmljYXRlX25hbWUiOm51bGwsImdpZnRfY2VydGlmaWNhdGVfdGhlbWUiOm51bGwsInB1cmNoYXNlX3ByaWNlIjoxMTM3LjQ1LCJzYWxlX3ByaWNlIjoxMTM3LjQ1LCJiYXNlX3ByaWNlIjpudWxsLCJyZXRhaWxfcHJpY2UiOjExMzcuNSwicXVhbnRpdHkiOjAsImRpc2NvdW50IjowLjA1LCJjb3Vwb25fYW1vdW50IjpudWxsLCJpbmRleCI6NSwiYnJhbmRfbmFtZSI6IkJ5cm9uIDE5dGggQ2VudHVyeSIsImNhdGVnb3J5X25hbWVzIjpbIkFsbCBDaWdhcnMiXSwiY3VycmVuY3kiOiJVU0QifSx7InByb2R1Y3RfaWQiOiI0MTkxNyIsInNrdSI6bnVsbCwidmFyaWFudF9pZCI6bnVsbCwicHJvZHVjdF9uYW1lIjoiQnlyb24gMjB0aCBDZW50dXJ5IEhhYmFuZXJvcyAoNng1NikiLCJnaWZ0X2NlcnRpZmljYXRlX2lkIjpudWxsLCJnaWZ0X2NlcnRpZmljYXRlX25hbWUiOm51bGwsImdpZnRfY2VydGlmaWNhdGVfdGhlbWUiOm51bGwsInB1cmNoYXNlX3ByaWNlIjoxMTM3LjQ1LCJzYWxlX3ByaWNlIjoxMTM3LjQ1LCJiYXNlX3ByaWNlIjpudWxsLCJyZXRhaWxfcHJpY2UiOjExMzcuNSwicXVhbnRpdHkiOjAsImRpc2NvdW50IjowLjA1LCJjb3Vwb25fYW1vdW50IjpudWxsLCJpbmRleCI6NiwiYnJhbmRfbmFtZSI6IkJ5cm9uIDIwdGggQ2VudHVyeSIsImNhdGVnb3J5X25hbWVzIjpbIkFsbCBDaWdhcnMiXSwiY3VycmVuY3kiOiJVU0QifSx7InByb2R1Y3RfaWQiOiI0NTgwNSIsInNrdSI6bnVsbCwidmFyaWFudF9pZCI6bnVsbCwicHJvZHVjdF9uYW1lIjoiRG9uIFBlcGluIEdhcmNpYSAyMHRoIEFubml2ZXJzYXJ5IExFIDIwMjMgVG9ybyIsImdpZnRfY2VydGlmaWNhdGVfaWQiOm51bGwsImdpZnRfY2VydGlmaWNhdGVfbmFtZSI6bnVsbCwiZ2lmdF9jZXJ0aWZpY2F0ZV90aGVtZSI6bnVsbCwicHVyY2hhc2VfcHJpY2UiOjUyMC4wLCJzYWxlX3ByaWNlIjo1MjAuMCwiYmFzZV9wcmljZSI6bnVsbCwicmV0YWlsX3ByaWNlIjo4MDAuMCwicXVhbnRpdHkiOjAsImRpc2NvdW50IjoyODAuMCwiY291cG9uX2Ftb3VudCI6bnVsbCwiaW5kZXgiOjcsImJyYW5kX25hbWUiOiJEb24gUGVwaW4gR2FyY2lhIDIwdGggQW5uaXZlcnNhcnkgTEUgMjAyMyIsImNhdGVnb3J5X25hbWVzIjpbIkFsbCBDaWdhcnMiXSwiY3VycmVuY3kiOiJVU0QifSx7InByb2R1Y3RfaWQiOiI0MjU2MiIsInNrdSI6bnVsbCwidmFyaWFudF9pZCI6bnVsbCwicHJvZHVjdF9uYW1lIjoiTGFycyBUZXRlbnMgR3Jhc3MgQmlnIFRvcnBlZG8gMjAtUGFjayIsImdpZnRfY2VydGlmaWNhdGVfaWQiOm51bGwsImdpZnRfY2VydGlmaWNhdGVfbmFtZSI6bnVsbCwiZ2lmdF9jZXJ0aWZpY2F0ZV90aGVtZSI6bnVsbCwicHVyY2hhc2VfcHJpY2UiOjI4OC4wLCJzYWxlX3ByaWNlIjoyODguMCwiYmFzZV9wcmljZSI6bnVsbCwicmV0YWlsX3ByaWNlIjo5MDAuMCwicXVhbnRpdHkiOm51bGwsImRpc2NvdW50Ijo2MTIuMCwiY291cG9uX2Ftb3VudCI6bnVsbCwiaW5kZXgiOjgsImJyYW5kX25hbWUiOiJMYXJzIFRldGVucyIsImNhdGVnb3J5X25hbWVzIjpbIkFsbCBDaWdhcnMiXSwiY3VycmVuY3kiOiJVU0QifSx7InByb2R1Y3RfaWQiOiI0NTE4NiIsInNrdSI6bnVsbCwidmFyaWFudF9pZCI6bnVsbCwicHJvZHVjdF9uYW1lIjoiQXJ0dXJvIEZ1ZW50ZSBPcHVzWCBGb3JiaWRkZW4gRWwgQmVzbyBQcm9oaWJpZG8iLCJnaWZ0X2NlcnRpZmljYXRlX2lkIjpudWxsLCJnaWZ0X2NlcnRpZmljYXRlX25hbWUiOm51bGwsImdpZnRfY2VydGlmaWNhdGVfdGhlbWUiOm51bGwsInB1cmNoYXNlX3ByaWNlIjo1NC43Niwic2FsZV9wcmljZSI6NTQuNzYsImJhc2VfcHJpY2UiOm51bGwsInJldGFpbF9wcmljZSI6bnVsbCwicXVhbnRpdHkiOjMwLCJkaXNjb3VudCI6bnVsbCwiY291cG9uX2Ftb3VudCI6bnVsbCwiaW5kZXgiOjksImJyYW5kX25hbWUiOiJBcnR1cm8gRnVlbnRlIE9wdXNYIEZvcmJpZGRlbiIsImNhdGVnb3J5X25hbWVzIjpbIkFsbCBDaWdhcnMiXSwiY3VycmVuY3kiOiJVU0QifSx7InByb2R1Y3RfaWQiOiI0ODAzMSIsInNrdSI6bnVsbCwidmFyaWFudF9pZCI6bnVsbCwicHJvZHVjdF9uYW1lIjoiQXJ0dXJvIEZ1ZW50ZSBPcHVzWCBUZW1wbG8gZGUgT3JvICMxICg2LTEvOHg1MCkiLCJnaWZ0X2NlcnRpZmljYXRlX2lkIjpudWxsLCJnaWZ0X2NlcnRpZmljYXRlX25hbWUiOm51bGwsImdpZnRfY2VydGlmaWNhdGVfdGhlbWUiOm51bGwsInB1cmNoYXNlX3ByaWNlIjo1OC4wOCwic2FsZV9wcmljZSI6NTguMDgsImJhc2VfcHJpY2UiOm51bGwsInJldGFpbF9wcmljZSI6bnVsbCwicXVhbnRpdHkiOjc4LCJkaXNjb3VudCI6bnVsbCwiY291cG9uX2Ftb3VudCI6bnVsbCwiaW5kZXgiOjEwLCJicmFuZF9uYW1lIjoiQXJ0dXJvIEZ1ZW50ZSBPcHVzWCBUZW1wbG8gZGUgT3JvIiwiY2F0ZWdvcnlfbmFtZXMiOlsiQWxsIENpZ2FycyJdLCJjdXJyZW5jeSI6IlVTRCJ9LHsicHJvZHVjdF9pZCI6IjQ4MDMzIiwic2t1IjpudWxsLCJ2YXJpYW50X2lkIjpudWxsLCJwcm9kdWN0X25hbWUiOiJBcnR1cm8gRnVlbnRlIE9wdXNYIFRlbXBsbyBkZSBPcm8gIzEzICg2eDU4KSIsImdpZnRfY2VydGlmaWNhdGVfaWQiOm51bGwsImdpZnRfY2VydGlmaWNhdGVfbmFtZSI6bnVsbCwiZ2lmdF9jZXJ0aWZpY2F0ZV90aGVtZSI6bnVsbCwicHVyY2hhc2VfcHJpY2UiOjYzLjk5LCJzYWxlX3ByaWNlIjo2My45OSwiYmFzZV9wcmljZSI6bnVsbCwicmV0YWlsX3ByaWNlIjpudWxsLCJxdWFudGl0eSI6MjYsImRpc2NvdW50IjpudWxsLCJjb3Vwb25fYW1vdW50IjpudWxsLCJpbmRleCI6MTEsImJyYW5kX25hbWUiOiJBcnR1cm8gRnVlbnRlIE9wdXNYIFRlbXBsbyBkZSBPcm8iLCJjYXRlZ29yeV9uYW1lcyI6WyJBbGwgQ2lnYXJzIl0sImN1cnJlbmN5IjoiVVNEIn0seyJwcm9kdWN0X2lkIjoiNDgwMzIiLCJza3UiOm51bGwsInZhcmlhbnRfaWQiOm51bGwsInByb2R1Y3RfbmFtZSI6IkFydHVybyBGdWVudGUgT3B1c1ggVGVtcGxvIGRlIE9ybyAjOCAoNi0xLzh4NTUpIiwiZ2lmdF9jZXJ0aWZpY2F0ZV9pZCI6bnVsbCwiZ2lmdF9jZXJ0aWZpY2F0ZV9uYW1lIjpudWxsLCJnaWZ0X2NlcnRpZmljYXRlX3RoZW1lIjpudWxsLCJwdXJjaGFzZV9wcmljZSI6NjMuMCwic2FsZV9wcmljZSI6NjMuMCwiYmFzZV9wcmljZSI6bnVsbCwicmV0YWlsX3ByaWNlIjpudWxsLCJxdWFudGl0eSI6NzMsImRpc2NvdW50IjpudWxsLCJjb3Vwb25fYW1vdW50IjpudWxsLCJpbmRleCI6MTIsImJyYW5kX25hbWUiOiJBcnR1cm8gRnVlbnRlIE9wdXNYIFRlbXBsbyBkZSBPcm8iLCJjYXRlZ29yeV9uYW1lcyI6WyJBbGwgQ2lnYXJzIl0sImN1cnJlbmN5IjoiVVNEIn0seyJwcm9kdWN0X2lkIjoiNDgwMjIiLCJza3UiOm51bGwsInZhcmlhbnRfaWQiOm51bGwsInByb2R1Y3RfbmFtZSI6IkFydHVybyBGdWVudGUgT3B1c1ggVG95bWFrZXIncyBWaW50YWdlIFNlcmllcyBCZWxpY29zbyBYWFggMjAxNCIsImdpZnRfY2VydGlmaWNhdGVfaWQiOm51bGwsImdpZnRfY2VydGlmaWNhdGVfbmFtZSI6bnVsbCwiZ2lmdF9jZXJ0aWZpY2F0ZV90aGVtZSI6bnVsbCwicHVyY2hhc2VfcHJpY2UiOjQ3LjI1LCJzYWxlX3ByaWNlIjo0Ny4yNSwiYmFzZV9wcmljZSI6bnVsbCwicmV0YWlsX3ByaWNlIjpudWxsLCJxdWFudGl0eSI6MCwiZGlzY291bnQiOm51bGwsImNvdXBvbl9hbW91bnQiOm51bGwsImluZGV4IjoxMywiYnJhbmRfbmFtZSI6IkFydHVybyBGdWVudGUgT3B1c1ggVG95bWFrZXIncyBWaW50YWdlIFNlcmllcyIsImNhdGVnb3J5X25hbWVzIjpbIkFsbCBDaWdhcnMiXSwiY3VycmVuY3kiOiJVU0QifSx7InByb2R1Y3RfaWQiOiI0ODAyMyIsInNrdSI6bnVsbCwidmFyaWFudF9pZCI6bnVsbCwicHJvZHVjdF9uYW1lIjoiQXJ0dXJvIEZ1ZW50ZSBPcHVzWCBUb3ltYWtlcidzIFZpbnRhZ2UgU2VyaWVzIFRveW1ha2VyIDIwMjAiLCJnaWZ0X2NlcnRpZmljYXRlX2lkIjpudWxsLCJnaWZ0X2NlcnRpZmljYXRlX25hbWUiOm51bGwsImdpZnRfY2VydGlmaWNhdGVfdGhlbWUiOm51bGwsInB1cmNoYXNlX3ByaWNlIjo1OS4wNywic2FsZV9wcmljZSI6NTkuMDcsImJhc2VfcHJpY2UiOm51bGwsInJldGFpbF9wcmljZSI6bnVsbCwicXVhbnRpdHkiOjEsImRpc2NvdW50IjpudWxsLCJjb3Vwb25fYW1vdW50IjpudWxsLCJpbmRleCI6MTQsImJyYW5kX25hbWUiOiJBcnR1cm8gRnVlbnRlIE9wdXNYIFRveW1ha2VyJ3MgVmludGFnZSBTZXJpZXMiLCJjYXRlZ29yeV9uYW1lcyI6WyJBbGwgQ2lnYXJzIl0sImN1cnJlbmN5IjoiVVNEIn0seyJwcm9kdWN0X2lkIjoiMzU5NjUiLCJza3UiOm51bGwsInZhcmlhbnRfaWQiOm51bGwsInByb2R1Y3RfbmFtZSI6IkRhdmlkb2ZmIEFuaXZlcnNhcmlvIFNlcmllcyBEb3VibGUgXCJSXCIiLCJnaWZ0X2NlcnRpZmljYXRlX2lkIjpudWxsLCJnaWZ0X2NlcnRpZmljYXRlX25hbWUiOm51bGwsImdpZnRfY2VydGlmaWNhdGVfdGhlbWUiOm51bGwsInB1cmNoYXNlX3ByaWNlIjoxMTcwLjAsInNhbGVfcHJpY2UiOjExNzAuMCwiYmFzZV9wcmljZSI6bnVsbCwicmV0YWlsX3ByaWNlIjpudWxsLCJxdWFudGl0eSI6bnVsbCwiZGlzY291bnQiOm51bGwsImNvdXBvbl9hbW91bnQiOm51bGwsImluZGV4IjoxNSwiYnJhbmRfbmFtZSI6IkRhdmlkb2ZmIEFuaXZlcnNhcmlvIFNlcmllcyIsImNhdGVnb3J5X25hbWVzIjpbIkFsbCBDaWdhcnMiXSwiY3VycmVuY3kiOiJVU0QifSx7InByb2R1Y3RfaWQiOiI0NTQ3NyIsInNrdSI6bnVsbCwidmFyaWFudF9pZCI6bnVsbCwicHJvZHVjdF9uYW1lIjoiTWVlcmFwZmVsIFJpY2hhcmQgRG91YmxlIFJvYnVzdG8gKDUtMy80eDUyKSIsImdpZnRfY2VydGlmaWNhdGVfaWQiOm51bGwsImdpZnRfY2VydGlmaWNhdGVfbmFtZSI6bnVsbCwiZ2lmdF9jZXJ0aWZpY2F0ZV90aGVtZSI6bnVsbCwicHVyY2hhc2VfcHJpY2UiOjk3MC4wLCJzYWxlX3ByaWNlIjo5NzAuMCwiYmFzZV9wcmljZSI6bnVsbCwicmV0YWlsX3ByaWNlIjpudWxsLCJxdWFudGl0eSI6MCwiZGlzY291bnQiOm51bGwsImNvdXBvbl9hbW91bnQiOm51bGwsImluZGV4IjoxNiwiYnJhbmRfbmFtZSI6Ik1lZXJhcGZlbCBSaWNoYXJkIiwiY2F0ZWdvcnlfbmFtZXMiOlsiQWxsIENpZ2FycyJdLCJjdXJyZW5jeSI6IlVTRCJ9LHsicHJvZHVjdF9pZCI6IjQ0MjcxIiwic2t1IjpudWxsLCJ2YXJpYW50X2lkIjpudWxsLCJwcm9kdWN0X25hbWUiOiJBcnR1cm8gRnVlbnRlIE9wdXNYIEZvcmJpZGRlbiBYIFBhc2lvbiBE4oCZYW1vciIsImdpZnRfY2VydGlmaWNhdGVfaWQiOm51bGwsImdpZnRfY2VydGlmaWNhdGVfbmFtZSI6bnVsbCwiZ2lmdF9jZXJ0aWZpY2F0ZV90aGVtZSI6bnVsbCwicHVyY2hhc2VfcHJpY2UiOjU3LjA4LCJzYWxlX3ByaWNlIjo1Ny4wOCwiYmFzZV9wcmljZSI6bnVsbCwicmV0YWlsX3ByaWNlIjpudWxsLCJxdWFudGl0eSI6MTMsImRpc2NvdW50IjpudWxsLCJjb3Vwb25fYW1vdW50IjpudWxsLCJpbmRleCI6MTcsImJyYW5kX25hbWUiOiJBcnR1cm8gRnVlbnRlIE9wdXNYIEZvcmJpZGRlbiIsImNhdGVnb3J5X25hbWVzIjpbIkFsbCBDaWdhcnMiXSwiY3VycmVuY3kiOiJVU0QifSx7InByb2R1Y3RfaWQiOiIzODMxOSIsInNrdSI6bnVsbCwidmFyaWFudF9pZCI6bnVsbCwicHJvZHVjdF9uYW1lIjoiRGF2aWRvZmYgUm95YWwgU2VyaWVzIFJvYnVzdG8iLCJnaWZ0X2NlcnRpZmljYXRlX2lkIjpudWxsLCJnaWZ0X2NlcnRpZmljYXRlX25hbWUiOm51bGwsImdpZnRfY2VydGlmaWNhdGVfdGhlbWUiOm51bGwsInB1cmNoYXNlX3ByaWNlIjoxMjAwLjAsInNhbGVfcHJpY2UiOjEyMDAuMCwiYmFzZV9wcmljZSI6bnVsbCwicmV0YWlsX3ByaWNlIjpudWxsLCJxdWFudGl0eSI6MSwiZGlzY291bnQiOm51bGwsImNvdXBvbl9hbW91bnQiOm51bGwsImluZGV4IjoxOCwiYnJhbmRfbmFtZSI6IkRhdmlkb2ZmIFJveWFsIFNlcmllcyIsImNhdGVnb3J5X25hbWVzIjpbIkFsbCBDaWdhcnMiXSwiY3VycmVuY3kiOiJVU0QifSx7InByb2R1Y3RfaWQiOiI0MzkwNiIsInNrdSI6bnVsbCwidmFyaWFudF9pZCI6bnVsbCwicHJvZHVjdF9uYW1lIjoiQXJ0dXJvIEZ1ZW50ZSBPcHVzWCBPWE8gT3JvIE9zY3VybyBSb2J1c3RvIiwiZ2lmdF9jZXJ0aWZpY2F0ZV9pZCI6bnVsbCwiZ2lmdF9jZXJ0aWZpY2F0ZV9uYW1lIjpudWxsLCJnaWZ0X2NlcnRpZmljYXRlX3RoZW1lIjpudWxsLCJwdXJjaGFzZV9wcmljZSI6MzYuODUsInNhbGVfcHJpY2UiOjM2Ljg1LCJiYXNlX3ByaWNlIjpudWxsLCJyZXRhaWxfcHJpY2UiOm51bGwsInF1YW50aXR5IjowLCJkaXNjb3VudCI6bnVsbCwiY291cG9uX2Ftb3VudCI6bnVsbCwiaW5kZXgiOjE5LCJicmFuZF9uYW1lIjoiQXJ0dXJvIEZ1ZW50ZSBPcHVzWCBPWE8gT3JvIE9zY3VybyIsImNhdGVnb3J5X25hbWVzIjpbIkFsbCBDaWdhcnMiXSwiY3VycmVuY3kiOiJVU0QifSx7InByb2R1Y3RfaWQiOiI0NzQ5MiIsInNrdSI6bnVsbCwidmFyaWFudF9pZCI6bnVsbCwicHJvZHVjdF9uYW1lIjoiQmFuZG9sZXJvIFByZW1pdW0gQnJhdm9zICg1IDEvNHg1MikiLCJnaWZ0X2NlcnRpZmljYXRlX2lkIjpudWxsLCJnaWZ0X2NlcnRpZmljYXRlX25hbWUiOm51bGwsImdpZnRfY2VydGlmaWNhdGVfdGhlbWUiOm51bGwsInB1cmNoYXNlX3ByaWNlIjo4ODcuNSwic2FsZV9wcmljZSI6ODg3LjUsImJhc2VfcHJpY2UiOm51bGwsInJldGFpbF9wcmljZSI6bnVsbCwicXVhbnRpdHkiOjAsImRpc2NvdW50IjpudWxsLCJjb3Vwb25fYW1vdW50IjpudWxsLCJpbmRleCI6MjAsImJyYW5kX25hbWUiOiJCYW5kb2xlcm8gUHJlbWl1bSIsImNhdGVnb3J5X25hbWVzIjpbIkFsbCBDaWdhcnMiXSwiY3VycmVuY3kiOiJVU0QifSx7InByb2R1Y3RfaWQiOiI0Njc5NiIsInNrdSI6bnVsbCwidmFyaWFudF9pZCI6bnVsbCwicHJvZHVjdF9uYW1lIjoiUGFkcm9uIExpbWl0ZWQgRWRpdGlvbnMgNjB0aCBBbm5pdmVyc2FyeSBQZXJmZWN0byBNYWR1cm8gKDYtMS8yeDU2KSIsImdpZnRfY2VydGlmaWNhdGVfaWQiOm51bGwsImdpZnRfY2VydGlmaWNhdGVfbmFtZSI6bnVsbCwiZ2lmdF9jZXJ0aWZpY2F0ZV90aGVtZSI6bnVsbCwicHVyY2hhc2VfcHJpY2UiOjc3LjAsInNhbGVfcHJpY2UiOjc3LjAsImJhc2VfcHJpY2UiOm51bGwsInJldGFpbF9wcmljZSI6bnVsbCwicXVhbnRpdHkiOjAsImRpc2NvdW50IjpudWxsLCJjb3Vwb25fYW1vdW50IjpudWxsLCJpbmRleCI6MjEsImJyYW5kX25hbWUiOiJQYWRyb24gTGltaXRlZCBFZGl0aW9ucyIsImNhdGVnb3J5X25hbWVzIjpbIkFsbCBDaWdhcnMiXSwiY3VycmVuY3kiOiJVU0QifSx7InByb2R1Y3RfaWQiOiI0Njc5NyIsInNrdSI6bnVsbCwidmFyaWFudF9pZCI6bnVsbCwicHJvZHVjdF9uYW1lIjoiUGFkcm9uIExpbWl0ZWQgRWRpdGlvbnMgNjB0aCBBbm5pdmVyc2FyeSBQZXJmZWN0byBOYXR1cmFsICg2LTEvMng1NikiLCJnaWZ0X2NlcnRpZmljYXRlX2lkIjpudWxsLCJnaWZ0X2NlcnRpZmljYXRlX25hbWUiOm51bGwsImdpZnRfY2VydGlmaWNhdGVfdGhlbWUiOm51bGwsInB1cmNoYXNlX3ByaWNlIjo3Ny4wLCJzYWxlX3ByaWNlIjo3Ny4wLCJiYXNlX3ByaWNlIjpudWxsLCJyZXRhaWxfcHJpY2UiOm51bGwsInF1YW50aXR5IjowLCJkaXNjb3VudCI6bnVsbCwiY291cG9uX2Ftb3VudCI6bnVsbCwiaW5kZXgiOjIyLCJicmFuZF9uYW1lIjoiUGFkcm9uIExpbWl0ZWQgRWRpdGlvbnMiLCJjYXRlZ29yeV9uYW1lcyI6WyJBbGwgQ2lnYXJzIl0sImN1cnJlbmN5IjoiVVNEIn0seyJwcm9kdWN0X2lkIjoiNDE5MTAiLCJza3UiOm51bGwsInZhcmlhbnRfaWQiOm51bGwsInByb2R1Y3RfbmFtZSI6IkF0YWJleVx0RGVsaXJpb3VzICg1IDMvNHg1NSkiLCJnaWZ0X2NlcnRpZmljYXRlX2lkIjpudWxsLCJnaWZ0X2NlcnRpZmljYXRlX25hbWUiOm51bGwsImdpZnRfY2VydGlmaWNhdGVfdGhlbWUiOm51bGwsInB1cmNoYXNlX3ByaWNlIjoxMDM3LjQ1LCJzYWxlX3ByaWNlIjoxMDM3LjQ1LCJiYXNlX3ByaWNlIjpudWxsLCJyZXRhaWxfcHJpY2UiOjEwMzcuNSwicXVhbnRpdHkiOjEzLCJkaXNjb3VudCI6MC4wNSwiY291cG9uX2Ftb3VudCI6bnVsbCwiaW5kZXgiOjIzLCJicmFuZF9uYW1lIjoiQXRhYmV5IiwiY2F0ZWdvcnlfbmFtZXMiOlsiQWxsIENpZ2FycyJdLCJjdXJyZW5jeSI6IlVTRCJ9XX19XX0="));
  })()
 
  </script>
@@ -155,7 +155,7 @@ var BCData = {};
     
     xmlHttp.open('POST', 'https://bes.gcp.data.bigcommerce.com/nobot');
     xmlHttp.setRequestHeader('Content-Type', 'application/json');
-    xmlHttp.send('{"store_id":"999345893","timezone_offset":"-5.0","timestamp":"2026-12-11T12:03:09.12501900Z","visit_id":"dd5e3cc4-da2b-49b2-af0d-c26ef60e84aa","channel_id":1}');
+    xmlHttp.send('{"store_id":"999345893","timezone_offset":"-5.0","timestamp":"2026-12-12T05:54:08.26208600Z","visit_id":"c7b2f3bc-6f74-437a-a2bd-a9239b98bb18","channel_id":1}');
 })();
 </script>
 
@@ -1196,14 +1196,14 @@ full-width
         <a href="https://atlanticcigar.com/cigars/all-cigars/?sort=pricedesc&amp;_bc_fsnf=1&amp;Shape=Toro" rel="nofollow"  data-faceted-search-facet>
           <span class="mobile-facet-checkmark"></span>
           Toro
-          <span data-facet-item-count>(1162)</span>
+          <span data-facet-item-count>(1160)</span>
         </a>
       </li>
       <li class="" data-facet-item>
         <a href="https://atlanticcigar.com/cigars/all-cigars/?sort=pricedesc&amp;_bc_fsnf=1&amp;Shape=Robusto" rel="nofollow"  data-faceted-search-facet>
           <span class="mobile-facet-checkmark"></span>
           Robusto
-          <span data-facet-item-count>(1058)</span>
+          <span data-facet-item-count>(1055)</span>
         </a>
       </li>
       <li class="" data-facet-item>
@@ -1259,35 +1259,35 @@ full-width
         <a href="https://atlanticcigar.com/cigars/all-cigars/?sort=pricedesc&amp;_bc_fsnf=1&amp;Strength=Medium+-+Full" rel="nofollow"  data-faceted-search-facet>
           <span class="mobile-facet-checkmark"></span>
           Medium - Full
-          <span data-facet-item-count>(1992)</span>
+          <span data-facet-item-count>(1991)</span>
         </a>
       </li>
       <li class="" data-facet-item>
         <a href="https://atlanticcigar.com/cigars/all-cigars/?sort=pricedesc&amp;_bc_fsnf=1&amp;Strength=Medium" rel="nofollow"  data-faceted-search-facet>
           <span class="mobile-facet-checkmark"></span>
           Medium
-          <span data-facet-item-count>(1087)</span>
+          <span data-facet-item-count>(1086)</span>
         </a>
       </li>
       <li class="" data-facet-item>
         <a href="https://atlanticcigar.com/cigars/all-cigars/?sort=pricedesc&amp;_bc_fsnf=1&amp;Strength=Full" rel="nofollow"  data-faceted-search-facet>
           <span class="mobile-facet-checkmark"></span>
           Full
-          <span data-facet-item-count>(1066)</span>
+          <span data-facet-item-count>(1063)</span>
         </a>
       </li>
       <li class="" data-facet-item>
         <a href="https://atlanticcigar.com/cigars/all-cigars/?sort=pricedesc&amp;_bc_fsnf=1&amp;Strength=Mild+-+Medium" rel="nofollow"  data-faceted-search-facet>
           <span class="mobile-facet-checkmark"></span>
           Mild - Medium
-          <span data-facet-item-count>(589)</span>
+          <span data-facet-item-count>(588)</span>
         </a>
       </li>
       <li class="" data-facet-item>
         <a href="https://atlanticcigar.com/cigars/all-cigars/?sort=pricedesc&amp;_bc_fsnf=1&amp;Strength=Mild" rel="nofollow"  data-faceted-search-facet>
           <span class="mobile-facet-checkmark"></span>
           Mild
-          <span data-facet-item-count>(211)</span>
+          <span data-facet-item-count>(210)</span>
         </a>
       </li>
   </ul>
@@ -1329,7 +1329,7 @@ full-width
         <a href="https://atlanticcigar.com/cigars/all-cigars/?sort=pricedesc&amp;_bc_fsnf=1&amp;Wrapper+Type=Ecuadorian+Connecticut" rel="nofollow"  data-faceted-search-facet>
           <span class="mobile-facet-checkmark"></span>
           Ecuadorian Connecticut
-          <span data-facet-item-count>(77)</span>
+          <span data-facet-item-count>(76)</span>
         </a>
       </li>
       <li class="" data-facet-item>
@@ -1385,21 +1385,21 @@ full-width
         <a href="https://atlanticcigar.com/cigars/all-cigars/?sort=pricedesc&amp;_bc_fsnf=1&amp;Country+of+Origin=Nicaragua" rel="nofollow"  data-faceted-search-facet>
           <span class="mobile-facet-checkmark"></span>
           Nicaragua
-          <span data-facet-item-count>(2942)</span>
+          <span data-facet-item-count>(2939)</span>
         </a>
       </li>
       <li class="" data-facet-item>
         <a href="https://atlanticcigar.com/cigars/all-cigars/?sort=pricedesc&amp;_bc_fsnf=1&amp;Country+of+Origin=Dominican+Republic" rel="nofollow"  data-faceted-search-facet>
           <span class="mobile-facet-checkmark"></span>
           Dominican Republic
-          <span data-facet-item-count>(1361)</span>
+          <span data-facet-item-count>(1358)</span>
         </a>
       </li>
       <li class="" data-facet-item>
         <a href="https://atlanticcigar.com/cigars/all-cigars/?sort=pricedesc&amp;_bc_fsnf=1&amp;Country+of+Origin=Honduras" rel="nofollow"  data-faceted-search-facet>
           <span class="mobile-facet-checkmark"></span>
           Honduras
-          <span data-facet-item-count>(540)</span>
+          <span data-facet-item-count>(539)</span>
         </a>
       </li>
       <li class="" data-facet-item>
@@ -1448,7 +1448,7 @@ full-width
         <a href="https://atlanticcigar.com/cigars/all-cigars/?sort=pricedesc&amp;_bc_fsnf=1&amp;Package+Qty=Single" rel="nofollow"  data-faceted-search-facet>
           <span class="mobile-facet-checkmark"></span>
           Single
-          <span data-facet-item-count>(44)</span>
+          <span data-facet-item-count>(43)</span>
         </a>
       </li>
       <li class="" data-facet-item>
@@ -1462,7 +1462,7 @@ full-width
         <a href="https://atlanticcigar.com/cigars/all-cigars/?sort=pricedesc&amp;_bc_fsnf=1&amp;Package+Qty=Box+of+18" rel="nofollow"  data-faceted-search-facet>
           <span class="mobile-facet-checkmark"></span>
           Box of 18
-          <span data-facet-item-count>(21)</span>
+          <span data-facet-item-count>(22)</span>
         </a>
       </li>
       <li class="" data-facet-item>
@@ -1536,7 +1536,7 @@ full-width
   </div>
   <span class="rating-total-score visually-hidden">1</span>
 </div>
-            <span class="rating-count" data-facet-item-count>2054</span>
+            <span class="rating-count" data-facet-item-count>2053</span>
           </a>
         </li>
         <li class="facet-rating" data-facet-item>
@@ -1563,7 +1563,7 @@ full-width
   </div>
   <span class="rating-total-score visually-hidden">2</span>
 </div>
-            <span class="rating-count" data-facet-item-count>2051</span>
+            <span class="rating-count" data-facet-item-count>2050</span>
           </a>
         </li>
         <li class="facet-rating" data-facet-item>
@@ -1590,7 +1590,7 @@ full-width
   </div>
   <span class="rating-total-score visually-hidden">3</span>
 </div>
-            <span class="rating-count" data-facet-item-count>2044</span>
+            <span class="rating-count" data-facet-item-count>2043</span>
           </a>
         </li>
         <li class="facet-rating" data-facet-item>
@@ -1617,7 +1617,7 @@ full-width
   </div>
   <span class="rating-total-score visually-hidden">4</span>
 </div>
-            <span class="rating-count" data-facet-item-count>2012</span>
+            <span class="rating-count" data-facet-item-count>2011</span>
           </a>
         </li>
         <li class="facet-rating" data-facet-item>
@@ -1644,7 +1644,7 @@ full-width
   </div>
   <span class="rating-total-score visually-hidden">5</span>
 </div>
-            <span class="rating-count" data-facet-item-count>1393</span>
+            <span class="rating-count" data-facet-item-count>1392</span>
           </a>
         </li>
   </ul>
@@ -1679,7 +1679,7 @@ full-width
         <a href="https://atlanticcigar.com/cigars/all-cigars/?sort=pricedesc&amp;_bc_fsnf=1&amp;in_stock=1" rel="nofollow"  data-faceted-search-facet>
           <span class="mobile-facet-checkmark"></span>
           In Stock
-          <span data-facet-item-count>(3912)</span>
+          <span data-facet-item-count>(3948)</span>
         </a>
       </li>
   </ul>
@@ -1799,14 +1799,14 @@ full-width
         <a href="https://atlanticcigar.com/cigars/all-cigars/?sort=pricedesc&amp;_bc_fsnf=1&amp;Shape=Toro" rel="nofollow"  data-faceted-search-facet>
           <span class="mobile-facet-checkmark"></span>
           Toro
-          <span data-facet-item-count>(1162)</span>
+          <span data-facet-item-count>(1160)</span>
         </a>
       </li>
       <li class="" data-facet-item>
         <a href="https://atlanticcigar.com/cigars/all-cigars/?sort=pricedesc&amp;_bc_fsnf=1&amp;Shape=Robusto" rel="nofollow"  data-faceted-search-facet>
           <span class="mobile-facet-checkmark"></span>
           Robusto
-          <span data-facet-item-count>(1058)</span>
+          <span data-facet-item-count>(1055)</span>
         </a>
       </li>
       <li class="" data-facet-item>
@@ -1862,35 +1862,35 @@ full-width
         <a href="https://atlanticcigar.com/cigars/all-cigars/?sort=pricedesc&amp;_bc_fsnf=1&amp;Strength=Medium+-+Full" rel="nofollow"  data-faceted-search-facet>
           <span class="mobile-facet-checkmark"></span>
           Medium - Full
-          <span data-facet-item-count>(1992)</span>
+          <span data-facet-item-count>(1991)</span>
         </a>
       </li>
       <li class="" data-facet-item>
         <a href="https://atlanticcigar.com/cigars/all-cigars/?sort=pricedesc&amp;_bc_fsnf=1&amp;Strength=Medium" rel="nofollow"  data-faceted-search-facet>
           <span class="mobile-facet-checkmark"></span>
           Medium
-          <span data-facet-item-count>(1087)</span>
+          <span data-facet-item-count>(1086)</span>
         </a>
       </li>
       <li class="" data-facet-item>
         <a href="https://atlanticcigar.com/cigars/all-cigars/?sort=pricedesc&amp;_bc_fsnf=1&amp;Strength=Full" rel="nofollow"  data-faceted-search-facet>
           <span class="mobile-facet-checkmark"></span>
           Full
-          <span data-facet-item-count>(1066)</span>
+          <span data-facet-item-count>(1063)</span>
         </a>
       </li>
       <li class="" data-facet-item>
         <a href="https://atlanticcigar.com/cigars/all-cigars/?sort=pricedesc&amp;_bc_fsnf=1&amp;Strength=Mild+-+Medium" rel="nofollow"  data-faceted-search-facet>
           <span class="mobile-facet-checkmark"></span>
           Mild - Medium
-          <span data-facet-item-count>(589)</span>
+          <span data-facet-item-count>(588)</span>
         </a>
       </li>
       <li class="" data-facet-item>
         <a href="https://atlanticcigar.com/cigars/all-cigars/?sort=pricedesc&amp;_bc_fsnf=1&amp;Strength=Mild" rel="nofollow"  data-faceted-search-facet>
           <span class="mobile-facet-checkmark"></span>
           Mild
-          <span data-facet-item-count>(211)</span>
+          <span data-facet-item-count>(210)</span>
         </a>
       </li>
   </ul>
@@ -1932,7 +1932,7 @@ full-width
         <a href="https://atlanticcigar.com/cigars/all-cigars/?sort=pricedesc&amp;_bc_fsnf=1&amp;Wrapper+Type=Ecuadorian+Connecticut" rel="nofollow"  data-faceted-search-facet>
           <span class="mobile-facet-checkmark"></span>
           Ecuadorian Connecticut
-          <span data-facet-item-count>(77)</span>
+          <span data-facet-item-count>(76)</span>
         </a>
       </li>
       <li class="" data-facet-item>
@@ -1988,21 +1988,21 @@ full-width
         <a href="https://atlanticcigar.com/cigars/all-cigars/?sort=pricedesc&amp;_bc_fsnf=1&amp;Country+of+Origin=Nicaragua" rel="nofollow"  data-faceted-search-facet>
           <span class="mobile-facet-checkmark"></span>
           Nicaragua
-          <span data-facet-item-count>(2942)</span>
+          <span data-facet-item-count>(2939)</span>
         </a>
       </li>
       <li class="" data-facet-item>
         <a href="https://atlanticcigar.com/cigars/all-cigars/?sort=pricedesc&amp;_bc_fsnf=1&amp;Country+of+Origin=Dominican+Republic" rel="nofollow"  data-faceted-search-facet>
           <span class="mobile-facet-checkmark"></span>
           Dominican Republic
-          <span data-facet-item-count>(1361)</span>
+          <span data-facet-item-count>(1358)</span>
         </a>
       </li>
       <li class="" data-facet-item>
         <a href="https://atlanticcigar.com/cigars/all-cigars/?sort=pricedesc&amp;_bc_fsnf=1&amp;Country+of+Origin=Honduras" rel="nofollow"  data-faceted-search-facet>
           <span class="mobile-facet-checkmark"></span>
           Honduras
-          <span data-facet-item-count>(540)</span>
+          <span data-facet-item-count>(539)</span>
         </a>
       </li>
       <li class="" data-facet-item>
@@ -2051,7 +2051,7 @@ full-width
         <a href="https://atlanticcigar.com/cigars/all-cigars/?sort=pricedesc&amp;_bc_fsnf=1&amp;Package+Qty=Single" rel="nofollow"  data-faceted-search-facet>
           <span class="mobile-facet-checkmark"></span>
           Single
-          <span data-facet-item-count>(44)</span>
+          <span data-facet-item-count>(43)</span>
         </a>
       </li>
       <li class="" data-facet-item>
@@ -2065,7 +2065,7 @@ full-width
         <a href="https://atlanticcigar.com/cigars/all-cigars/?sort=pricedesc&amp;_bc_fsnf=1&amp;Package+Qty=Box+of+18" rel="nofollow"  data-faceted-search-facet>
           <span class="mobile-facet-checkmark"></span>
           Box of 18
-          <span data-facet-item-count>(21)</span>
+          <span data-facet-item-count>(22)</span>
         </a>
       </li>
       <li class="" data-facet-item>
@@ -2139,7 +2139,7 @@ full-width
   </div>
   <span class="rating-total-score visually-hidden">1</span>
 </div>
-            <span class="rating-count" data-facet-item-count>2054</span>
+            <span class="rating-count" data-facet-item-count>2053</span>
           </a>
         </li>
         <li class="facet-rating" data-facet-item>
@@ -2166,7 +2166,7 @@ full-width
   </div>
   <span class="rating-total-score visually-hidden">2</span>
 </div>
-            <span class="rating-count" data-facet-item-count>2051</span>
+            <span class="rating-count" data-facet-item-count>2050</span>
           </a>
         </li>
         <li class="facet-rating" data-facet-item>
@@ -2193,7 +2193,7 @@ full-width
   </div>
   <span class="rating-total-score visually-hidden">3</span>
 </div>
-            <span class="rating-count" data-facet-item-count>2044</span>
+            <span class="rating-count" data-facet-item-count>2043</span>
           </a>
         </li>
         <li class="facet-rating" data-facet-item>
@@ -2220,7 +2220,7 @@ full-width
   </div>
   <span class="rating-total-score visually-hidden">4</span>
 </div>
-            <span class="rating-count" data-facet-item-count>2012</span>
+            <span class="rating-count" data-facet-item-count>2011</span>
           </a>
         </li>
         <li class="facet-rating" data-facet-item>
@@ -2247,7 +2247,7 @@ full-width
   </div>
   <span class="rating-total-score visually-hidden">5</span>
 </div>
-            <span class="rating-count" data-facet-item-count>1393</span>
+            <span class="rating-count" data-facet-item-count>1392</span>
           </a>
         </li>
   </ul>
@@ -2282,7 +2282,7 @@ full-width
         <a href="https://atlanticcigar.com/cigars/all-cigars/?sort=pricedesc&amp;_bc_fsnf=1&amp;in_stock=1" rel="nofollow"  data-faceted-search-facet>
           <span class="mobile-facet-checkmark"></span>
           In Stock
-          <span data-facet-item-count>(3912)</span>
+          <span data-facet-item-count>(3948)</span>
         </a>
       </li>
   </ul>
@@ -2497,145 +2497,8 @@ class="
       class="product-item product-item-grid"
       data-product-item
       data-event-type="list"
-      data-entity-id="45957" 
-      data-position="1" 
-      data-name="Meerapfel Ernest Double Robusto (5-3/4x52)"
-      data-product-category="Cigars, Cigars/What&#x27;s New, Cigars/All Cigars"
-      data-product-brand="Meerapfel Ernest"
-      data-product-price="970"
-    >
-      <div class="product-item-content" data-product-item-content> 
-        <figure class="product-item-thumbnail">
-            <a class="product-item-wishlist" href="https://atlanticcigar.com/wishlist.php?action=add&amp;product_id=45957" aria-label="Add Meerapfel Ernest Double Robusto (5-3/4x52) to wish list">
-              <svg class="normal" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="28.012" height="23.224" viewBox="0 0 28.012 23.224">
-                  <g id="wishlist_nostate" transform="translate(-13.75 0.298)">
-                    <path id="Path_6339" data-name="Path 6339" d="M7.144,1.985ZM20.386,0,13.754,4.209,7.122,0,0,4.749v9.218L13.754,22.63l13.754-8.663V4.749Z" transform="translate(14)" fill="#291b0d" stroke="#291b0d" stroke-width="0.5" opacity="0"/>
-                    <path id="wishlist_no_state" data-name="wishlist_no state" d="M20.363,1.985l5.481,3.654v7.409l-12.09,7.616L1.664,13.048V5.639l5.48-3.654,6.61,4.194ZM20.386,0,13.754,4.209,7.122,0,0,4.749v9.218L13.754,22.63l13.754-8.663V4.749Z" transform="translate(14.004)" fill="#291b0d" stroke="#291b0d" stroke-width="0.5"/>
-                  </g>
-                </svg> 
-                <svg class="hover" aria-hidden="true" focusable="false" id="wishlist_no_state" data-name="wishlist_no state" xmlns="http://www.w3.org/2000/svg" width="27.512" height="22.63" viewBox="0 0 27.512 22.63">
-                  <path id="Path_6339" data-name="Path 6339" d="M7.144,1.985ZM20.386,0,13.754,4.209,7.122,0,0,4.749v9.218L13.754,22.63l13.754-8.663V4.749Z" fill="#b50a0d"/>
-                  <path id="Path_6338" data-name="Path 6338" d="M20.363,1.985l5.481,3.654v7.409l-12.09,7.616L1.664,13.048V5.639l5.48-3.654,6.61,4.194ZM20.386,0,13.754,4.209,7.122,0,0,4.749v9.218L13.754,22.63l13.754-8.663V4.749Z" transform="translate(0.004)" fill="#b50a0d"/>
-                </svg>
-            </a>
-        <div class="button_container">
-            <a 
-              class="
-                button
-                button-secondary
-                product-item-quickshop
-                product-item-grid-quickshop
-              "
-              href="https://atlanticcigar.com/meerapfel-ernest-double-robusto-5-3-4x52/"
-              data-quick-shop="view"
-              data-product-id="45957"
-            >
-              Quick View
-            </a>
-          
-          
-                  <div class="catalog-atc" data-cart-action>
-                    <div data-product-cart-message></div>
-                      <button
-                        class="
-                          button
-                          button-primary
-                          button-product-item
-                          button-atc
-                        "
-                        data-quick-shop="add"
-                        data-product-id="45957"
-                      >
-                        <span class="button-text">
-                          Pick Options
-                        </span>
-                      </button>
-                  </div>
-                
-                
-            
-        </div>
-    
-        <a
-            class="product-item-image"
-            href="https://atlanticcigar.com/meerapfel-ernest-double-robusto-5-3-4x52/"
-            aria-hidden="true"
-            tabindex="-1"
-          >
-            <img
-    src="https://cdn11.bigcommerce.com/s-2ooutu2zpl/images/stencil/160w/products/45957/55752/Meerapfel-Ernest-Double-Robusto-Box__69891.1698699882.jpg?c=2"
-    alt="Meerapfel Ernest Double Robusto Box"
-    data-sizes="auto"
-        srcset="https://cdn11.bigcommerce.com/s-2ooutu2zpl/images/stencil/80w/products/45957/55752/Meerapfel-Ernest-Double-Robusto-Box__69891.1698699882.jpg?c=2"
-  data-srcset="https://cdn11.bigcommerce.com/s-2ooutu2zpl/images/stencil/80w/products/45957/55752/Meerapfel-Ernest-Double-Robusto-Box__69891.1698699882.jpg?c=2 80w, https://cdn11.bigcommerce.com/s-2ooutu2zpl/images/stencil/160w/products/45957/55752/Meerapfel-Ernest-Double-Robusto-Box__69891.1698699882.jpg?c=2 160w, https://cdn11.bigcommerce.com/s-2ooutu2zpl/images/stencil/320w/products/45957/55752/Meerapfel-Ernest-Double-Robusto-Box__69891.1698699882.jpg?c=2 320w, https://cdn11.bigcommerce.com/s-2ooutu2zpl/images/stencil/640w/products/45957/55752/Meerapfel-Ernest-Double-Robusto-Box__69891.1698699882.jpg?c=2 640w, https://cdn11.bigcommerce.com/s-2ooutu2zpl/images/stencil/960w/products/45957/55752/Meerapfel-Ernest-Double-Robusto-Box__69891.1698699882.jpg?c=2 960w, https://cdn11.bigcommerce.com/s-2ooutu2zpl/images/stencil/1280w/products/45957/55752/Meerapfel-Ernest-Double-Robusto-Box__69891.1698699882.jpg?c=2 1280w, https://cdn11.bigcommerce.com/s-2ooutu2zpl/images/stencil/1920w/products/45957/55752/Meerapfel-Ernest-Double-Robusto-Box__69891.1698699882.jpg?c=2 1920w, https://cdn11.bigcommerce.com/s-2ooutu2zpl/images/stencil/2560w/products/45957/55752/Meerapfel-Ernest-Double-Robusto-Box__69891.1698699882.jpg?c=2 2560w"
-  
-  class="lazyload"
-  style="object-fit: contain;"
-  
-/>
-          </a>
-        </figure>
-        <div class="product-item-details">
-          <h2 class="product-item-title">
-            <a href="https://atlanticcigar.com/meerapfel-ernest-double-robusto-5-3-4x52/">Meerapfel Ernest Double Robusto (5-3/4x52)</a>
-          </h2>
-        
-        
-        <div class="product-item-price ots   ">
-              <div class="product-item-price">
-                    <div
-  class="
-    price
-  "
->
-    <div class="price-withouttax" data-product-price-wrapper="without-tax">
-      <!--   -->
-        
-      <span data-product-price-without-tax class="price price-without-tax">
-        $97.00 - $970.00
-      </span>
-    </div>
-
-  <span class="price-saved" data-product-price-saved></span>
-</div>
-
-<script>
-
-setInterval(function() {
-    var priceWithoutTaxText = $('.product-detail-container .price .price-rrp').text();
-    var nonSalePriceText = $('.product-detail-container .price .price-value').text();
-
-    var priceWithoutTax = parseFloat(priceWithoutTaxText.replace(/[^\d.]/g, ''));
-    var nonSalePrice = parseFloat(nonSalePriceText.replace(/[^\d.]/g, ''));
-
-    var percentSaving = ((priceWithoutTax - nonSalePrice) / priceWithoutTax) * 100;
-    var percentage = Math.round(percentSaving);
-
-    if (!isNaN(percentage)) {
-        $('.product-detail-container .price-saved').text('Save ' + percentage + '%');
-    }
-}, 50);
-</script>
-              </div>
-          </div>
-        
-            <div class="product-item-summary">
-                
-Meerapfel Ernest Cigars Double Robusto (5-3/4x52)
-One of Meerapfel’s newest additions, Meerapfel Ernest is named for the company’s patriarch Ernest Meerapfel who aimed to “revolutionize the world...
-            </div>
-          
-        </div>
-      </div>
-    </article>
-</div>
-            <div class="slide_outer">
-    <article
-      class="product-item product-item-grid"
-      data-product-item
-      data-event-type="list"
       data-entity-id="45950" 
-      data-position="2" 
+      data-position="1" 
       data-name="Meerapfel Meir Double Robusto (5-3/4x52)"
       data-product-category="Cigars, Cigars/What&#x27;s New, Cigars/All Cigars"
       data-product-brand="Meerapfel Meir"
@@ -2772,7 +2635,7 @@ Named after Meir Meerapfel, who in 1876 set up the Meerapfel cigar factory in th
       data-product-item
       data-event-type="list"
       data-entity-id="37260" 
-      data-position="3" 
+      data-position="2" 
       data-name="La Flor Dominicana Ligero L-Granu"
       data-product-category="Cigars, Cigars/All Cigars"
       data-product-brand="La Flor Dominicana Ligero"
@@ -2895,7 +2758,7 @@ setInterval(function() {
       data-product-item
       data-event-type="list"
       data-entity-id="43832" 
-      data-position="4" 
+      data-position="3" 
       data-name="Byron 21st Century Elegantes (6-1/8x55)"
       data-product-category="Cigars, Cigars/All Cigars"
       data-product-brand="Byron 21st Century"
@@ -3020,7 +2883,7 @@ Byron comes to you from Nelson Alfonso who does a lot of packaging for some of t
       data-product-item
       data-event-type="list"
       data-entity-id="41912" 
-      data-position="5" 
+      data-position="4" 
       data-name="Atabey	Ritos (6 1/8x55)"
       data-product-category="Cigars, Cigars/All Cigars"
       data-product-brand="Atabey"
@@ -3103,7 +2966,7 @@ Byron comes to you from Nelson Alfonso who does a lot of packaging for some of t
           </h2>
         
         
-        <div class="product-item-price ots 2  ">
+        <div class="product-item-price ots 1  ">
               <div class="product-item-price">
                     <div
   class="
@@ -3157,7 +3020,7 @@ The name Atabey has ties to the Taino Indians and the cigar culture.  It all be
       data-product-item
       data-event-type="list"
       data-entity-id="45829" 
-      data-position="6" 
+      data-position="5" 
       data-name="Atabey Spiritus (7-1/2x40)"
       data-product-category="Cigars, Cigars/All Cigars"
       data-product-brand="Atabey"
@@ -3240,7 +3103,7 @@ The name Atabey has ties to the Taino Indians and the cigar culture.  It all be
           </h2>
         
         
-        <div class="product-item-price ots 3  ">
+        <div class="product-item-price ots 2  ">
               <div class="product-item-price">
                     <div
   class="
@@ -3294,7 +3157,7 @@ The name Atabey has ties to the Taino Indians and the cigar culture.  It all be
       data-product-item
       data-event-type="list"
       data-entity-id="41916" 
-      data-position="7" 
+      data-position="6" 
       data-name="Byron 19th Century Grand Poemas (6x56)"
       data-product-category="Cigars, Cigars/All Cigars"
       data-product-brand="Byron 19th Century"
@@ -3419,7 +3282,7 @@ Byron comes to you from Nelson Alfonso who does a lot of packaging for some of t
       data-product-item
       data-event-type="list"
       data-entity-id="41917" 
-      data-position="8" 
+      data-position="7" 
       data-name="Byron 20th Century Habaneros (6x56)"
       data-product-category="Cigars, Cigars/All Cigars"
       data-product-brand="Byron 20th Century"
@@ -3544,7 +3407,7 @@ Byron comes to you from Nelson Alfonso who does a lot of packaging for some of t
       data-product-item
       data-event-type="list"
       data-entity-id="45805" 
-      data-position="9" 
+      data-position="8" 
       data-name="Don Pepin Garcia 20th Anniversary LE 2023 Toro"
       data-product-category="Cigars, Cigars/All Cigars"
       data-product-brand="Don Pepin Garcia 20th Anniversary LE 2023"
@@ -3668,7 +3531,7 @@ Don Pepin Garcia 20th Anniversary L.E. 2023 Toro Cigars are an achievement in lu
       data-product-item
       data-event-type="list"
       data-entity-id="42562" 
-      data-position="10" 
+      data-position="9" 
       data-name="Lars Tetens Grass Big Torpedo 20-Pack"
       data-product-category="Cigars, Cigars/All Cigars, Cigars/Flavored &amp; Infused Cigars"
       data-product-brand="Lars Tetens"
@@ -3822,7 +3685,7 @@ Lars Tetens are back! One of our best-selling brands, these conditioned cigars a
       data-product-item
       data-event-type="list"
       data-entity-id="45186" 
-      data-position="11" 
+      data-position="10" 
       data-name="Arturo Fuente OpusX Forbidden El Beso Prohibido"
       data-product-category="Cigars, Cigars/All Cigars, Fuente Holiday Collection"
       data-product-brand="Arturo Fuente OpusX Forbidden"
@@ -3905,7 +3768,7 @@ Lars Tetens are back! One of our best-selling brands, these conditioned cigars a
           </h2>
         
         
-        <div class="product-item-price ots 34  ">
+        <div class="product-item-price ots 30  ">
               <div class="product-item-price">
                     <div
       class="
@@ -3972,7 +3835,7 @@ Forbidden X is the evolution of the Fuente Fuente Opus X. This line contains the
       data-product-item
       data-event-type="list"
       data-entity-id="48031" 
-      data-position="12" 
+      data-position="11" 
       data-name="Arturo Fuente OpusX Templo de Oro #1 (6-1/8x50)"
       data-product-category="Cigars, Cigars/All Cigars, Cigars/Limited Edition Cigars, Fuente Holiday Collection"
       data-product-brand="Arturo Fuente OpusX Templo de Oro"
@@ -4055,7 +3918,7 @@ Forbidden X is the evolution of the Fuente Fuente Opus X. This line contains the
           </h2>
         
         
-        <div class="product-item-price ots 82  ">
+        <div class="product-item-price ots 78  ">
               <div class="product-item-price">
                     <div
       class="
@@ -4121,7 +3984,7 @@ The Arturo Fuente OpusX Templo de Oro is a distinguished addition to the legenda
       data-product-item
       data-event-type="list"
       data-entity-id="48033" 
-      data-position="13" 
+      data-position="12" 
       data-name="Arturo Fuente OpusX Templo de Oro #13 (6x58)"
       data-product-category="Cigars, Cigars/All Cigars, Cigars/Limited Edition Cigars, Fuente Holiday Collection"
       data-product-brand="Arturo Fuente OpusX Templo de Oro"
@@ -4204,7 +4067,7 @@ The Arturo Fuente OpusX Templo de Oro is a distinguished addition to the legenda
           </h2>
         
         
-        <div class="product-item-price ots 37  ">
+        <div class="product-item-price ots 26  ">
               <div class="product-item-price">
                     <div
       class="
@@ -4270,7 +4133,7 @@ The Arturo Fuente OpusX Templo de Oro is a distinguished addition to the legenda
       data-product-item
       data-event-type="list"
       data-entity-id="48032" 
-      data-position="14" 
+      data-position="13" 
       data-name="Arturo Fuente OpusX Templo de Oro #8 (6-1/8x55)"
       data-product-category="Cigars, Cigars/All Cigars, Cigars/Limited Edition Cigars, Fuente Holiday Collection"
       data-product-brand="Arturo Fuente OpusX Templo de Oro"
@@ -4353,7 +4216,7 @@ The Arturo Fuente OpusX Templo de Oro is a distinguished addition to the legenda
           </h2>
         
         
-        <div class="product-item-price ots 77  ">
+        <div class="product-item-price ots 73  ">
               <div class="product-item-price">
                     <div
       class="
@@ -4419,7 +4282,7 @@ The Arturo Fuente OpusX Templo de Oro is a distinguished addition to the legenda
       data-product-item
       data-event-type="list"
       data-entity-id="48022" 
-      data-position="15" 
+      data-position="14" 
       data-name="Arturo Fuente OpusX Toymaker&#x27;s Vintage Series Belicoso XXX 2014"
       data-product-category="Cigars, Cigars/All Cigars, Cigars/Limited Edition Cigars, Fuente Holiday Collection"
       data-product-brand="Arturo Fuente OpusX Toymaker&#x27;s Vintage Series"
@@ -4454,26 +4317,14 @@ The Arturo Fuente OpusX Templo de Oro is a distinguished addition to the legenda
               Quick View
             </a>
           
+            <div class="alert alert-error">
+  
+
+  <div class="alert-message">
+      Out of Stock
+  </div>
+</div>
           
-                  <div class="catalog-atc" data-cart-action>
-                    <div data-product-cart-message></div>
-                      <button
-                        class="
-                          button
-                          button-primary
-                          button-product-item
-                          button-atc
-                        "
-                        data-quick-shop="add"
-                        data-product-id="48022"
-                      >
-                        <span class="button-text">
-                          Pick Options
-                        </span>
-                      </button>
-                  </div>
-                
-                
             
         </div>
     
@@ -4502,7 +4353,7 @@ The Arturo Fuente OpusX Templo de Oro is a distinguished addition to the legenda
           </h2>
         
         
-        <div class="product-item-price ots 5  ">
+        <div class="product-item-price ots 0  Out of Stock">
               <div class="product-item-price">
                     <div
       class="
@@ -4567,145 +4418,8 @@ The Arturo Fuente OpusX Toymaker’s Vintage Series celebrates the legacy, craft
       class="product-item product-item-grid"
       data-product-item
       data-event-type="list"
-      data-entity-id="48028" 
-      data-position="16" 
-      data-name="Arturo Fuente OpusX Toymaker&#x27;s Vintage Series Forbidden Oscuro El Gran Robusto 2021"
-      data-product-category="Cigars, Cigars/All Cigars, Cigars/Limited Edition Cigars, Fuente Holiday Collection"
-      data-product-brand="Arturo Fuente OpusX Toymaker&#x27;s Vintage Series"
-      data-product-price="57.09"
-    >
-      <div class="product-item-content" data-product-item-content> 
-        <figure class="product-item-thumbnail">
-            <a class="product-item-wishlist" href="https://atlanticcigar.com/wishlist.php?action=add&amp;product_id=48028" aria-label="Add Arturo Fuente OpusX Toymaker&#x27;s Vintage Series Forbidden Oscuro El Gran Robusto 2021 to wish list">
-              <svg class="normal" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="28.012" height="23.224" viewBox="0 0 28.012 23.224">
-                  <g id="wishlist_nostate" transform="translate(-13.75 0.298)">
-                    <path id="Path_6339" data-name="Path 6339" d="M7.144,1.985ZM20.386,0,13.754,4.209,7.122,0,0,4.749v9.218L13.754,22.63l13.754-8.663V4.749Z" transform="translate(14)" fill="#291b0d" stroke="#291b0d" stroke-width="0.5" opacity="0"/>
-                    <path id="wishlist_no_state" data-name="wishlist_no state" d="M20.363,1.985l5.481,3.654v7.409l-12.09,7.616L1.664,13.048V5.639l5.48-3.654,6.61,4.194ZM20.386,0,13.754,4.209,7.122,0,0,4.749v9.218L13.754,22.63l13.754-8.663V4.749Z" transform="translate(14.004)" fill="#291b0d" stroke="#291b0d" stroke-width="0.5"/>
-                  </g>
-                </svg> 
-                <svg class="hover" aria-hidden="true" focusable="false" id="wishlist_no_state" data-name="wishlist_no state" xmlns="http://www.w3.org/2000/svg" width="27.512" height="22.63" viewBox="0 0 27.512 22.63">
-                  <path id="Path_6339" data-name="Path 6339" d="M7.144,1.985ZM20.386,0,13.754,4.209,7.122,0,0,4.749v9.218L13.754,22.63l13.754-8.663V4.749Z" fill="#b50a0d"/>
-                  <path id="Path_6338" data-name="Path 6338" d="M20.363,1.985l5.481,3.654v7.409l-12.09,7.616L1.664,13.048V5.639l5.48-3.654,6.61,4.194ZM20.386,0,13.754,4.209,7.122,0,0,4.749v9.218L13.754,22.63l13.754-8.663V4.749Z" transform="translate(0.004)" fill="#b50a0d"/>
-                </svg>
-            </a>
-        <div class="button_container">
-            <a 
-              class="
-                button
-                button-secondary
-                product-item-quickshop
-                product-item-grid-quickshop
-              "
-              href="https://atlanticcigar.com/arturo-fuente-opusx-toymaker-s-vintage-series-forbidden-oscuro-el-gran-robusto-2021/"
-              data-quick-shop="view"
-              data-product-id="48028"
-            >
-              Quick View
-            </a>
-          
-            <div class="alert alert-error">
-  
-
-  <div class="alert-message">
-      Out of Stock
-  </div>
-</div>
-          
-            
-        </div>
-    
-        <a
-            class="product-item-image"
-            href="https://atlanticcigar.com/arturo-fuente-opusx-toymaker-s-vintage-series-forbidden-oscuro-el-gran-robusto-2021/"
-            aria-hidden="true"
-            tabindex="-1"
-          >
-            <img
-    src="https://cdn11.bigcommerce.com/s-2ooutu2zpl/images/stencil/160w/products/48028/61396/AFVS-01-008M__60196.1796153599.png?c=2"
-    alt="Arturo Fuente OpusX Toymaker&#x27;s Vintage Series Forbidden Oscuro El Gran Robusto 2021"
-    data-sizes="auto"
-        srcset="https://cdn11.bigcommerce.com/s-2ooutu2zpl/images/stencil/80w/products/48028/61396/AFVS-01-008M__60196.1796153599.png?c=2"
-  data-srcset="https://cdn11.bigcommerce.com/s-2ooutu2zpl/images/stencil/80w/products/48028/61396/AFVS-01-008M__60196.1796153599.png?c=2 80w, https://cdn11.bigcommerce.com/s-2ooutu2zpl/images/stencil/160w/products/48028/61396/AFVS-01-008M__60196.1796153599.png?c=2 160w, https://cdn11.bigcommerce.com/s-2ooutu2zpl/images/stencil/320w/products/48028/61396/AFVS-01-008M__60196.1796153599.png?c=2 320w, https://cdn11.bigcommerce.com/s-2ooutu2zpl/images/stencil/640w/products/48028/61396/AFVS-01-008M__60196.1796153599.png?c=2 640w, https://cdn11.bigcommerce.com/s-2ooutu2zpl/images/stencil/960w/products/48028/61396/AFVS-01-008M__60196.1796153599.png?c=2 960w, https://cdn11.bigcommerce.com/s-2ooutu2zpl/images/stencil/1280w/products/48028/61396/AFVS-01-008M__60196.1796153599.png?c=2 1280w, https://cdn11.bigcommerce.com/s-2ooutu2zpl/images/stencil/1920w/products/48028/61396/AFVS-01-008M__60196.1796153599.png?c=2 1920w, https://cdn11.bigcommerce.com/s-2ooutu2zpl/images/stencil/2560w/products/48028/61396/AFVS-01-008M__60196.1796153599.png?c=2 2560w"
-  
-  class="lazyload"
-  style="object-fit: contain;"
-  
-/>
-          </a>
-        </figure>
-        <div class="product-item-details">
-          <h2 class="product-item-title">
-            <a href="https://atlanticcigar.com/arturo-fuente-opusx-toymaker-s-vintage-series-forbidden-oscuro-el-gran-robusto-2021/">Arturo Fuente OpusX Toymaker&#x27;s Vintage Series Forbidden Oscuro El Gran Robusto 2021</a>
-          </h2>
-        
-        
-        <div class="product-item-price ots 0  Out of Stock">
-              <div class="product-item-price">
-                    <div
-      class="
-        price pp_price_left
-        
-        "
-      >
-
-    
-        <div
-          class="price-withouttax"
-          data-product-price-wrapper="without-tax">
-        
-            
-
-          <div class="price-value-wrapper">
-
-            <span class="price-value" data-product-price>
-              
-              $57.09
-            </span>
-
-
-                        </div>
-
-        </div>
-
-
-    </div>
-
-<script>
-
-setInterval(function() {
-    var priceWithoutTaxText = $('.product-detail-container .price .price-rrp').text();
-    var nonSalePriceText = $('.product-detail-container .price .price-value').text();
-
-    var priceWithoutTax = parseFloat(priceWithoutTaxText.replace(/[^\d.]/g, ''));
-    var nonSalePrice = parseFloat(nonSalePriceText.replace(/[^\d.]/g, ''));
-
-    var percentSaving = ((priceWithoutTax - nonSalePrice) / priceWithoutTax) * 100;
-    var percentage = Math.round(percentSaving);
-
-    if (!isNaN(percentage)) {
-        $('.product-detail-container .price-saved').text('Save ' + percentage + '%');
-    }
-}, 50);
-</script>
-              </div>
-          </div>
-        
-            <div class="product-item-summary">
-                Arturo Fuente OpusX Toymaker's Vintage Series Forbidden Oscuro El Gran Robusto 2021
-The Arturo Fuente OpusX Toymaker’s Vintage Series Forbidden Oscuro represents an aged expression of the renowned...
-            </div>
-          
-        </div>
-      </div>
-    </article>
-</div>
-            <div class="slide_outer">
-    <article
-      class="product-item product-item-grid"
-      data-product-item
-      data-event-type="list"
       data-entity-id="48023" 
-      data-position="17" 
+      data-position="15" 
       data-name="Arturo Fuente OpusX Toymaker&#x27;s Vintage Series Toymaker 2020"
       data-product-category="Cigars, Cigars/All Cigars, Cigars/Limited Edition Cigars, Fuente Holiday Collection"
       data-product-brand="Arturo Fuente OpusX Toymaker&#x27;s Vintage Series"
@@ -4788,7 +4502,7 @@ The Arturo Fuente OpusX Toymaker’s Vintage Series Forbidden Oscuro represents 
           </h2>
         
         
-        <div class="product-item-price ots 15  ">
+        <div class="product-item-price ots 1  ">
               <div class="product-item-price">
                     <div
       class="
@@ -4854,7 +4568,7 @@ The Arturo Fuente OpusX Toymaker’s Vintage Series celebrates the legacy, craft
       data-product-item
       data-event-type="list"
       data-entity-id="35965" 
-      data-position="18" 
+      data-position="16" 
       data-name="Davidoff Aniversario Series Double &quot;R&quot;"
       data-product-category="Cigars, Cigars/All Cigars"
       data-product-brand="Davidoff Aniversario Series"
@@ -4989,7 +4703,7 @@ setInterval(function() {
       data-product-item
       data-event-type="list"
       data-entity-id="45477" 
-      data-position="19" 
+      data-position="17" 
       data-name="Meerapfel Richard Double Robusto (5-3/4x52)"
       data-product-category="Cigars, Cigars/All Cigars"
       data-product-brand="Meerapfel Richard"
@@ -5114,7 +4828,7 @@ The Meerapfel Richard cigar pays homage to Richard Meerapfel, President Jeremiah
       data-product-item
       data-event-type="list"
       data-entity-id="44271" 
-      data-position="20" 
+      data-position="18" 
       data-name="Arturo Fuente OpusX Forbidden X Pasion D’amor"
       data-product-category="Cigars, Cigars/All Cigars, Fuente Holiday Collection"
       data-product-brand="Arturo Fuente OpusX Forbidden"
@@ -5197,7 +4911,7 @@ The Meerapfel Richard cigar pays homage to Richard Meerapfel, President Jeremiah
           </h2>
         
         
-        <div class="product-item-price ots 17  ">
+        <div class="product-item-price ots 13  ">
               <div class="product-item-price">
                     <div
       class="
@@ -5264,7 +4978,7 @@ Forbidden X is the evolution of the Fuente Fuente Opus X. This line contains the
       data-product-item
       data-event-type="list"
       data-entity-id="38319" 
-      data-position="21" 
+      data-position="19" 
       data-name="Davidoff Royal Series Robusto"
       data-product-category="Cigars, Cigars/All Cigars"
       data-product-brand="Davidoff Royal Series"
@@ -5401,7 +5115,7 @@ Davidoff Royal Series Cigars are small production cigar line that's expertly and
       data-product-item
       data-event-type="list"
       data-entity-id="43906" 
-      data-position="22" 
+      data-position="20" 
       data-name="Arturo Fuente OpusX OXO Oro Oscuro Robusto"
       data-product-category="Cigars, Cigars/All Cigars, Cigars/Limited Edition Cigars, Fuente Holiday Collection"
       data-product-brand="Arturo Fuente OpusX OXO Oro Oscuro"
@@ -5539,7 +5253,7 @@ The Arturo Fuente Fuente OpusX Rosado Oscuro Oro, a new edition to one pf the mo
       data-product-item
       data-event-type="list"
       data-entity-id="47492" 
-      data-position="23" 
+      data-position="21" 
       data-name="Bandolero Premium Bravos (5 1/4x52)"
       data-product-category="Cigars, Cigars/All Cigars, Cigars/What&#x27;s New"
       data-product-brand="Bandolero Premium"
@@ -5664,7 +5378,7 @@ Selected Tobacco S.A. elevates its legendary Bandolero line with Bandolero Premi
       data-product-item
       data-event-type="list"
       data-entity-id="46796" 
-      data-position="24" 
+      data-position="22" 
       data-name="Padron Limited Editions 60th Anniversary Perfecto Maduro (6-1/2x56)"
       data-product-category="Cigars, Cigars/All Cigars, Padron Cigars"
       data-product-brand="Padron Limited Editions"
@@ -5776,6 +5490,267 @@ setInterval(function() {
             <div class="product-item-summary">
                 Padron Limited Editions 60th Anniversary Perfecto Maduro (6-1/2x56)
 Limited in production, the 60th Anniversary cigar celebrates Padron’s six decades of hand-crafting the finest premium cigars in the...
+            </div>
+          
+        </div>
+      </div>
+    </article>
+</div>
+            <div class="slide_outer">
+    <article
+      class="product-item product-item-grid"
+      data-product-item
+      data-event-type="list"
+      data-entity-id="46797" 
+      data-position="23" 
+      data-name="Padron Limited Editions 60th Anniversary Perfecto Natural (6-1/2x56)"
+      data-product-category="Cigars, Cigars/All Cigars, Padron Cigars"
+      data-product-brand="Padron Limited Editions"
+      data-product-price="77"
+    >
+      <div class="product-item-content" data-product-item-content> 
+        <figure class="product-item-thumbnail">
+            <a class="product-item-wishlist" href="https://atlanticcigar.com/wishlist.php?action=add&amp;product_id=46797" aria-label="Add Padron Limited Editions 60th Anniversary Perfecto Natural (6-1/2x56) to wish list">
+              <svg class="normal" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="28.012" height="23.224" viewBox="0 0 28.012 23.224">
+                  <g id="wishlist_nostate" transform="translate(-13.75 0.298)">
+                    <path id="Path_6339" data-name="Path 6339" d="M7.144,1.985ZM20.386,0,13.754,4.209,7.122,0,0,4.749v9.218L13.754,22.63l13.754-8.663V4.749Z" transform="translate(14)" fill="#291b0d" stroke="#291b0d" stroke-width="0.5" opacity="0"/>
+                    <path id="wishlist_no_state" data-name="wishlist_no state" d="M20.363,1.985l5.481,3.654v7.409l-12.09,7.616L1.664,13.048V5.639l5.48-3.654,6.61,4.194ZM20.386,0,13.754,4.209,7.122,0,0,4.749v9.218L13.754,22.63l13.754-8.663V4.749Z" transform="translate(14.004)" fill="#291b0d" stroke="#291b0d" stroke-width="0.5"/>
+                  </g>
+                </svg> 
+                <svg class="hover" aria-hidden="true" focusable="false" id="wishlist_no_state" data-name="wishlist_no state" xmlns="http://www.w3.org/2000/svg" width="27.512" height="22.63" viewBox="0 0 27.512 22.63">
+                  <path id="Path_6339" data-name="Path 6339" d="M7.144,1.985ZM20.386,0,13.754,4.209,7.122,0,0,4.749v9.218L13.754,22.63l13.754-8.663V4.749Z" fill="#b50a0d"/>
+                  <path id="Path_6338" data-name="Path 6338" d="M20.363,1.985l5.481,3.654v7.409l-12.09,7.616L1.664,13.048V5.639l5.48-3.654,6.61,4.194ZM20.386,0,13.754,4.209,7.122,0,0,4.749v9.218L13.754,22.63l13.754-8.663V4.749Z" transform="translate(0.004)" fill="#b50a0d"/>
+                </svg>
+            </a>
+        <div class="button_container">
+            <a 
+              class="
+                button
+                button-secondary
+                product-item-quickshop
+                product-item-grid-quickshop
+              "
+              href="https://atlanticcigar.com/padron-limited-editions-60th-anniversary-perfecto-natural-6-1-2x56/"
+              data-quick-shop="view"
+              data-product-id="46797"
+            >
+              Quick View
+            </a>
+          
+            <div class="alert alert-error">
+  
+
+  <div class="alert-message">
+      Out of Stock
+  </div>
+</div>
+          
+            
+        </div>
+    
+        <a
+            class="product-item-image"
+            href="https://atlanticcigar.com/padron-limited-editions-60th-anniversary-perfecto-natural-6-1-2x56/"
+            aria-hidden="true"
+            tabindex="-1"
+          >
+            <img
+    src="https://cdn11.bigcommerce.com/s-2ooutu2zpl/images/stencil/160w/products/46797/58475/Padron_Limited_Editions_60th_Anniversary_Perfecto_Natural_Box__86135.1741617708.jpg?c=2"
+    alt="Padron Limited Editions 60th Anniversary Perfecto Natural  Box"
+    data-sizes="auto"
+        srcset="https://cdn11.bigcommerce.com/s-2ooutu2zpl/images/stencil/80w/products/46797/58475/Padron_Limited_Editions_60th_Anniversary_Perfecto_Natural_Box__86135.1741617708.jpg?c=2"
+  data-srcset="https://cdn11.bigcommerce.com/s-2ooutu2zpl/images/stencil/80w/products/46797/58475/Padron_Limited_Editions_60th_Anniversary_Perfecto_Natural_Box__86135.1741617708.jpg?c=2 80w, https://cdn11.bigcommerce.com/s-2ooutu2zpl/images/stencil/160w/products/46797/58475/Padron_Limited_Editions_60th_Anniversary_Perfecto_Natural_Box__86135.1741617708.jpg?c=2 160w, https://cdn11.bigcommerce.com/s-2ooutu2zpl/images/stencil/320w/products/46797/58475/Padron_Limited_Editions_60th_Anniversary_Perfecto_Natural_Box__86135.1741617708.jpg?c=2 320w, https://cdn11.bigcommerce.com/s-2ooutu2zpl/images/stencil/640w/products/46797/58475/Padron_Limited_Editions_60th_Anniversary_Perfecto_Natural_Box__86135.1741617708.jpg?c=2 640w, https://cdn11.bigcommerce.com/s-2ooutu2zpl/images/stencil/960w/products/46797/58475/Padron_Limited_Editions_60th_Anniversary_Perfecto_Natural_Box__86135.1741617708.jpg?c=2 960w, https://cdn11.bigcommerce.com/s-2ooutu2zpl/images/stencil/1280w/products/46797/58475/Padron_Limited_Editions_60th_Anniversary_Perfecto_Natural_Box__86135.1741617708.jpg?c=2 1280w, https://cdn11.bigcommerce.com/s-2ooutu2zpl/images/stencil/1920w/products/46797/58475/Padron_Limited_Editions_60th_Anniversary_Perfecto_Natural_Box__86135.1741617708.jpg?c=2 1920w, https://cdn11.bigcommerce.com/s-2ooutu2zpl/images/stencil/2560w/products/46797/58475/Padron_Limited_Editions_60th_Anniversary_Perfecto_Natural_Box__86135.1741617708.jpg?c=2 2560w"
+  
+  class="lazyload"
+  style="object-fit: contain;"
+  
+/>
+          </a>
+        </figure>
+        <div class="product-item-details">
+          <h2 class="product-item-title">
+            <a href="https://atlanticcigar.com/padron-limited-editions-60th-anniversary-perfecto-natural-6-1-2x56/">Padron Limited Editions 60th Anniversary Perfecto Natural (6-1/2x56)</a>
+          </h2>
+        
+        
+        <div class="product-item-price ots 0  Out of Stock">
+              <div class="product-item-price">
+                    <div
+  class="
+    price
+  "
+>
+    <div class="price-withouttax" data-product-price-wrapper="without-tax">
+      <!--   -->
+        
+      <span data-product-price-without-tax class="price price-without-tax">
+        $77.00 - $770.00
+      </span>
+    </div>
+
+  <span class="price-saved" data-product-price-saved></span>
+</div>
+
+<script>
+
+setInterval(function() {
+    var priceWithoutTaxText = $('.product-detail-container .price .price-rrp').text();
+    var nonSalePriceText = $('.product-detail-container .price .price-value').text();
+
+    var priceWithoutTax = parseFloat(priceWithoutTaxText.replace(/[^\d.]/g, ''));
+    var nonSalePrice = parseFloat(nonSalePriceText.replace(/[^\d.]/g, ''));
+
+    var percentSaving = ((priceWithoutTax - nonSalePrice) / priceWithoutTax) * 100;
+    var percentage = Math.round(percentSaving);
+
+    if (!isNaN(percentage)) {
+        $('.product-detail-container .price-saved').text('Save ' + percentage + '%');
+    }
+}, 50);
+</script>
+              </div>
+          </div>
+        
+            <div class="product-item-summary">
+                Padron Limited Editions 60th Anniversary Perfecto Natural (6-1/2x56)
+Limited in production, the 60th Anniversary cigar celebrates Padron’s six decades of hand-crafting the finest premium cigars in...
+            </div>
+          
+        </div>
+      </div>
+    </article>
+</div>
+            <div class="slide_outer">
+    <article
+      class="product-item product-item-grid"
+      data-product-item
+      data-event-type="list"
+      data-entity-id="41910" 
+      data-position="24" 
+      data-name="Atabey	Delirious (5 3/4x55)"
+      data-product-category="Cigars, Cigars/All Cigars"
+      data-product-brand="Atabey"
+      data-product-price="1037.45"
+    >
+      <div class="product-item-content" data-product-item-content> 
+        <figure class="product-item-thumbnail">
+            <a class="product-item-wishlist" href="https://atlanticcigar.com/wishlist.php?action=add&amp;product_id=41910" aria-label="Add Atabey	Delirious (5 3/4x55) to wish list">
+              <svg class="normal" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="28.012" height="23.224" viewBox="0 0 28.012 23.224">
+                  <g id="wishlist_nostate" transform="translate(-13.75 0.298)">
+                    <path id="Path_6339" data-name="Path 6339" d="M7.144,1.985ZM20.386,0,13.754,4.209,7.122,0,0,4.749v9.218L13.754,22.63l13.754-8.663V4.749Z" transform="translate(14)" fill="#291b0d" stroke="#291b0d" stroke-width="0.5" opacity="0"/>
+                    <path id="wishlist_no_state" data-name="wishlist_no state" d="M20.363,1.985l5.481,3.654v7.409l-12.09,7.616L1.664,13.048V5.639l5.48-3.654,6.61,4.194ZM20.386,0,13.754,4.209,7.122,0,0,4.749v9.218L13.754,22.63l13.754-8.663V4.749Z" transform="translate(14.004)" fill="#291b0d" stroke="#291b0d" stroke-width="0.5"/>
+                  </g>
+                </svg> 
+                <svg class="hover" aria-hidden="true" focusable="false" id="wishlist_no_state" data-name="wishlist_no state" xmlns="http://www.w3.org/2000/svg" width="27.512" height="22.63" viewBox="0 0 27.512 22.63">
+                  <path id="Path_6339" data-name="Path 6339" d="M7.144,1.985ZM20.386,0,13.754,4.209,7.122,0,0,4.749v9.218L13.754,22.63l13.754-8.663V4.749Z" fill="#b50a0d"/>
+                  <path id="Path_6338" data-name="Path 6338" d="M20.363,1.985l5.481,3.654v7.409l-12.09,7.616L1.664,13.048V5.639l5.48-3.654,6.61,4.194ZM20.386,0,13.754,4.209,7.122,0,0,4.749v9.218L13.754,22.63l13.754-8.663V4.749Z" transform="translate(0.004)" fill="#b50a0d"/>
+                </svg>
+            </a>
+        <div class="button_container">
+            <a 
+              class="
+                button
+                button-secondary
+                product-item-quickshop
+                product-item-grid-quickshop
+              "
+              href="https://atlanticcigar.com/atabey-delirious-5-3-4x55/"
+              data-quick-shop="view"
+              data-product-id="41910"
+            >
+              Quick View
+            </a>
+          
+          
+                  <div class="catalog-atc" data-cart-action>
+                    <div data-product-cart-message></div>
+                      <button
+                        class="
+                          button
+                          button-primary
+                          button-product-item
+                          button-atc
+                        "
+                        data-quick-shop="add"
+                        data-product-id="41910"
+                      >
+                        <span class="button-text">
+                          Pick Options
+                        </span>
+                      </button>
+                  </div>
+                
+                
+            
+        </div>
+    
+        <a
+            class="product-item-image"
+            href="https://atlanticcigar.com/atabey-delirious-5-3-4x55/"
+            aria-hidden="true"
+            tabindex="-1"
+          >
+            <img
+    src="https://cdn11.bigcommerce.com/s-2ooutu2zpl/images/stencil/160w/products/41910/46404/ABY-01-101E__98582.1545083277.jpg?c=2"
+    alt="Atabey	Delirious (5 3/4x55)"
+    data-sizes="auto"
+        srcset="https://cdn11.bigcommerce.com/s-2ooutu2zpl/images/stencil/80w/products/41910/46404/ABY-01-101E__98582.1545083277.jpg?c=2"
+  data-srcset="https://cdn11.bigcommerce.com/s-2ooutu2zpl/images/stencil/80w/products/41910/46404/ABY-01-101E__98582.1545083277.jpg?c=2 80w, https://cdn11.bigcommerce.com/s-2ooutu2zpl/images/stencil/160w/products/41910/46404/ABY-01-101E__98582.1545083277.jpg?c=2 160w, https://cdn11.bigcommerce.com/s-2ooutu2zpl/images/stencil/320w/products/41910/46404/ABY-01-101E__98582.1545083277.jpg?c=2 320w, https://cdn11.bigcommerce.com/s-2ooutu2zpl/images/stencil/640w/products/41910/46404/ABY-01-101E__98582.1545083277.jpg?c=2 640w, https://cdn11.bigcommerce.com/s-2ooutu2zpl/images/stencil/960w/products/41910/46404/ABY-01-101E__98582.1545083277.jpg?c=2 960w, https://cdn11.bigcommerce.com/s-2ooutu2zpl/images/stencil/1280w/products/41910/46404/ABY-01-101E__98582.1545083277.jpg?c=2 1280w, https://cdn11.bigcommerce.com/s-2ooutu2zpl/images/stencil/1920w/products/41910/46404/ABY-01-101E__98582.1545083277.jpg?c=2 1920w, https://cdn11.bigcommerce.com/s-2ooutu2zpl/images/stencil/2560w/products/41910/46404/ABY-01-101E__98582.1545083277.jpg?c=2 2560w"
+  
+  class="lazyload"
+  style="object-fit: contain;"
+  
+/>
+          </a>
+        </figure>
+        <div class="product-item-details">
+          <h2 class="product-item-title">
+            <a href="https://atlanticcigar.com/atabey-delirious-5-3-4x55/">Atabey	Delirious (5 3/4x55)</a>
+          </h2>
+        
+        
+        <div class="product-item-price ots 13  ">
+              <div class="product-item-price">
+                    <div
+  class="
+    price
+  "
+>
+    <div class="price-withouttax" data-product-price-wrapper="without-tax">
+      <!--   -->
+        
+      <span data-product-price-without-tax class="price price-without-tax">
+        $41.50 - $1,037.45
+      </span>
+    </div>
+
+  <span class="price-saved" data-product-price-saved></span>
+</div>
+
+<script>
+
+setInterval(function() {
+    var priceWithoutTaxText = $('.product-detail-container .price .price-rrp').text();
+    var nonSalePriceText = $('.product-detail-container .price .price-value').text();
+
+    var priceWithoutTax = parseFloat(priceWithoutTaxText.replace(/[^\d.]/g, ''));
+    var nonSalePrice = parseFloat(nonSalePriceText.replace(/[^\d.]/g, ''));
+
+    var percentSaving = ((priceWithoutTax - nonSalePrice) / priceWithoutTax) * 100;
+    var percentage = Math.round(percentSaving);
+
+    if (!isNaN(percentage)) {
+        $('.product-detail-container .price-saved').text('Save ' + percentage + '%');
+    }
+}, 50);
+</script>
+              </div>
+          </div>
+        
+            <div class="product-item-summary">
+                
+Atabey Cigars by Nelson Alfonso
+The name Atabey has ties to the Taino Indians and the cigar culture.  It all began with Cohiba which referred to the circle the tribe would gather in to pray.  They...
             </div>
           
         </div>
@@ -6654,195 +6629,6 @@ var suprcompareprice    = 0;
 var suprAmountDiscountprice   = 0;
 var suprPercentDiscount   = 0
 var suprInventorySellout = 0;
-var starbProdudctid = 45957;
-var starbCollectionId = 'Cigars,Cigars/What&#x27;s New,Cigars/All Cigars';
-var suprCustomerGroup = '';
-
-suprCustomerGroup = "";
-
-
-
-
-
-
-
-
-if(suprprice == 0){
-if(970 != ''){
-    var suprprice    = 970;
-}
-
-
-
-}
-
-
-
-
-if(suprcompareprice != 0){
-suprPercentDiscount = ((suprcompareprice-suprprice)/suprcompareprice)*100;
-}
-
-var bulkdiscountrates = 0;
-
-
-var preorder = 0;
-
-
-
-var customfieldnametxt  = '';
-var customfieldvaluetxt = '';
-var customfieldnames = [];
-var customfieldvalues = [];
-    customfieldnametxt +=  'Shape';
-    customfieldvaluetxt +=  `Robusto`;
-    customfieldnames.push('Shape');
-    customfieldvalues.push(`Robusto`);
-    customfieldnametxt +=  'Size';
-    customfieldvaluetxt +=  `5 3/4 x 52`;
-    customfieldnames.push('Size');
-    customfieldvalues.push(`5 3/4 x 52`);
-    customfieldnametxt +=  'Strength';
-    customfieldvaluetxt +=  `Medium`;
-    customfieldnames.push('Strength');
-    customfieldvalues.push(`Medium`);
-    customfieldnametxt +=  'Wrapper';
-    customfieldvaluetxt +=  `African Cameroon`;
-    customfieldnames.push('Wrapper');
-    customfieldvalues.push(`African Cameroon`);
-    customfieldnametxt +=  'Binder / Filler';
-    customfieldvaluetxt +=  `Undisclosed`;
-    customfieldnames.push('Binder / Filler');
-    customfieldvalues.push(`Undisclosed`);
-    customfieldnametxt +=  'Color';
-    customfieldvaluetxt +=  `Colorado`;
-    customfieldnames.push('Color');
-    customfieldvalues.push(`Colorado`);
-    customfieldnametxt +=  'Grade';
-    customfieldvaluetxt +=  `Hand Rolled / Long Filler`;
-    customfieldnames.push('Grade');
-    customfieldvalues.push(`Hand Rolled / Long Filler`);
-    customfieldnametxt +=  'Blender';
-    customfieldvaluetxt +=  `Undisclosed`;
-    customfieldnames.push('Blender');
-    customfieldvalues.push(`Undisclosed`);
-    customfieldnametxt +=  'Country of Origin';
-    customfieldvaluetxt +=  `Undisclosed`;
-    customfieldnames.push('Country of Origin');
-    customfieldvalues.push(`Undisclosed`);
-
-
-
-carturl = "https://atlanticcigar.com/meerapfel-ernest-double-robusto-5-3-4x52/";
-carturl = carturl.replace( /\&amp;/g, '&' );
-var el = [];
-
-var catcls1=[];
-var catcls2=[];
-var catcls3=[];
-
-var productdata = [];
-productdata['url'] = "https://atlanticcigar.com/meerapfel-ernest-double-robusto-5-3-4x52/";
-function decodeHtmlEntities(str) { 
-const txt = document.createElement("textarea");
-txt.innerHTML = str;
-return txt.value;
-} 
-
-var Brandname = "&quot;Meerapfel Ernest&quot;";
-if(Brandname){
-   const decodedString = decodeHtmlEntities(Brandname); 
-    productdata['brand'] = decodedString;
-}
-
-
-
-if(categoryclass){
-catcls1[0] =$("a[href='"+carturl+"']").closest('.product-item').find('.product-item-title');
-
-}
-
-
-if(categoryclass2){
-
-catcls2[0] =$("a[href='"+carturl+"']").closest('').find('.card-title');
-
-}
-
-if(categoryclass3){
-catcls3[0] =$("a[href='"+carturl+"']").closest('').find('.card-title');
-
-}
-
-
-if(catcls1)
-{ chkel = $("a[href='"+carturl+"']").closest('.product-item').find('.starb-group-1');
-}else if(catcls2)
-{ chkel = $("a[href='"+carturl+"']").closest('').find('.starb-group-2');
-}else if(catcls3)
-{ chkel = $("a[href='"+carturl+"']").closest('').find('.starb-group-3');
-}
-            if(chkel.length == 0){
-    suprBadge(suprInventory,suprInventorySellout,suprprice,suprcompareprice,suprAmountDiscountprice,suprPercentDiscount,starbProdudctid,starbCollectionId,customfieldnametxt,customfieldvaluetxt,customfieldnames,customfieldvalues,catcls1, catcls2, catcls3,'category',bulkdiscountrates,preorder,productdata,mypagetype,customid,customname);
-    
-            }
-    
-
-
-
-
-
-
-        var starbCSSClass = starbCSSClass;
-var isStartbShowBadge = false;
-if(starbCSSClass == undefined ){
-
-    starbCSSClass = "";    
-}
-
-var starbStyle = starbStyle;
-
-if(starbStyle == undefined ){
-
-    starbStyle = "";    
-}
-
-var starbProduct          = "";
-var starbMaxDisplayBadge  = 5;
-
-if(starbMaxDisplayBadge == undefined ){
-
-    starbStyle = 1;    
-}
-
-var categoryclass = "3";
-var categoryclass2 = "3";
-var categoryclass3 = "3";
-
-
-var starbBadgeCounter     = 1;
-var starbCreatedDateSec     = "2019-12-24";
-
-if(starbCreatedDateSec == undefined ){
-
-    starbCreatedDateSec = "";    
-}
-
-var starbDateDiff = "3";
-
-var starbProductDate = new Date(''),
-    starbCurrentDate   = new Date(),
-    starbdiff  = new Date(starbCurrentDate - starbProductDate),
-    starbDateDiff  = starbdiff/1000;
-
-
-
-var suprInventory        = null;
-var suprprice    = 0;
-var suprcompareprice    = 0;
-var suprAmountDiscountprice   = 0;
-var suprPercentDiscount   = 0
-var suprInventorySellout = 0;
 var starbProdudctid = 45950;
 var starbCollectionId = 'Cigars,Cigars/What&#x27;s New,Cigars/All Cigars';
 var suprCustomerGroup = '';
@@ -7425,8 +7211,8 @@ var suprCustomerGroup = '';
 suprCustomerGroup = "";
 
 
-if( 2 != ''){
-    suprInventory = 2;
+if( 1 != ''){
+    suprInventory = 1;
 }
 
 
@@ -7621,8 +7407,8 @@ var suprCustomerGroup = '';
 suprCustomerGroup = "";
 
 
-if( 3 != ''){
-    suprInventory = 3;
+if( 2 != ''){
+    suprInventory = 2;
 }
 
 
@@ -8593,8 +8379,8 @@ var suprCustomerGroup = '';
 suprCustomerGroup = "";
 
 
-if( 34 != ''){
-    suprInventory = 34;
+if( 30 != ''){
+    suprInventory = 30;
 }
 
 
@@ -8789,8 +8575,8 @@ var suprCustomerGroup = '';
 suprCustomerGroup = "";
 
 
-if( 82 != ''){
-    suprInventory = 82;
+if( 78 != ''){
+    suprInventory = 78;
 }
 
 
@@ -8981,8 +8767,8 @@ var suprCustomerGroup = '';
 suprCustomerGroup = "";
 
 
-if( 37 != ''){
-    suprInventory = 37;
+if( 26 != ''){
+    suprInventory = 26;
 }
 
 
@@ -9173,8 +8959,8 @@ var suprCustomerGroup = '';
 suprCustomerGroup = "";
 
 
-if( 77 != ''){
-    suprInventory = 77;
+if( 73 != ''){
+    suprInventory = 73;
 }
 
 
@@ -9365,9 +9151,6 @@ var suprCustomerGroup = '';
 suprCustomerGroup = "";
 
 
-if( 5 != ''){
-    suprInventory = 5;
-}
 
 
 
@@ -9550,195 +9333,6 @@ var suprcompareprice    = 0;
 var suprAmountDiscountprice   = 0;
 var suprPercentDiscount   = 0
 var suprInventorySellout = 0;
-var starbProdudctid = 48028;
-var starbCollectionId = 'Cigars,Cigars/All Cigars,Cigars/Limited Edition Cigars,Fuente Holiday Collection';
-var suprCustomerGroup = '';
-
-suprCustomerGroup = "";
-
-
-
-
-
-
-
-
-if(suprprice == 0){
-if(57.09 != ''){
-    var suprprice    = 57.09;
-}
-
-
-
-}
-
-
-
-
-if(suprcompareprice != 0){
-suprPercentDiscount = ((suprcompareprice-suprprice)/suprcompareprice)*100;
-}
-
-var bulkdiscountrates = 0;
-
-
-var preorder = 0;
-
-
-
-var customfieldnametxt  = '';
-var customfieldvaluetxt = '';
-var customfieldnames = [];
-var customfieldvalues = [];
-    customfieldnametxt +=  'Shape';
-    customfieldvaluetxt +=  `Robusto`;
-    customfieldnames.push('Shape');
-    customfieldvalues.push(`Robusto`);
-    customfieldnametxt +=  'Size';
-    customfieldvaluetxt +=  `5 1/4 x 50`;
-    customfieldnames.push('Size');
-    customfieldvalues.push(`5 1/4 x 50`);
-    customfieldnametxt +=  'Wrapper';
-    customfieldvaluetxt +=  `Dominican Sungrown Oscuro`;
-    customfieldnames.push('Wrapper');
-    customfieldvalues.push(`Dominican Sungrown Oscuro`);
-    customfieldnametxt +=  'Binder / Filler';
-    customfieldvaluetxt +=  `Dominican Republic / Dominican Republic`;
-    customfieldnames.push('Binder / Filler');
-    customfieldvalues.push(`Dominican Republic / Dominican Republic`);
-    customfieldnametxt +=  'Strength';
-    customfieldvaluetxt +=  `Full`;
-    customfieldnames.push('Strength');
-    customfieldvalues.push(`Full`);
-    customfieldnametxt +=  'Grade';
-    customfieldvaluetxt +=  `Hand Rolled / Long Filler`;
-    customfieldnames.push('Grade');
-    customfieldvalues.push(`Hand Rolled / Long Filler`);
-    customfieldnametxt +=  'Color';
-    customfieldvaluetxt +=  `Oscuro`;
-    customfieldnames.push('Color');
-    customfieldvalues.push(`Oscuro`);
-    customfieldnametxt +=  'Blender';
-    customfieldvaluetxt +=  `Fuente`;
-    customfieldnames.push('Blender');
-    customfieldvalues.push(`Fuente`);
-    customfieldnametxt +=  'Country of Origin';
-    customfieldvaluetxt +=  `Dominican Republic`;
-    customfieldnames.push('Country of Origin');
-    customfieldvalues.push(`Dominican Republic`);
-
-
-
-carturl = "https://atlanticcigar.com/arturo-fuente-opusx-toymaker-s-vintage-series-forbidden-oscuro-el-gran-robusto-2021/";
-carturl = carturl.replace( /\&amp;/g, '&' );
-var el = [];
-
-var catcls1=[];
-var catcls2=[];
-var catcls3=[];
-
-var productdata = [];
-productdata['url'] = "https://atlanticcigar.com/arturo-fuente-opusx-toymaker-s-vintage-series-forbidden-oscuro-el-gran-robusto-2021/";
-function decodeHtmlEntities(str) { 
-const txt = document.createElement("textarea");
-txt.innerHTML = str;
-return txt.value;
-} 
-
-var Brandname = "&quot;Arturo Fuente OpusX Toymaker&#x27;s Vintage Series&quot;";
-if(Brandname){
-   const decodedString = decodeHtmlEntities(Brandname); 
-    productdata['brand'] = decodedString;
-}
-
-
-
-if(categoryclass){
-catcls1[0] =$("a[href='"+carturl+"']").closest('.product-item').find('.product-item-title');
-
-}
-
-
-if(categoryclass2){
-
-catcls2[0] =$("a[href='"+carturl+"']").closest('').find('.card-title');
-
-}
-
-if(categoryclass3){
-catcls3[0] =$("a[href='"+carturl+"']").closest('').find('.card-title');
-
-}
-
-
-if(catcls1)
-{ chkel = $("a[href='"+carturl+"']").closest('.product-item').find('.starb-group-1');
-}else if(catcls2)
-{ chkel = $("a[href='"+carturl+"']").closest('').find('.starb-group-2');
-}else if(catcls3)
-{ chkel = $("a[href='"+carturl+"']").closest('').find('.starb-group-3');
-}
-            if(chkel.length == 0){
-    suprBadge(suprInventory,suprInventorySellout,suprprice,suprcompareprice,suprAmountDiscountprice,suprPercentDiscount,starbProdudctid,starbCollectionId,customfieldnametxt,customfieldvaluetxt,customfieldnames,customfieldvalues,catcls1, catcls2, catcls3,'category',bulkdiscountrates,preorder,productdata,mypagetype,customid,customname);
-    
-            }
-    
-
-
-
-
-
-
-        var starbCSSClass = starbCSSClass;
-var isStartbShowBadge = false;
-if(starbCSSClass == undefined ){
-
-    starbCSSClass = "";    
-}
-
-var starbStyle = starbStyle;
-
-if(starbStyle == undefined ){
-
-    starbStyle = "";    
-}
-
-var starbProduct          = "";
-var starbMaxDisplayBadge  = 5;
-
-if(starbMaxDisplayBadge == undefined ){
-
-    starbStyle = 1;    
-}
-
-var categoryclass = "3";
-var categoryclass2 = "3";
-var categoryclass3 = "3";
-
-
-var starbBadgeCounter     = 1;
-var starbCreatedDateSec     = "2019-12-24";
-
-if(starbCreatedDateSec == undefined ){
-
-    starbCreatedDateSec = "";    
-}
-
-var starbDateDiff = "3";
-
-var starbProductDate = new Date(''),
-    starbCurrentDate   = new Date(),
-    starbdiff  = new Date(starbCurrentDate - starbProductDate),
-    starbDateDiff  = starbdiff/1000;
-
-
-
-var suprInventory        = null;
-var suprprice    = 0;
-var suprcompareprice    = 0;
-var suprAmountDiscountprice   = 0;
-var suprPercentDiscount   = 0
-var suprInventorySellout = 0;
 var starbProdudctid = 48023;
 var starbCollectionId = 'Cigars,Cigars/All Cigars,Cigars/Limited Edition Cigars,Fuente Holiday Collection';
 var suprCustomerGroup = '';
@@ -9746,8 +9340,8 @@ var suprCustomerGroup = '';
 suprCustomerGroup = "";
 
 
-if( 15 != ''){
-    suprInventory = 15;
+if( 1 != ''){
+    suprInventory = 1;
 }
 
 
@@ -10316,8 +9910,8 @@ var suprCustomerGroup = '';
 suprCustomerGroup = "";
 
 
-if( 17 != ''){
-    suprInventory = 17;
+if( 13 != ''){
+    suprInventory = 13;
 }
 
 
@@ -11214,6 +10808,391 @@ if(catcls1)
 
 
 
+        var starbCSSClass = starbCSSClass;
+var isStartbShowBadge = false;
+if(starbCSSClass == undefined ){
+
+    starbCSSClass = "";    
+}
+
+var starbStyle = starbStyle;
+
+if(starbStyle == undefined ){
+
+    starbStyle = "";    
+}
+
+var starbProduct          = "";
+var starbMaxDisplayBadge  = 5;
+
+if(starbMaxDisplayBadge == undefined ){
+
+    starbStyle = 1;    
+}
+
+var categoryclass = "3";
+var categoryclass2 = "3";
+var categoryclass3 = "3";
+
+
+var starbBadgeCounter     = 1;
+var starbCreatedDateSec     = "2019-12-24";
+
+if(starbCreatedDateSec == undefined ){
+
+    starbCreatedDateSec = "";    
+}
+
+var starbDateDiff = "3";
+
+var starbProductDate = new Date(''),
+    starbCurrentDate   = new Date(),
+    starbdiff  = new Date(starbCurrentDate - starbProductDate),
+    starbDateDiff  = starbdiff/1000;
+
+
+
+var suprInventory        = null;
+var suprprice    = 0;
+var suprcompareprice    = 0;
+var suprAmountDiscountprice   = 0;
+var suprPercentDiscount   = 0
+var suprInventorySellout = 0;
+var starbProdudctid = 46797;
+var starbCollectionId = 'Cigars,Cigars/All Cigars,Padron Cigars';
+var suprCustomerGroup = '';
+
+suprCustomerGroup = "";
+
+
+
+
+
+
+
+
+if(suprprice == 0){
+if(77 != ''){
+    var suprprice    = 77;
+}
+
+
+
+}
+
+
+
+
+if(suprcompareprice != 0){
+suprPercentDiscount = ((suprcompareprice-suprprice)/suprcompareprice)*100;
+}
+
+var bulkdiscountrates = 0;
+
+
+var preorder = 0;
+
+
+
+var customfieldnametxt  = '';
+var customfieldvaluetxt = '';
+var customfieldnames = [];
+var customfieldvalues = [];
+    customfieldnametxt +=  'Shape';
+    customfieldvaluetxt +=  `Perfecto`;
+    customfieldnames.push('Shape');
+    customfieldvalues.push(`Perfecto`);
+    customfieldnametxt +=  'Size';
+    customfieldvaluetxt +=  `6 1/2 x 56`;
+    customfieldnames.push('Size');
+    customfieldvalues.push(`6 1/2 x 56`);
+    customfieldnametxt +=  'Strength';
+    customfieldvaluetxt +=  `Medium - Full`;
+    customfieldnames.push('Strength');
+    customfieldvalues.push(`Medium - Full`);
+    customfieldnametxt +=  'Country of Origin';
+    customfieldvaluetxt +=  `Nicaragua`;
+    customfieldnames.push('Country of Origin');
+    customfieldvalues.push(`Nicaragua`);
+    customfieldnametxt +=  'Wrapper Type';
+    customfieldvaluetxt +=  `Nicaragua Habano`;
+    customfieldnames.push('Wrapper Type');
+    customfieldvalues.push(`Nicaragua Habano`);
+    customfieldnametxt +=  'Color';
+    customfieldvaluetxt +=  `Colorado`;
+    customfieldnames.push('Color');
+    customfieldvalues.push(`Colorado`);
+    customfieldnametxt +=  'Binder / Filler';
+    customfieldvaluetxt +=  `Nicaragua / Nicaragua`;
+    customfieldnames.push('Binder / Filler');
+    customfieldvalues.push(`Nicaragua / Nicaragua`);
+    customfieldnametxt +=  'Grade';
+    customfieldvaluetxt +=  `Hand Rolled / Long Filler`;
+    customfieldnames.push('Grade');
+    customfieldvalues.push(`Hand Rolled / Long Filler`);
+    customfieldnametxt +=  'Blender';
+    customfieldvaluetxt +=  `Padron`;
+    customfieldnames.push('Blender');
+    customfieldvalues.push(`Padron`);
+
+
+
+carturl = "https://atlanticcigar.com/padron-limited-editions-60th-anniversary-perfecto-natural-6-1-2x56/";
+carturl = carturl.replace( /\&amp;/g, '&' );
+var el = [];
+
+var catcls1=[];
+var catcls2=[];
+var catcls3=[];
+
+var productdata = [];
+productdata['url'] = "https://atlanticcigar.com/padron-limited-editions-60th-anniversary-perfecto-natural-6-1-2x56/";
+function decodeHtmlEntities(str) { 
+const txt = document.createElement("textarea");
+txt.innerHTML = str;
+return txt.value;
+} 
+
+var Brandname = "&quot;Padron Limited Editions&quot;";
+if(Brandname){
+   const decodedString = decodeHtmlEntities(Brandname); 
+    productdata['brand'] = decodedString;
+}
+
+
+
+if(categoryclass){
+catcls1[0] =$("a[href='"+carturl+"']").closest('.product-item').find('.product-item-title');
+
+}
+
+
+if(categoryclass2){
+
+catcls2[0] =$("a[href='"+carturl+"']").closest('').find('.card-title');
+
+}
+
+if(categoryclass3){
+catcls3[0] =$("a[href='"+carturl+"']").closest('').find('.card-title');
+
+}
+
+
+if(catcls1)
+{ chkel = $("a[href='"+carturl+"']").closest('.product-item').find('.starb-group-1');
+}else if(catcls2)
+{ chkel = $("a[href='"+carturl+"']").closest('').find('.starb-group-2');
+}else if(catcls3)
+{ chkel = $("a[href='"+carturl+"']").closest('').find('.starb-group-3');
+}
+            if(chkel.length == 0){
+    suprBadge(suprInventory,suprInventorySellout,suprprice,suprcompareprice,suprAmountDiscountprice,suprPercentDiscount,starbProdudctid,starbCollectionId,customfieldnametxt,customfieldvaluetxt,customfieldnames,customfieldvalues,catcls1, catcls2, catcls3,'category',bulkdiscountrates,preorder,productdata,mypagetype,customid,customname);
+    
+            }
+    
+
+
+
+
+
+
+        var starbCSSClass = starbCSSClass;
+var isStartbShowBadge = false;
+if(starbCSSClass == undefined ){
+
+    starbCSSClass = "";    
+}
+
+var starbStyle = starbStyle;
+
+if(starbStyle == undefined ){
+
+    starbStyle = "";    
+}
+
+var starbProduct          = "";
+var starbMaxDisplayBadge  = 5;
+
+if(starbMaxDisplayBadge == undefined ){
+
+    starbStyle = 1;    
+}
+
+var categoryclass = "3";
+var categoryclass2 = "3";
+var categoryclass3 = "3";
+
+
+var starbBadgeCounter     = 1;
+var starbCreatedDateSec     = "2019-12-24";
+
+if(starbCreatedDateSec == undefined ){
+
+    starbCreatedDateSec = "";    
+}
+
+var starbDateDiff = "3";
+
+var starbProductDate = new Date(''),
+    starbCurrentDate   = new Date(),
+    starbdiff  = new Date(starbCurrentDate - starbProductDate),
+    starbDateDiff  = starbdiff/1000;
+
+
+
+var suprInventory        = null;
+var suprprice    = 0;
+var suprcompareprice    = 0;
+var suprAmountDiscountprice   = 0;
+var suprPercentDiscount   = 0
+var suprInventorySellout = 0;
+var starbProdudctid = 41910;
+var starbCollectionId = 'Cigars,Cigars/All Cigars';
+var suprCustomerGroup = '';
+
+suprCustomerGroup = "";
+
+
+if( 13 != ''){
+    suprInventory = 13;
+}
+
+
+
+
+
+
+if(suprprice == 0){
+if(1037.45 != ''){
+    var suprprice    = 1037.45;
+}
+
+
+
+}
+
+
+
+if(0.05 != ''){
+    var suprsaved   = 0.05;
+    var suprcompareprice = suprprice+suprsaved;
+}
+
+if(suprcompareprice != 0){
+suprPercentDiscount = ((suprcompareprice-suprprice)/suprcompareprice)*100;
+}
+
+var bulkdiscountrates = 0;
+
+
+var preorder = 0;
+
+
+
+var customfieldnametxt  = '';
+var customfieldvaluetxt = '';
+var customfieldnames = [];
+var customfieldvalues = [];
+    customfieldnametxt +=  'Shape';
+    customfieldvaluetxt +=  `Robusto`;
+    customfieldnames.push('Shape');
+    customfieldvalues.push(`Robusto`);
+    customfieldnametxt +=  'Size';
+    customfieldvaluetxt +=  `5 3/4 x 55`;
+    customfieldnames.push('Size');
+    customfieldvalues.push(`5 3/4 x 55`);
+    customfieldnametxt +=  'Strength';
+    customfieldvaluetxt +=  `Medium`;
+    customfieldnames.push('Strength');
+    customfieldvalues.push(`Medium`);
+    customfieldnametxt +=  'Wrapper';
+    customfieldvaluetxt +=  `Ecuadorian Connecticut`;
+    customfieldnames.push('Wrapper');
+    customfieldvalues.push(`Ecuadorian Connecticut`);
+    customfieldnametxt +=  'Binder / Filler';
+    customfieldvaluetxt +=  `Proprietary / Proprietary`;
+    customfieldnames.push('Binder / Filler');
+    customfieldvalues.push(`Proprietary / Proprietary`);
+    customfieldnametxt +=  'Color';
+    customfieldvaluetxt +=  `Colorado Claro`;
+    customfieldnames.push('Color');
+    customfieldvalues.push(`Colorado Claro`);
+    customfieldnametxt +=  'Grade';
+    customfieldvaluetxt +=  `Hand Rolled / Long Filler`;
+    customfieldnames.push('Grade');
+    customfieldvalues.push(`Hand Rolled / Long Filler`);
+    customfieldnametxt +=  'Blender';
+    customfieldvaluetxt +=  `Nelson Alfonso`;
+    customfieldnames.push('Blender');
+    customfieldvalues.push(`Nelson Alfonso`);
+    customfieldnametxt +=  'Country of Origin';
+    customfieldvaluetxt +=  `Costa Rica`;
+    customfieldnames.push('Country of Origin');
+    customfieldvalues.push(`Costa Rica`);
+
+
+
+carturl = "https://atlanticcigar.com/atabey-delirious-5-3-4x55/";
+carturl = carturl.replace( /\&amp;/g, '&' );
+var el = [];
+
+var catcls1=[];
+var catcls2=[];
+var catcls3=[];
+
+var productdata = [];
+productdata['url'] = "https://atlanticcigar.com/atabey-delirious-5-3-4x55/";
+function decodeHtmlEntities(str) { 
+const txt = document.createElement("textarea");
+txt.innerHTML = str;
+return txt.value;
+} 
+
+var Brandname = "&quot;Atabey&quot;";
+if(Brandname){
+   const decodedString = decodeHtmlEntities(Brandname); 
+    productdata['brand'] = decodedString;
+}
+
+
+
+if(categoryclass){
+catcls1[0] =$("a[href='"+carturl+"']").closest('.product-item').find('.product-item-title');
+
+}
+
+
+if(categoryclass2){
+
+catcls2[0] =$("a[href='"+carturl+"']").closest('').find('.card-title');
+
+}
+
+if(categoryclass3){
+catcls3[0] =$("a[href='"+carturl+"']").closest('').find('.card-title');
+
+}
+
+
+if(catcls1)
+{ chkel = $("a[href='"+carturl+"']").closest('.product-item').find('.starb-group-1');
+}else if(catcls2)
+{ chkel = $("a[href='"+carturl+"']").closest('').find('.starb-group-2');
+}else if(catcls3)
+{ chkel = $("a[href='"+carturl+"']").closest('').find('.starb-group-3');
+}
+            if(chkel.length == 0){
+    suprBadge(suprInventory,suprInventorySellout,suprprice,suprcompareprice,suprAmountDiscountprice,suprPercentDiscount,starbProdudctid,starbCollectionId,customfieldnametxt,customfieldvaluetxt,customfieldnames,customfieldvalues,catcls1, catcls2, catcls3,'category',bulkdiscountrates,preorder,productdata,mypagetype,customid,customname);
+    
+            }
+    
+
+
+
+
+
+
 
 
 
@@ -11317,5 +11296,5 @@ $(document).on('setPosition init', '.slick-slider', function () {
 
 </script>
 
-<script>window.__CF$cv$params={r:'a684582dab2a61ac',t:'MTc5Njk5MDU4OQ==',u:'01a264fc5c5d708a8e0ffac2f299c411',ut:'Cv8SrRDuQAWa66oXVWXN1_pMnUN7-eMS2M_-I2kw4Uee8MEUvZ0nDeHx_EE4S79TEgKUWIR7BM8bTWZUOY3yFG05PqFiSPdImf55RkxPDv3shAOxTnPxvVZvHRpnlzGNs-yHewxWQWDg5A8t5JRkoJJ2QgwHuIK8M3nh34v5EVIVuGiDNkR_nFFbUEPct8qGkg',i:60};(function(){if(!document.body)return;var l=window.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/precursor/main.js?ray=a684582dab2a61ac',s=document.createElement('script');s.src=o?new URL(u,o).href:u;document.head.appendChild(s);})();</script></body>
+<script>window.__CF$cv$params={r:'a68a79016ca6396d',t:'MTc5NzA1NDg0OA==',u:'01a268d0df947021bdaad09a087ba2c9',ut:'CrWy1ETthWsiW2ytONUIlfgBdrMdhf6N-hsVxyU2ziQoyN1e-0QwF_f-BHmlq7UPjS8yWBGDyuYOpb7fs2hxdy5tu_Qb3XhNfUFvrDW5XZrRCp7_FMOugQYC0Rr9LrXU8CuW725kYcIpeLmy5hKhcc26R6_pYTYF7dAqplE08hhyjs3L4zq3ECV_5xB8hYkC6Q',i:60};(function(){if(!document.body)return;var l=window.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/precursor/main.js?ray=a68a79016ca6396d',s=document.createElement('script');s.src=o?new URL(u,o).href:u;document.head.appendChild(s);})();</script></body>
 </html>
