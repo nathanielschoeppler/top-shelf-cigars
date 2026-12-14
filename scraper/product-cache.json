@@ -163,5 +163,10 @@
   "strength": "Medium - Full",
   "machine": false,
   "flavored": false
+ },
+ "https://atlanticcigar.com/montecristo-m-toro-6x52/": {
+  "strength": "Medium",
+  "machine": false,
+  "flavored": false
  }
 }
