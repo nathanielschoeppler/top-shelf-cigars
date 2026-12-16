@@ -173,5 +173,15 @@
   "strength": "Mild",
   "machine": false,
   "flavored": false
+ },
+ "https://atlanticcigar.com/bandolero-premium-bravos-5-1-4x52/": {
+  "strength": "Medium - Full",
+  "machine": false,
+  "flavored": false
+ },
+ "https://atlanticcigar.com/bandolero-premium-ironicos-4-1-2x50/": {
+  "strength": "Medium - Full",
+  "machine": false,
+  "flavored": false
  }
 }
