@@ -183,5 +183,20 @@
   "strength": "Medium - Full",
   "machine": false,
   "flavored": false
+ },
+ "https://www.famous-smoke.com/montecristo-yellow-no-2-torpedo-5-pack-cigars-natural-pack-of-5": {
+  "strength": null,
+  "machine": false,
+  "flavored": false
+ },
+ "https://www.famous-smoke.com/montecristo-1935-anniversary-nicaragua-toro-5pk-cigars-natural-pack-of-5": {
+  "strength": null,
+  "machine": false,
+  "flavored": false
+ },
+ "https://www.famous-smoke.com/griffins-prestige-5-pack-cigars-natural-pack-of-5": {
+  "strength": null,
+  "machine": false,
+  "flavored": false
  }
 }
