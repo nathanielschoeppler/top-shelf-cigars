@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Word Duel</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex"><meta name="theme-color" content="#ffc917">
+<meta property="og:title" content="Word Duel"><meta property="og:description" content="You've been challenged. Pick a secret seven-letter word.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%231b1b1d'/><path d='M6 9l5 14 5-11 5 11 5-14' fill='none' stroke='%23ffc917' stroke-width='3.5'/></svg>">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@500;700;900&display=swap">
+<style>
+:root{color-scheme:only light;--y:#ffc917;--k:#1b1b1d;--f:#303034;--w:#fff;--g:#16804a}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html,body{height:100%}body{margin:0;background:var(--y);color:var(--k);font:500 17px/1.4 Overpass,system-ui,sans-serif;-webkit-text-size-adjust:100%;overscroll-behavior:none}
+main{max-width:500px;height:100dvh;margin:auto;padding:max(10px,env(safe-area-inset-top)) 12px max(10px,env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:10px}
+button,input{font:inherit;color:inherit}button{touch-action:manipulation;cursor:pointer;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid #0a58ca;outline-offset:2px}
+h1{font-weight:900;font-size:22px;margin:0;line-height:1}h2{font-weight:900;font-size:31px;line-height:1.05;margin:0}p{margin:0}
+.big{min-height:52px;border:0;border-radius:10px;background:var(--k);color:var(--w);font-weight:700;padding:8px 18px;width:100%}.big:disabled{opacity:.4}
+.plain{min-height:44px;border:2px solid var(--k);border-radius:10px;background:none;font-weight:700;padding:6px 14px}
+header{display:flex;align-items:center;gap:10px}header h1{flex:1}#net{font-size:14px}
+.flap{display:grid;place-items:center;aspect-ratio:3/4;border:0;border-radius:5px;padding:3px 0 0;font-weight:900;font-size:clamp(20px,6.6vw,31px);line-height:1;color:var(--w);background:linear-gradient(#3a3a3f 49%,#0c0c0d 49%,#0c0c0d 51%,var(--f) 51%);text-transform:uppercase}
+.yes{background:linear-gradient(#1c9457 49%,#0a4527 49%,#0a4527 51%,var(--g) 51%)}.no{color:#87878d;text-decoration:line-through}
+.row{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.board{background:var(--k);border-radius:12px;padding:10px;color:var(--w)}
+@keyframes flip{from{transform:rotateX(90deg)}}.new .flap{animation:flip .32s ease-out backwards}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body><main>
+<header><h1>Word Duel</h1><span id="net" role="status"></span><button class="plain" id="help">Rules</button></header>
+
+<style>.start{flex:1;display:flex;flex-direction:column;gap:16px;justify-content:center;overflow:auto}
+input{width:100%;min-height:52px;border:2px solid var(--k);border-radius:10px;background:#fff;padding:6px 14px;font-size:18px}label{font-weight:700;display:grid;gap:6px}</style>
+<form class="start" id="start">
+<div class="board"><div class="row new" id="demo" aria-hidden="true"></div></div>
+<h2 id="hi">Hide a seven-letter word. Crack theirs first.</h2>
+<p id="hisub">You each play on your own phone. Start a game, then send the link.</p>
+<label>Your first name<input id="name" maxlength="14" autocomplete="given-name" autocapitalize="words" required></label>
+<button class="big" id="go">Pick my secret word</button>
+<button class="plain" type="button" id="resume" hidden>Go back to my last game</button>
+</form>
+<div class="start" id="wait" hidden><h2 id="wt">Finding your game…</h2><p id="wp">This takes a few seconds.</p><button class="plain" type="button" id="fresh">Start a new game instead</button></div>
+
+<style>#game{flex:1;min-height:0;display:flex;flex-direction:column;gap:8px}#head{font-size:27px}#news{min-height:24px}
+.tabs{display:flex;gap:6px}.tabs button{flex:1;min-height:44px;border:0;border-radius:10px;background:#e0ab00;font-weight:700;padding:4px 6px}.tabs [aria-pressed=true]{background:var(--k);color:var(--w)}
+#list{flex:1;min-height:60px;overflow-y:auto;overscroll-behavior:contain}#list .line{display:grid;grid-template-columns:minmax(0,1fr) 42px;gap:8px;align-items:center;margin-bottom:5px}
+#list .line .flap{font-size:clamp(18px,5.6vw,26px);aspect-ratio:1/1.12}#list b{font-weight:900;font-size:27px;line-height:1;text-align:center;color:var(--y);padding-top:4px}
+#list .empty{padding:8px 4px;color:#e4e4e6}.cap{display:grid;grid-template-columns:minmax(0,1fr) 42px;gap:8px;font-size:13px;color:#d0d0d4;margin-bottom:6px}.cap span+span{text-align:center}
+#entry .flap{aspect-ratio:1/1.15}#entry .ghost{color:#7fd6a5}#entry .off{color:transparent}
+#err{min-height:20px;font-size:15px;font-weight:700;text-align:center;line-height:20px}
+#keys{display:grid;gap:6px}#keys div{display:flex;gap:4px;justify-content:center}#keys button{flex:1;max-width:46px;height:clamp(42px,6.6dvh,52px);border:0;border-radius:7px;background:#fff;font-weight:700;font-size:20px;padding:3px 0 0;box-shadow:0 2px #b38900}#keys button:active{background:#e8e8e8;transform:translateY(1px)}
+#keys .wide{flex:1.6;max-width:70px;background:var(--k);color:#fff}#invite{display:grid;gap:8px}#msg{font-size:16px}
+@media(max-height:680px){#game{gap:6px}#head{font-size:23px}#keys{gap:5px}#keys button{height:39px}#entry .flap{aspect-ratio:1/.95}main{gap:6px}#list{padding:7px 10px}#list .line .flap{aspect-ratio:1/.95}.cap{margin-bottom:3px}}</style>
+<section id="game" hidden>
+<h2 id="head" aria-live="polite"></h2><p id="news" aria-live="polite"></p>
+<div id="invite"><button class="big" id="copy" type="button">Send invite</button><input id="msg" readonly aria-label="Invite link"></div>
+<div class="tabs" id="tabs"><button id="t0" type="button">My guesses</button><button id="t1" type="button">Their guesses</button></div>
+<div class="board" id="list"></div>
+<div id="type"><div class="board" style="padding:8px"><div class="row" id="entry"></div></div><p id="err" role="alert"></p><div id="keys"></div>
+<div style="display:flex;gap:8px;margin-top:8px"><button class="plain" type="button" id="rnd" style="flex:1">Pick one for me</button><button class="big" type="button" id="ok" style="flex:2"></button></div></div>
+<button class="big" type="button" id="again">Play again</button>
+</section>
+
+<style>dialog{border:0;border-radius:14px;max-width:420px;width:calc(100% - 28px);max-height:90dvh;padding:20px;background:#fff;color:var(--k)}dialog::backdrop{background:#000a}dialog div,dialog ul{display:grid;gap:10px}dialog ul{margin:0;padding-left:20px}</style>
+<dialog id="rules"><div><h2>Rules</h2><ul>
+<li>You each pick a secret seven-letter word, then take turns guessing.</li>
+<li>After a guess, you learn how many letters are in exactly the right spot. You aren't told which ones.</li>
+<li>Guess another word that shares a letter in the same spot to work out which one it was.</li>
+<li>Tap a letter in your guesses to mark it: once for right, twice for ruled out, three times to clear. Only you see your marks.</li>
+<li>If the player who went first gets the word, the other player gets one last guess to tie.</li></ul>
+<button class="big" id="shut" type="button">Got it</button><button class="plain" id="quit" type="button">Leave and start a new game</button></div></dialog>
+</main>
+<!-- sign.js: event signing from nostr-tools (public domain), bundled -->
+<script src="words.js"></script><script src="sign.js"></script>
+<script>
+const $=i=>document.getElementById(i),DICT=new Set(ALL.split(' ')),RND=PICKS.split(' ');
+const SEAT='wordduel'+(new URLSearchParams(location.search).get('seat')||'')+':';
+const mem={},store={get(k){try{return JSON.parse(localStorage.getItem(SEAT+k))}catch{return mem[k]??null}},set(k,v){mem[k]=v;try{localStorage.setItem(SEAT+k,JSON.stringify(v))}catch{}}};
+/* S, shared by both phones: r round, g game id, n move count, s seat that opened the round, who names, w secret words, q guesses by seat. */
+let S=null,me=0,room='',held=null,typed='',tab=0,marks={},myName='',carry='',err='',shown='';
+const id=n=>[...crypto.getRandomValues(new Uint8Array(n))].map(x=>'abcdefghjkmnpqrstuvwxyz23456789'[x%31]).join('');
+const newer=(a,b)=>a.r!==b.r?a.r>b.r:a.n!==b.n?a.n>b.n:a.g>b.g;
+const hits=(a,b)=>[...a].filter((c,i)=>c===b[i]).length;
+function info(S){
+ const f=1-S.s,o=S.s,on=!!(S.w[0]&&S.w[1]),a=S.q[f],b=S.q[o],sf=on&&a.includes(S.w[o]),so=on&&b.includes(S.w[f]),end=so||(sf&&a.length===b.length);
+ return{f,on,end,last:sf&&!end,turn:end?-1:on?(a.length===b.length?f:o):f,win:!end?null:sf&&so?-1:sf?f:o}}
+
+/* ---- shared state on the wire: scrambled with the room key so nobody reads a word by accident ---- */
+const mix=b=>b.map((x,i)=>x^sk[i%32]^(i*37&255));
+const pack=s=>btoa(String.fromCharCode(...mix(new TextEncoder().encode(JSON.stringify(s)))));
+function unpack(t){try{
+ const s=JSON.parse(new TextDecoder().decode(mix(Uint8Array.from(atob(t),c=>c.charCodeAt(0))))),W=/^[a-z]{7}$/,two=a=>Array.isArray(a)&&a.length===2;
+ if(!Number.isInteger(s.r)||!Number.isInteger(s.n)||typeof s.g!=='string'||![0,1].includes(s.s)||!two(s.who)||!two(s.w)||!two(s.q))return;
+ if(!s.w.every(x=>x===''||W.test(x))||!s.who.every(x=>typeof x==='string')||!s.q.every(a=>Array.isArray(a)&&a.length<500&&a.every(x=>W.test(x))))return;
+ s.who=s.who.map(x=>x.slice(0,14));return s}catch{}}
+
+/* Four public Nostr relays run side by side, so the game survives some being down. Each keeps only the latest state
+   of a room. Both phones derive the same signing key from the room id in the link. */
+const RELAYS=window.RELAYS||['wss://relay.damus.io','wss://nos.lol','wss://relay.primal.net','wss://relay.nostr.band'];
+let sk,pk,stamp=0,socks=[];
+const say=c=>{if(S&&room&&c.ready)c.send(pack(S))};
+const settle=c=>{clearTimeout(c.t);c.t=setTimeout(()=>{if(S&&(!c.seen||newer(S,c.seen)))say(c)},2000)};
+const up=c=>{c.ready=true;netline();settle(c)},down=c=>{c.ready=false;netline()};
+function hear(c,text){if(!socks.includes(c))return;const T=unpack(text);if(!T)return;if(!c.seen||newer(T,c.seen))c.seen=T;if(!S||newer(T,S))arrive(T);settle(c)}
+function via(u){
+ let ws,shut=false,last=0;const t='word-duel-'+room,put=x=>{if(ws.readyState===1)ws.send(JSON.stringify(x))};
+ const pull=()=>put(['REQ','g',{kinds:[30078],authors:[pk],'#d':[t]}]);
+ const open=()=>{last=Date.now();ws=new WebSocket(u);const mine=ws;ws.onopen=pull;
+  ws.onmessage=e=>{last=Date.now();let m;try{m=JSON.parse(e.data)}catch{return}
+   if(m[0]==='EVENT'&&m[2]?.pubkey===pk){stamp=Math.max(stamp,m[2].created_at|0);hear(c,m[2].content)}
+   else if(m[0]==='EOSE'&&!c.ready)up(c);
+   else if(m[0]==='OK'&&m[2]===false&&/^rate/.test(m[3])){c.seen=null;setTimeout(()=>settle(c),5000)}};
+  ws.onclose=()=>{if(mine!==ws||shut)return;down(c);setTimeout(()=>{if(!shut)open()},3000)}};
+ /* Ask again now and then: it heals missed messages and exposes a dead connection. */
+ const beat=setInterval(()=>{if(Date.now()-last>45000&&ws.readyState===1)ws.close();else pull()},10000);
+ const c={send(m){stamp=Math.max(stamp+1,Date.now()/1000|0);put(['EVENT',NT.finalizeEvent({kind:30078,created_at:stamp,tags:[['d',t]],content:m},sk)])},
+  end(){shut=true;clearTimeout(c.t);clearInterval(beat);ws.close()}};
+ open();return c}
+function netline(){$('net').textContent=!room?'':socks.some(c=>c.ready)?'Connected':'Connecting…'}
+function connect(){socks.forEach(c=>c.end());socks=RELAYS.map(via);netline()}
+async function enter(r){room=r;stamp=0;history.replaceState(null,'','#join-'+r);const k=new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode('wordduel:'+r)));if(room!==r)return;sk=k;pk=NT.getPublicKey(sk);connect()}
+let hid=0;document.addEventListener('visibilitychange',()=>{if(document.hidden)hid=Date.now();else if(room&&Date.now()-hid>4000)connect()});
+
+const keep=()=>{store.set(room,{me,S,myName});store.set('last',room)};
+const save=()=>{keep();socks.forEach(say)};
+const loadMarks=()=>marks=store.get('m'+S.g)||{};
+function arrive(T){
+ clearTimeout(lookT);
+ if(!S){if(!held||newer(T,held))ask(T);return}
+ const other=S.g!==T.g;
+ if(other){carry=S.r===T.r&&S.w[me]||'';typed=carry;tab=0;err=''}
+ const was=info(S).turn;S=T;if(other)loadMarks();keep();
+ const now=info(S);if(now.turn===me&&(other||was!==me)&&now.on){navigator.vibrate?.(120);tab=0}
+ draw()}
+
+/* ---- screens ---- */
+let lookT;
+const show=x=>['start','wait','game'].forEach(i=>$(i).hidden=i!==x);
+function home(){socks.forEach(c=>c.end());socks=[];room='';S=held=null;typed=carry=err='';tab=0;me=0;history.replaceState(null,'',location.pathname+location.search);netline();
+ $('hi').textContent='Hide a seven-letter word. Crack theirs first.';$('hisub').textContent='You each play on your own phone. Start a game, then send the link.';
+ $('name').value=store.get('name')||'';const l=store.get('last');$('resume').hidden=!(l&&store.get(l));show('start')}
+function ask(T){
+ if(T.who[1]&&T.w[1]){held=null;$('wt').textContent='This game already has two players';$('wp').textContent='Ask for a new link, or open it on the phone you started with.';return show('wait')}
+ held=T;const n=T.who[0]||'Someone';$('hi').textContent=n+' challenged you to a word duel';
+ $('hisub').textContent='Pick a secret seven-letter word, then guess theirs. You go first.';$('name').value=store.get('name')||$('name').value;$('resume').hidden=true;show('start')}
+function look(r){show('wait');$('wt').textContent='Finding your game…';$('wp').textContent='This takes a few seconds.';lookT=setTimeout(()=>{$('wt').textContent='Still looking';$('wp').textContent='Ask your opponent to open their game, then keep this page open.'},12000);enter(r)}
+$('start').onsubmit=e=>{e.preventDefault();myName=$('name').value.trim();if(!myName)return $('name').focus();store.set('name',myName);document.activeElement.blur();
+ if(held){me=1;S=held;held=null;S.who[1]=myName;loadMarks();keep()}
+ else{me=0;S={r:0,g:id(8),n:0,s:0,who:[myName,''],w:['',''],q:[[],[]]};marks={}}
+ typed='';draw()};
+$('resume').onclick=()=>resume(store.get('last'));
+$('fresh').onclick=()=>{clearTimeout(lookT);home()};
+function resume(r){const d=store.get(r);if(!d)return look(r);({me,S,myName}=d);loadMarks();typed='';draw();enter(r)}
+
+const flap=(c,cls='',tag='span')=>{const f=document.createElement(tag);f.className='flap '+cls;f.textContent=c;return f};
+function draw(){
+ show('game');
+ const I=info(S),foe=1-me,Fn=S.who[foe]||'Your opponent',fn=S.who[foe]||'your opponent',pick=!S.w[me],mine=I.turn===me&&I.on&&!I.end,ql=S.q[foe].at(-1),my=S.q[me].at(-1);
+ const say1=n=>n===1?'1 letter lines up':n+' letters line up';
+ let h,n='';
+ if(pick){h='Pick your secret word';n=S.w[foe]?`${Fn} is ready. ${I.f===me?'You guess first.':fn+' guesses first.'}`:`Seven letters. ${Fn==='Your opponent'?'They':Fn} will try to crack it.`}
+ else if(I.end){h=I.win===-1?"It's a tie!":I.win===me?'You win!':`${Fn} wins`;n=`${Fn}'s word was ${S.w[foe].toUpperCase()}. Yours was ${S.w[me].toUpperCase()}.`}
+ else if(!S.who[foe]){h='Invite your opponent';n='Send the link, then keep this page open.'}
+ else if(!S.w[foe]){h=`Waiting for ${fn}`;n=`${Fn} is picking a word and guesses first.`}
+ else if(mine){h=I.last?'Last chance to tie!':'Your turn';n=I.last?`${Fn} cracked your word.`:ql?`${Fn} guessed ${ql.toUpperCase()}: ${say1(hits(ql,S.w[me]))}.`:`Crack ${fn}'s word.`}
+ else{h=I.last?`You got it! ${Fn} gets one last guess`:`${Fn}'s turn`;n=my?`${my.toUpperCase()}: ${say1(hits(my,S.w[foe]))}.`:''}
+ $('head').textContent=h;$('news').textContent=n;document.title=mine?'Your turn! Word Duel':'Word Duel';
+ $('invite').hidden=pick||!!S.who[foe];$('msg').value=location.origin+location.pathname+'#join-'+room;$('copy').textContent=navigator.share?'Send invite':'Copy invite link';
+ $('tabs').hidden=!I.on;$('list').hidden=!I.on;
+ $('t0').textContent=`My guesses: ${S.q[me].length}`;$('t1').textContent=`${S.who[foe]?fn+"'s":'Theirs'}: ${S.q[foe].length}`;$('t0').setAttribute('aria-pressed',tab===0);$('t1').setAttribute('aria-pressed',tab===1);
+ if(I.on)board();
+ const typing=pick||(mine&&tab===0);$('type').hidden=!typing;$('rnd').hidden=!pick;$('ok').textContent=pick?'Lock it in':'Guess';entry();
+ $('again').hidden=!I.end;$('game').style.justifyContent=I.on?'':'center';
+}
+function board(){
+ const L=$('list'),foe=1-me,by=tab?foe:me,word=S.w[1-by],q=S.q[by],key=S.g+tab+q.length,fresh=shown!==key;L.textContent='';
+ const cap=document.createElement('div');cap.className='cap';cap.innerHTML='<span></span><span>Match</span>';cap.firstChild.textContent=tab?`Your word: ${word.toUpperCase()}`:q.length?'Tap a letter to mark it':'';L.append(cap);
+ if(!q.length){const p=document.createElement('p');p.className='empty';p.textContent=tab?'No guesses yet.':'Your guesses will show up here, with how many letters line up.';L.append(p)}
+ q.forEach((g,k)=>{const d=document.createElement('div'),r=document.createElement('div'),b=document.createElement('b'),n=hits(g,word);d.className='line';r.className='row'+(fresh&&k===q.length-1?' new':'');
+  [...g].forEach((c,i)=>{const m=tab?(c===word[i]?1:0):marks[i+c]|0,f=flap(c,['','yes','no'][m],tab?'span':'button');f.style.animationDelay=i*45+'ms';
+   if(!tab){f.type='button';f.setAttribute('aria-label',`${c.toUpperCase()}, spot ${i+1}, ${['not marked','marked right','ruled out'][m]}`);f.onclick=()=>{marks[i+c]=(m+1)%3;store.set('m'+S.g,marks);board();entry();L.querySelectorAll('.line')[k].querySelectorAll('button')[i].focus({preventScroll:true})}}
+   r.append(f)});
+  b.textContent=n;b.setAttribute('aria-label',n+' in the right spot');d.append(r,b);L.append(d)});
+ if(fresh){L.scrollTop=L.scrollHeight;shown=key}}
+function entry(){
+ const E=$('entry'),pick=S&&!S.w[me];E.textContent='';E.setAttribute('role','img');E.setAttribute('aria-label',typed?'Typed '+typed:'Nothing typed');
+ for(let i=0;i<7;i++){const yes=pick?[]:Object.keys(marks).filter(k=>+k[0]===i&&marks[k]===1).map(k=>k[1]);E.append(typed[i]?flap(typed[i]):yes.length===1?flap(yes[0],'ghost'):flap('·','off'))}
+ $('err').textContent=err;$('ok').disabled=typed.length<7}
+function press(k){if($('game').hidden||$('type').hidden||$('rules').open)return;err='';if(k==='<')typed=typed.slice(0,-1);else if(typed.length<7)typed+=k;entry()}
+[...['qwertyuiop','asdfghjkl','zxcvbnm<']].forEach(r=>{const d=document.createElement('div');[...r].forEach(k=>{const b=document.createElement('button');b.type='button';b.textContent=k==='<'?'⌫':k.toUpperCase();if(k==='<'){b.className='wide';b.setAttribute('aria-label','Delete')}b.onclick=()=>press(k);d.append(b)});$('keys').append(d)});
+addEventListener('keydown',e=>{if(e.metaKey||e.ctrlKey||e.altKey||e.target.tagName==='INPUT')return;if(/^[a-z]$/i.test(e.key))press(e.key.toLowerCase());else if(e.key==='Backspace')press('<');else if(e.key==='Enter'&&e.target.tagName!=='BUTTON')submit()});
+$('rnd').onclick=()=>{typed=RND[Math.random()*RND.length|0];err='';entry()};
+$('ok').onclick=submit;
+function submit(){
+ if($('game').hidden||$('type').hidden||typed.length<7)return;
+ if(!DICT.has(typed)){err="That's not in the word list. Try another.";return entry()}
+ if(!S.w[me]){S.w[me]=typed;S.n++}
+ else{if(S.q[me].includes(typed)){err='You already guessed that one.';return entry()}if(info(S).turn!==me)return;S.q[me].push(typed);S.n++}
+ typed=err='';if(!room)enter(id(16)).then(()=>{save();draw()});else save();draw()}
+$('t0').onclick=()=>{tab=0;draw()};$('t1').onclick=()=>{tab=1;draw()};
+$('again').onclick=()=>{S={r:S.r+1,g:id(8),n:0,s:me,who:S.who,w:['',''],q:[[],[]]};marks={};typed='';tab=0;keep();draw()};
+$('copy').onclick=async()=>{const url=$('msg').value,b=$('copy');try{if(navigator.share)await navigator.share({title:'Word Duel',text:`${S.who[me]} challenged you to a word duel. Tap to play:`,url});else{await navigator.clipboard.writeText(url);b.textContent='Copied'}}catch(e){if(e.name!=='AbortError'){$('msg').focus();$('msg').select()}}};
+$('help').onclick=()=>{$('quit').hidden=!S;$('rules').showModal()};$('shut').onclick=()=>$('rules').close();$('quit').onclick=()=>{$('rules').close();home()};
+[...'letters'].forEach((c,i)=>{const f=flap(c);f.style.animationDelay=i*70+'ms';$('demo').append(f)});
+function route(){const m=location.hash.match(/^#join-([a-z0-9]{8,32})$/);if(m)store.get(m[1])?resume(m[1]):look(m[1]);else home()}
+addEventListener('hashchange',()=>{const m=location.hash.slice(6);if(m!==room){S=held=null;route()}});
+route();
+</script></body></html>
