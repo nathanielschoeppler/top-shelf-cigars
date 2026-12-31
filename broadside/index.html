@@ -185,18 +185,20 @@ const unpack=t=>{const m=/^(\d{1,4})~(turn-[A-Za-z0-9-]+)$/.exec(t||''),T=m&&dec
 const newer=(T,O)=>T.r!==O.r?T.r>O.r:T.g!==O.g?T.g<O.g:T.n!==O.n?T.n>O.n:!!T.who[1]&&!O.who[1];
 const keep=()=>{store.set(room,{me,m:pack(S)});store.set('last',room)};
 const save=()=>{keep();socks.forEach(c=>say(c))};
+/* ?debug lists what each relay is doing. */
+const DBG=/[?&]debug/.test(location.search),dbg=(...a)=>{if(DBG){const d=document.createElement('div');d.textContent=a.join(' ').slice(0,160);$('err').after(d)}};
 /* Public message relays run side by side, so the game survives a blocked or broken one. ntfy uses plain HTTPS; the others are MQTT. */
 const RELAYS=window.RELAYS||['https://ntfy.sh','wss://mqtt.eclipseprojects.io/mqtt','wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt'];
 const topic=()=>'broadside-sea/'+room;
-const say=c=>{if(S&&room&&c.ready)c.send(pack(S))};
+const say=c=>{dbg('say',c.u,!!c.ready);if(S&&room&&c.ready)c.send(pack(S))};
 /* After a relay goes quiet, bring it up to date if this phone knows something newer. */
 const settle=c=>{clearTimeout(c.t);c.t=setTimeout(()=>{if(S&&(!c.seen||newer(S,c.seen)))say(c)},2000)};
-const up=c=>{c.ready=true;netline();settle(c)},down=c=>{c.ready=false;netline()};
-function hear(c,text){if(!socks.includes(c))return;const T=unpack(text);if(!T)return;if(!c.seen||newer(T,c.seen))c.seen=T;if(!S||newer(T,S))arrive(T);settle(c)}
+const up=c=>{dbg('up',c.u);c.ready=true;netline();settle(c)},down=c=>{dbg('down',c.u);c.ready=false;netline()};
+function hear(c,text){dbg('hear',c.u,text);if(!socks.includes(c))return;const T=unpack(text);if(!T)return;if(!c.seen||newer(T,c.seen))c.seen=T;if(!S||newer(T,S))arrive(T);settle(c)}
 function viaWeb(u){
  const t=u+'/'+topic().replace('/','-');let es,poll,shut=false;
- const ok=r=>{if(!r.ok)throw r.status;return r};
- const c={send(m){fetch(t,{method:'POST',body:m}).then(ok).catch(()=>fetch(t+'/publish?message='+encodeURIComponent(m)).then(ok)).catch(()=>{if(!shut)setTimeout(()=>settle(c),4000)})},
+ const ok=r=>{dbg('web',r.status);if(!r.ok)throw r.status;return r};
+ const c={u,send(m){fetch(t,{method:'POST',body:m}).then(ok).catch(e=>{dbg('post failed',e);return fetch(t+'/publish?message='+encodeURIComponent(m)).then(ok)}).catch(e=>{dbg('get failed',e);if(!shut)setTimeout(()=>settle(c),4000)})},
   end(){shut=true;clearTimeout(c.t);clearInterval(poll);es.close()}};
  const line=x=>{try{const d=JSON.parse(x);if(d.event==='message')hear(c,d.message)}catch{}};
  /* Some networks cut long-lived streams, so ask every few seconds whenever the stream is not open. */
@@ -204,8 +206,8 @@ function viaWeb(u){
  const open=()=>{es=new EventSource(t+'/sse?since=all');es.onopen=()=>up(c);es.onmessage=e=>line(e.data);es.onerror=()=>{if(es.readyState===2&&!shut)setTimeout(()=>{if(!shut)open()},15000)}};
  open();poll=setInterval(ask,5000);return c}
 function viaMqtt(u){
- const q=mqtt.connect(u,{keepalive:20,reconnectPeriod:3000,connectTimeout:8000,clean:true,clientId:'bs'+Math.random().toString(36).slice(2,12)}),t=topic(),c={send:m=>q.publish(t,m,{qos:1,retain:true}),end(){clearTimeout(c.t);q.end(true)}};
- q.on('connect',()=>{c.seen=null;q.subscribe(t,{qos:1},e=>{if(!e)up(c)})});q.on('message',(_,m)=>hear(c,m.toString()));q.on('close',()=>down(c));q.on('error',()=>{});return c}
+ const q=mqtt.connect(u,{keepalive:20,reconnectPeriod:3000,connectTimeout:8000,clean:true,clientId:'bs'+Math.random().toString(36).slice(2,12)}),t=topic(),c={u,send:m=>q.publish(t,m,{qos:1,retain:true}),end(){clearTimeout(c.t);q.end(true)}};
+ q.on('connect',()=>{c.seen=null;q.subscribe(t,{qos:1},e=>{if(!e)up(c)})});q.on('message',(_,m)=>hear(c,m.toString()));q.on('close',()=>down(c));q.on('error',e=>dbg('error',u,e.message));return c}
 function netline(){const on=socks.some(c=>c.ready);$('net').textContent=!room?'':on?'Connected':'Connecting…'}
 function connect(){socks.forEach(c=>c.end());socks=RELAYS.map(u=>u.startsWith('http')?viaWeb(u):viaMqtt(u));netline()}
 function enter(id){room=id;history.replaceState(null,'','#join-'+id);connect()}
