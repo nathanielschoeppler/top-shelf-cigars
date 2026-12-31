@@ -184,21 +184,22 @@ const unpack=t=>{const m=/^(\d{1,4})~(turn-[A-Za-z0-9-]+)$/.exec(t||''),T=m&&dec
 const newer=(T,O)=>T.r!==O.r?T.r>O.r:T.g!==O.g?T.g<O.g:T.n!==O.n?T.n>O.n:!!T.who[1]&&!O.who[1];
 const keep=()=>{store.set(room,{me,m:pack(S)});store.set('last',room)};
 const save=()=>{keep();socks.forEach(c=>say(c))};
-/* Two public message relays run side by side, so the game survives one being down. Each holds the latest state. */
-const RELAYS=window.RELAYS||['wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt'];
+/* Public message relays run side by side, so the game survives a blocked or broken one. ntfy uses plain HTTPS; the others are MQTT. */
+const RELAYS=window.RELAYS||['https://ntfy.sh','wss://mqtt.eclipseprojects.io/mqtt','wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt'];
 const topic=()=>'broadside-sea/'+room;
-const say=c=>{if(S&&room&&c.ready)c.publish(topic(),pack(S),{qos:1,retain:true})};
+const say=c=>{if(S&&room&&c.ready)c.send(pack(S))};
+/* After a relay goes quiet, bring it up to date if this phone knows something newer. */
+const settle=c=>{clearTimeout(c.t);c.t=setTimeout(()=>{if(S&&(!c.seen||newer(S,c.seen)))say(c)},2000)};
+const up=c=>{c.ready=true;netline();settle(c)},down=c=>{c.ready=false;netline()};
+function hear(c,text){if(!socks.includes(c))return;const T=unpack(text);if(!T)return;if(!c.seen||newer(T,c.seen))c.seen=T;if(!S||newer(T,S))arrive(T);settle(c)}
+function viaWeb(u){
+ const t=u+'/'+topic().replace('/','-'),es=new EventSource(t+'/sse?since=all'),c={send:m=>fetch(t,{method:'POST',body:m}).catch(()=>down(c)),end(){clearTimeout(c.t);es.close()}};
+ es.onopen=()=>up(c);es.onerror=()=>{down(c);if(es.readyState===2)setTimeout(()=>{if(socks.includes(c))connect()},8000)};es.onmessage=e=>{try{hear(c,JSON.parse(e.data).message)}catch{}};return c}
+function viaMqtt(u){
+ const q=mqtt.connect(u,{keepalive:20,reconnectPeriod:3000,connectTimeout:8000,clean:true,clientId:'bs'+Math.random().toString(36).slice(2,12)}),t=topic(),c={send:m=>q.publish(t,m,{qos:1,retain:true}),end(){clearTimeout(c.t);q.end(true)}};
+ q.on('connect',()=>{c.seen=null;q.subscribe(t,{qos:1},e=>{if(!e)up(c)})});q.on('message',(_,m)=>hear(c,m.toString()));q.on('close',()=>down(c));q.on('error',()=>{});return c}
 function netline(){const on=socks.some(c=>c.ready);$('net').textContent=!room?'':on?'Connected':'Connecting…'}
-function connect(){
- socks.forEach(c=>c.end(true));
- socks=RELAYS.map(u=>{const c=mqtt.connect(u,{keepalive:20,reconnectPeriod:2000,connectTimeout:8000,clean:true,clientId:'bs'+Math.random().toString(36).slice(2,12)});let got=false;
-  c.on('connect',()=>{got=false;c.subscribe(topic(),{qos:1},e=>{if(e)return;c.ready=true;netline();setTimeout(()=>{if(!got&&c.ready)say(c)},2500)})});
-  c.on('message',(t,m)=>{if(t!==topic())return;got=true;const T=unpack(m.toString());if(!T)return;
-   if(S&&!newer(T,S)){if(newer(S,T))say(c);return}
-   arrive(T)});
-  c.on('close',()=>{c.ready=false;netline()});c.on('error',()=>{});return c});
- netline();
-}
+function connect(){socks.forEach(c=>c.end());socks=RELAYS.map(u=>u.startsWith('http')?viaWeb(u):viaMqtt(u));netline()}
 function enter(id){room=id;history.replaceState(null,'','#join-'+id);connect()}
 let hid=0;document.addEventListener('visibilitychange',()=>{if(document.hidden)hid=Date.now();else if(room&&Date.now()-hid>4000)connect()});
 function arrive(T){
@@ -259,7 +260,7 @@ $('begin').onclick=()=>{const n=clean($('nm').value);if(!n){$('err').textContent
 $('copy').onclick=async()=>{const url=$('msg').value;if(navigator.share){try{await navigator.share({title:'Broadside',text:`${S.who[me]} challenged you to a sea battle!`,url})}catch{}return}try{await navigator.clipboard.writeText(url);$('copy').textContent='Copied'}catch{$('msg').select()}};
 $('again').onclick=()=>begin(S.who[me],S.k);
 $('quit').onclick=()=>{if($('quit').textContent.startsWith('Start')){$('quit').textContent='Tap again to leave this game';return}home()};
-function home(){S=held=setup=room=null;aim=[];socks.forEach(c=>c.end(true));socks=[];netline();store.set('last',null);history.replaceState(null,'',location.pathname+location.search);document.title='Broadside sea battle';show('hero','start');$('nm').value=store.get('name')||''}
+function home(){S=held=setup=room=null;aim=[];socks.forEach(c=>c.end());socks=[];netline();store.set('last',null);history.replaceState(null,'',location.pathname+location.search);document.title='Broadside sea battle';show('hero','start');$('nm').value=store.get('name')||''}
 
 /* Someone opened an invite and this phone has no seat in the game yet. */
 function ask(T){
