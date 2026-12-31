@@ -114,7 +114,8 @@ details summary{cursor:pointer;min-height:44px;display:flex;align-items:center;f
 {
 const N=8, LEN=[5,4,3,3,2], NAME=['Carrier','Battlewagon','Cruiser','Submarine','Tug'], KS=[1,3,5];
 const $=i=>document.getElementById(i), show=(...a)=>{for(const i of['hero','start','gate','place','play'])$(i).toggleAttribute('hidden',!a.includes(i));$('err').textContent='';scrollTo(0,0)};
-const store={get(k){try{return JSON.parse(localStorage.getItem('broadside:'+k))}catch{return null}},set(k,v){try{localStorage.setItem('broadside:'+k,JSON.stringify(v))}catch{}}};
+const SEAT='broadside'+(new URLSearchParams(location.search).get('seat')||'')+':';
+const store={get(k){try{return JSON.parse(localStorage.getItem(SEAT+k))}catch{return null}},set(k,v){try{localStorage.setItem(SEAT+k,JSON.stringify(v))}catch{}}};
 const clean=s=>s.normalize('NFD').replace(/[^A-Za-z0-9]/g,'').slice(0,12);
 
 /* ---- rules: a ship is {p:cell, v:vertical} ---- */
@@ -193,8 +194,15 @@ const settle=c=>{clearTimeout(c.t);c.t=setTimeout(()=>{if(S&&(!c.seen||newer(S,c
 const up=c=>{c.ready=true;netline();settle(c)},down=c=>{c.ready=false;netline()};
 function hear(c,text){if(!socks.includes(c))return;const T=unpack(text);if(!T)return;if(!c.seen||newer(T,c.seen))c.seen=T;if(!S||newer(T,S))arrive(T);settle(c)}
 function viaWeb(u){
- const t=u+'/'+topic().replace('/','-'),es=new EventSource(t+'/sse?since=all'),c={send:m=>fetch(t,{method:'POST',body:m}).catch(()=>down(c)),end(){clearTimeout(c.t);es.close()}};
- es.onopen=()=>up(c);es.onerror=()=>{down(c);if(es.readyState===2)setTimeout(()=>{if(socks.includes(c))connect()},8000)};es.onmessage=e=>{try{hear(c,JSON.parse(e.data).message)}catch{}};return c}
+ const t=u+'/'+topic().replace('/','-');let es,poll,shut=false;
+ const ok=r=>{if(!r.ok)throw r.status;return r};
+ const c={send(m){fetch(t,{method:'POST',body:m}).then(ok).catch(()=>fetch(t+'/publish?message='+encodeURIComponent(m)).then(ok)).catch(()=>{if(!shut)setTimeout(()=>settle(c),4000)})},
+  end(){shut=true;clearTimeout(c.t);clearInterval(poll);es.close()}};
+ const line=x=>{try{const d=JSON.parse(x);if(d.event==='message')hear(c,d.message)}catch{}};
+ /* Some networks cut long-lived streams, so ask every few seconds whenever the stream is not open. */
+ const ask=()=>{if(es.readyState===1||document.hidden)return;fetch(t+'/json?poll=1&since=all').then(ok).then(r=>r.text()).then(x=>{if(shut)return;x.split('\n').forEach(line);if(!c.ready)up(c)}).catch(()=>{if(!shut&&es.readyState!==1)down(c)})};
+ const open=()=>{es=new EventSource(t+'/sse?since=all');es.onopen=()=>up(c);es.onmessage=e=>line(e.data);es.onerror=()=>{if(es.readyState===2&&!shut)setTimeout(()=>{if(!shut)open()},15000)}};
+ open();poll=setInterval(ask,5000);return c}
 function viaMqtt(u){
  const q=mqtt.connect(u,{keepalive:20,reconnectPeriod:3000,connectTimeout:8000,clean:true,clientId:'bs'+Math.random().toString(36).slice(2,12)}),t=topic(),c={send:m=>q.publish(t,m,{qos:1,retain:true}),end(){clearTimeout(c.t);q.end(true)}};
  q.on('connect',()=>{c.seen=null;q.subscribe(t,{qos:1},e=>{if(!e)up(c)})});q.on('message',(_,m)=>hear(c,m.toString()));q.on('close',()=>down(c));q.on('error',()=>{});return c}
@@ -237,7 +245,7 @@ function play(){
   news=`${shooter===me?'You':Fn} fired ${S.l.length} and ${h?`hit ${h}`:'missed'}.`+(dn.length?` ${shooter===me?`You sank ${S.who[foe]?fn+"'s":'their'}`:'You lost your'} ${list(dn)}!`:'')}
  $('head').textContent=end?(lost(S,foe)?'You win!':`${Fn} wins`):mine?'Your turn':S.n||S.who[1]?`Waiting for ${fn}`:'Invite your opponent';
  $('news').textContent=mine?(news+` Pick ${need()} square${need()>1?'s':''} to fire at.`).trim():news?(end?news:news+' Their shots will show up here.'):S.who[1]?`${fn} is hiding ships and fires first.`:'Keep this page open. The game starts when they join.';
- $('send').hidden=!!S.who[1];$('msg').value=location.href.split('#')[0]+'#join-'+room;$('copy').textContent=navigator.share?'Send invite':'Copy link';
+ $('send').hidden=!!S.who[1];$('msg').value=location.origin+location.pathname+'#join-'+room;$('copy').textContent=navigator.share?'Send invite':'Copy link';
  $('again').hidden=!end;$('quit').hidden=end;$('quit').textContent='Start a new game';
  $('et').textContent=S.who[foe]?`${fn}'s waters`:'Enemy waters';
  $('et').parentNode.hidden=!S.f[foe];
