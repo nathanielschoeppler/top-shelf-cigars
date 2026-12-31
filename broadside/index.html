@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Broadside sea battle</title>
+<meta name="description" content="A live sea battle for two. Hide your ships, then sink theirs.">
+<meta property="og:title" content="Broadside: a sea battle for two">
+<meta property="og:description" content="Tap to join the game. No app or account needed.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Rubik:wght@400;500;700&display=swap">
+<style>
+:root{--sea:#0b6a78;--deep:#064653;--ink:#04303a;--foam:#eafaf4;--hot:#ff5a36;--sun:#ffd166}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--sea);color:var(--foam);color-scheme:dark;font:16px/1.5 Rubik,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Lilita One",Rubik,sans-serif;font-weight:400;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(44px,13vw,60px)}h2{font-size:30px}
+p{margin:0}
+main{max-width:520px;margin:auto;padding:20px 16px 48px;display:grid;gap:18px}
+[hidden]{display:none!important}
+button{font:700 17px Rubik,system-ui,sans-serif;min-height:48px;border:0;border-radius:12px;padding:10px 18px;cursor:pointer;background:var(--deep);color:var(--foam)}
+button.go{background:var(--hot);color:#2a0800;box-shadow:0 4px 0 #a92e14}
+button.go:active{transform:translateY(3px);box-shadow:0 1px 0 #a92e14}
+button:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+label,legend{font-weight:500}
+input[type=text],textarea{width:100%;font:16px Rubik,system-ui,sans-serif;padding:12px;border:0;border-radius:10px;background:var(--foam);color:var(--ink)}
+textarea{resize:none;font-size:14px;overflow-wrap:anywhere}
+.row{display:flex;gap:10px}.row>*{flex:1}
+.stack{display:grid;gap:10px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+#hero{display:block;width:100%;height:clamp(200px,36vh,310px);background:var(--sun)}
+.bob{animation:bob 5s ease-in-out infinite alternate}@keyframes bob{to{transform:translateY(7px)}}
+fieldset{border:0;padding:0;margin:0}
+.pick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:6px}
+.pick label{background:var(--deep);border-radius:12px;padding:10px 6px;text-align:center;cursor:pointer;line-height:1.25}
+.pick b{display:block;font:400 26px "Lilita One",sans-serif}.pick span{font-size:14px}
+.pick input{position:absolute;opacity:0}
+.pick label:has(:checked){background:var(--foam);color:var(--ink)}
+.pick label:has(:focus-visible){outline:3px solid var(--sun)}
+</style>
+<svg id="hero" viewBox="0 0 520 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+ <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff8f5a"/><stop offset="1" stop-color="#ffd98a"/></linearGradient></defs>
+ <rect x="-600" width="1800" height="300" fill="url(#sky)"/>
+ <circle cx="385" cy="135" r="62" fill="#fff1c4"/>
+ <path d="M-600 190Q-200 160 40 182T330 176T700 186T1200 180V300H-600Z" fill="#5fb7ad"/>
+ <g fill="#2f8f93"><path d="M352 178h92l-10 14h-74z"/><path d="M380 178v-14h30v14zM392 164v-16h6v16z"/></g>
+ <path d="M-600 200Q-450 188-300 200T0 200T300 200T600 200T900 200T1200 200V300H-600Z" fill="#2f8f93"/>
+ <g class="bob">
+  <path d="M40 196H352L322 252H76Q50 236 40 196Z" fill="#06323d"/><path d="M52 226H337L322 252H76Q60 243 52 226Z" fill="#c9401f"/>
+  <path d="M112 196V166H262V196Z" fill="#eafaf4"/><path d="M112 184H262V196H112Z" fill="#b5d8d0"/>
+  <path d="M144 166V138H222V166Z" fill="#eafaf4"/><path d="M200 138h22v28h-22z" fill="#b5d8d0"/>
+  <g fill="#06323d"><path d="M152 146h40v9h-40z"/><circle cx="130" cy="180" r="5"/><circle cx="154" cy="180" r="5"/><circle cx="178" cy="180" r="5"/><circle cx="202" cy="180" r="5"/><path d="M180 138V92h5v46z"/></g>
+  <path d="M185 94l36 11-36 11z" fill="#ff5a36"/>
+  <path d="M272 196v-16q0-9 9-9h20q9 0 9 9v16z" fill="#0b6a78"/><path d="M304 175l52-20 3 8-52 20z" fill="#064653"/>
+  <path d="M66 196v-14q0-8 8-8h16q8 0 8 8v14z" fill="#0b6a78"/><path d="M72 178l-42-16-3 7 42 17z" fill="#064653"/>
+ </g>
+ <path d="M365 156l14-14 4 14 18-6-10 14 14 8-20 1-6 14-5-14-15 2 9-10z" fill="#ff5a36"/>
+ <path d="M-600 246q20-14 40 0t40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0V300H-600Z" fill="#0b6a78"/>
+</svg>
+<main>
+<section id="start" class="stack" style="gap:18px">
+ <div><h1>Broadside</h1><p>A live sea battle for two. Send one link, then play phone to phone.</p></div>
+ <div class="stack" style="gap:6px"><label for="nm">Your first name</label><input type="text" id="nm" maxlength="12" autocomplete="off"></div>
+ <fieldset id="pace"><legend>Shots per turn</legend><div class="pick">
+  <label><input type="radio" name="k" id="k5" value="5" checked><b>5</b><span>Quick</span></label>
+  <label><input type="radio" name="k" id="k3" value="3"><b>3</b><span>Medium</span></label>
+  <label><input type="radio" name="k" id="k1" value="1"><b>1</b><span>Classic</span></label></div></fieldset>
+ <button class="go" id="begin">Hide my ships</button>
+</section>
+<section id="gate" class="stack" style="gap:16px" hidden><h2 id="gt"></h2><p id="gp"></p>
+ <div class="stack" id="gn" style="gap:6px"><label for="nm2">Your first name</label><input type="text" id="nm2" maxlength="12" autocomplete="off"></div>
+ <button class="go" id="gy"></button><button id="gx"></button></section>
+<style>
+.board{position:relative;aspect-ratio:1;width:100%;display:grid;grid-template:repeat(8,1fr)/repeat(8,1fr);background:var(--deep);border:6px solid var(--ink);border-radius:16px;overflow:hidden;box-shadow:0 5px 0 #03252d}
+.c{min-height:0;padding:0;border-radius:0;background:none;border:solid #ffffff1f;border-width:0 1px 1px 0;position:relative;z-index:2}
+.board :focus-visible{outline-offset:-3px;z-index:4}
+button.c:not([aria-disabled]):hover{background:#ffffff1a}
+.c svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.c.new{background:#ffd16640}
+.c.new svg{animation:pop .4s backwards;animation-delay:calc(var(--i)*.16s)}@keyframes pop{from{transform:scale(0)}}
+.s{position:absolute;padding:0;min-height:0;background:none;z-index:1;border-radius:20px}
+.s svg{display:block;width:100%;height:100%}.s.dead{opacity:.45}
+.edit .s{z-index:3;touch-action:none;cursor:grab}.edit .c{pointer-events:none}
+.no{animation:no .25s}@keyframes no{30%{transform:translateX(-5px)}70%{transform:translateX(5px)}}
+.left{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center}.left svg{height:20px;display:block}.left .x{opacity:.3}
+#news{font-size:18px}
+.card{background:var(--foam);color:var(--ink);border-radius:16px;padding:16px}
+.card textarea{background:#cfeae2}
+#mine .board{max-width:340px}
+details summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:500;text-decoration:underline}
+#net{font-size:14px;opacity:.85}
+#err{color:var(--sun);font-weight:500}
+</style>
+<section id="place" class="stack" style="gap:14px" hidden><h2>Hide your ships</h2><p>Drag a ship to move it. Tap it to turn it.</p>
+ <div class="board edit" id="bp"></div>
+ <div class="row"><button id="mix">Shuffle</button><button class="go" id="done"></button></div></section>
+<section id="play" class="stack" style="gap:16px" hidden>
+ <div class="stack" style="gap:6px" aria-live="polite"><h2 id="head"></h2><p id="news"></p></div>
+ <div id="send" class="card stack"><b>Send this link once</b><textarea id="msg" rows="2" readonly aria-label="Invite link"></textarea><button class="go" id="copy">Send invite</button></div>
+ <button class="go" id="again">Play again</button>
+ <div class="stack"><h2 id="et" style="font-size:22px"></h2><div class="board" id="be"></div><div class="left" id="left"></div></div>
+ <button class="go" id="fire"></button>
+ <div class="stack" id="mine"><h2 style="font-size:22px">Your ships</h2><div class="board" id="bm"></div></div>
+ <button id="quit">Start a new game</button>
+</section>
+<p id="err" role="alert"></p><p id="net" role="status"></p>
+</main>
+<script src="mqtt.min.js"></script>
+<script>
+{
+const N=8, LEN=[5,4,3,3,2], NAME=['Carrier','Battlewagon','Cruiser','Submarine','Tug'], KS=[1,3,5];
+const $=i=>document.getElementById(i), show=(...a)=>{for(const i of['hero','start','gate','place','play'])$(i).toggleAttribute('hidden',!a.includes(i));$('err').textContent='';scrollTo(0,0)};
+const store={get(k){try{return JSON.parse(localStorage.getItem('broadside:'+k))}catch{return null}},set(k,v){try{localStorage.setItem('broadside:'+k,JSON.stringify(v))}catch{}}};
+const clean=s=>s.normalize('NFD').replace(/[^A-Za-z0-9]/g,'').slice(0,12);
+
+/* ---- rules: a ship is {p:cell, v:vertical} ---- */
+const cells=(s,i)=>Array.from({length:LEN[i]},(_,j)=>s.p+j*(s.v?N:1));
+const fits=(s,i,fl)=>{const x=s.p%N,y=s.p/N|0;if(s.p<0||(s.v?y:x)+LEN[i]>N)return false;const c=cells(s,i);return !fl.some((o,j)=>j!==i&&o&&cells(o,j).some(q=>c.includes(q)))};
+const shuffle=()=>{for(;;){const f=[];let ok=true;for(let i=0;i<5&&ok;i++){let t=0,s;do s={p:Math.random()*64|0,v:Math.random()<.5?1:0};while(!fits(s,i,f)&&++t<200);ok=t<200;f.push(s)}if(ok)return f}};
+const mover=n=>n%2?0:1;
+const sunk=(fl,i,h)=>cells(fl[i],i).every(c=>h.includes(c));
+const lost=(S,w)=>S.n>0&&S.f[w].every((_,i)=>sunk(S.f[w],i,S.h[1-w]));
+const over=S=>lost(S,0)||lost(S,1);
+
+/* ---- a whole game packed into a short link ---- */
+const rng=a=>()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return(t^t>>>14)>>>0};
+const mask=(b,g)=>{const r=rng(g);return[...b].map(c=>+c^(r()&1)).join('')};
+const sum=b=>{let h=7;for(const c of b)h=(h*33+ +c+1)%65521;return h};
+const bin=(v,w)=>v.toString(2).padStart(w,'0');
+function enc(S){
+ let b=bin(KS.indexOf(S.k),2)+bin(S.n,7);
+ for(const w of[0,1])for(let i=0;i<5;i++){const s=S.f[w]?.[i]||{p:0,v:0};b+=bin(s.p*2+s.v,7)}
+ for(const w of[0,1])for(let c=0;c<64;c++)b+=S.h[w].includes(c)?1:0;
+ b+=bin(S.l.length,3);for(let i=0;i<5;i++)b+=bin(S.l[i]||0,6);
+ return'turn-'+BigInt('0b1'+bin(S.g,24)+mask(b,S.g)+bin(sum(b),16)).toString(36)+'-'+S.who.filter(Boolean).join('-');
+}
+function dec(t){
+ const m=/turn-([0-9a-z]{50,60})-([a-z0-9]{1,12})(?:-([a-z0-9]{1,12}))?/i.exec(t||'');if(!m)return null;
+ let v=0n;for(const c of m[1].toLowerCase())v=v*36n+BigInt(parseInt(c,36));
+ const a=v.toString(2);if(a.length!==281)return null;
+ const g=parseInt(a.slice(1,25),2),b=mask(a.slice(25,265),g);if(sum(b)!==parseInt(a.slice(265),2))return null;
+ let i=0;const take=w=>parseInt(b.slice(i,i+=w),2);
+ const S={g,k:KS[take(2)],n:take(7),f:[[],[]],h:[[],[]],l:[],who:[m[2],m[3]||'']};
+ for(const w of[0,1])for(let j=0;j<5;j++){const x=take(7);S.f[w].push({p:x>>1,v:x&1})}
+ for(const w of[0,1])for(let c=0;c<64;c++)if(take(1))S.h[w].push(c);
+ const q=take(3);for(let j=0;j<5;j++){const c=take(6);if(j<q)S.l.push(c)}
+ if(!S.n)S.f[1]=null;return S;
+}
+
+/* ---- drawing ---- */
+function ship(i,v){
+ const L=LEN[i]*40,d='stroke="#04303a" stroke-width="2"';let g;
+ const gun=x=>`<path d="M${x} 17h20v6h-20z" fill="#04303a"/><circle cx="${x}" cy="20" r="7" fill="#7fb5ad" ${d}/>`;
+ const hull=(c,s)=>`<path d="M5 20Q5 7 18 7H${L-36}Q${L-14} 8 ${L-3} 20Q${L-14} 32 ${L-36} 33H18Q5 33 5 20Z" fill="${c}" ${d}/><path d="M7 21H${L-6}Q${L-16} 31 ${L-36} 32H18Q8 32 7 21Z" fill="${s}"/>`;
+ if(i===0)g=hull('#eafaf4','#b5d8d0')+`<path d="M18 20H${L-34}" stroke="#ff5a36" stroke-width="3" stroke-dasharray="12 8"/><path d="M78 8h40v8H78z" fill="#0b6a78" ${d}/>`;
+ if(i===1)g=hull('#eafaf4','#b5d8d0')+gun(28)+gun(110)+`<path d="M62 13h30v14H62z" fill="#ff5a36" ${d}/>`;
+ if(i===2)g=hull('#ffd166','#dca63c')+gun(78)+`<path d="M28 13h28v14H28z" fill="#eafaf4" ${d}/>`;
+ if(i===3)g=`<path d="M6 11v18M6 20h10" stroke="#04303a" stroke-width="5"/><rect x="12" y="10" width="${L-18}" height="20" rx="10" fill="#8fc7c0" ${d}/><path d="M16 21h${L-26}q-2 8-10 8H22q-6 0-6-8z" fill="#5f9f99"/><rect x="50" y="14" width="26" height="12" rx="6" fill="#ff5a36" ${d}/>`;
+ if(i===4)g=hull('#ff5a36','#c9401f')+`<path d="M18 13h20v14H18z" fill="#eafaf4" ${d}/><circle cx="28" cy="20" r="4" fill="#04303a"/>`;
+ return`<svg viewBox="0 0 ${v?40:L} ${v?L:40}" aria-hidden="true">${v?`<g transform="translate(40 0) rotate(90)">${g}</g>`:g}</svg>`;
+}
+const HIT='<svg viewBox="0 0 40 40"><path d="M20 3l4 9 9-5-4 10 9 4-10 4 3 10-9-5-4 8-3-9-10 4 5-9-8-5 9-3-3-10 9 5z" fill="#ff5a36" stroke="#2a0800" stroke-width="2"/><circle cx="20" cy="20" r="5" fill="#ffd166"/></svg>',
+ MISS='<svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="11" fill="none" stroke="#eafaf4" stroke-width="2" opacity=".6"/><circle cx="20" cy="20" r="5" fill="#eafaf4"/></svg>',
+ AIM='<svg viewBox="0 0 40 40" fill="none" stroke="#ffd166" stroke-width="4"><circle cx="20" cy="20" r="11"/><path d="M20 3v10M20 27v10M3 20h10M27 20h10"/></svg>';
+const box=(s,i)=>{const u=100/N;return`left:${s.p%N*u}%;top:${(s.p/N|0)*u}%;width:${(s.v?1:LEN[i])*u}%;height:${(s.v?LEN[i]:1)*u}%`};
+const at=c=>'ABCDEFGH'[c%N]+((c/N|0)+1);
+function draw(el,{fl,hits,fresh=[],seen,aim,live}){
+ const all=fl.flatMap((s,i)=>cells(s,i));
+ el.innerHTML=Array.from({length:64},(_,c)=>{const h=hits.includes(c),a=aim?.includes(c),j=fresh.indexOf(c),what=h?(all.includes(c)?'hit':'miss'):a?'targeted':'open water';
+  const at2=`class="c${j>=0?' new':''}" style="--i:${Math.max(j,0)}" data-c="${c}" aria-label="${at(c)}, ${el.id==='bm'&&!h&&all.includes(c)?'ship':what}"`,inn=h?(all.includes(c)?HIT:MISS):a?AIM:'';
+  return live?`<button ${at2} ${h?'aria-disabled="true"':`aria-pressed="${!!a}"`}>${inn}</button>`:`<div role="img" ${at2}>${inn}</div>`}).join('')
+  +fl.map((s,i)=>seen(i)?`<div class="s${sunk(fl,i,hits)?' dead':''}" style="${box(s,i)}">${ship(i,s.v)}</div>`:'').join('');
+}
+
+/* ---- screens ---- */
+let S=null,me=0,fleet=shuffle(),aim=[],setup=null,held=null,room=null,socks=[],lookT;
+/* S.r counts rematches in a room. The newest state always wins, whichever phone or server it came from. */
+const pack=S=>S.r+'~'+enc(S);
+const unpack=t=>{const m=/^(\d{1,4})~(turn-[A-Za-z0-9-]+)$/.exec(t||''),T=m&&dec(m[2]);if(T)T.r=+m[1];return T};
+const newer=(T,O)=>T.r!==O.r?T.r>O.r:T.g!==O.g?T.g<O.g:T.n!==O.n?T.n>O.n:!!T.who[1]&&!O.who[1];
+const keep=()=>{store.set(room,{me,m:pack(S)});store.set('last',room)};
+const save=()=>{keep();socks.forEach(c=>say(c))};
+/* Two public message relays run side by side, so the game survives one being down. Each holds the latest state. */
+const RELAYS=window.RELAYS||['wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt'];
+const topic=()=>'broadside-sea/'+room;
+const say=c=>{if(S&&room&&c.ready)c.publish(topic(),pack(S),{qos:1,retain:true})};
+function netline(){const on=socks.some(c=>c.ready);$('net').textContent=!room?'':on?'Connected':'Connecting…'}
+function connect(){
+ socks.forEach(c=>c.end(true));
+ socks=RELAYS.map(u=>{const c=mqtt.connect(u,{keepalive:20,reconnectPeriod:2000,connectTimeout:8000,clean:true,clientId:'bs'+Math.random().toString(36).slice(2,12)});let got=false;
+  c.on('connect',()=>{got=false;c.subscribe(topic(),{qos:1},e=>{if(e)return;c.ready=true;netline();setTimeout(()=>{if(!got&&c.ready)say(c)},2500)})});
+  c.on('message',(t,m)=>{if(t!==topic())return;got=true;const T=unpack(m.toString());if(!T)return;
+   if(S&&!newer(T,S)){if(newer(S,T))say(c);return}
+   arrive(T)});
+  c.on('close',()=>{c.ready=false;netline()});c.on('error',()=>{});return c});
+ netline();
+}
+function enter(id){room=id;history.replaceState(null,'','#join-'+id);connect()}
+let hid=0;document.addEventListener('visibilitychange',()=>{if(document.hidden)hid=Date.now();else if(room&&Date.now()-hid>4000)connect()});
+function arrive(T){
+ clearTimeout(lookT);
+ if(S){const same=S.g===T.g;if(!same)me=1;const quiet=same&&T.n===S.n;if(same&&T.n===0&&me===1)return;S=T;setup=null;aim=[];if(!same)fleet=shuffle();keep();if(!quiet&&mover(S.n)===me)navigator.vibrate?.(120);play()}
+ else if(!held||newer(T,held))ask(T)}
+const list=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' and '+a.at(-1);
+function begin(name,k){setup={name,k};fleet=shuffle();placing()}
+function placing(){show('place');$('done').textContent=setup?(room?'Ready':'Get invite link'):'Ready to fire';drawFleet()}
+function drawFleet(f){
+ $('bp').innerHTML='<div class="c"></div>'.repeat(64)+fleet.map((s,i)=>`<button class="s" data-i="${i}" style="${box(s,i)}" aria-label="${NAME[i]}, ${LEN[i]} squares, at ${at(s.p)}, ${s.v?'vertical':'horizontal'}. Arrow keys move, Enter turns.">${ship(i,s.v)}</button>`).join('');
+ if(f!=null)$('bp').querySelector(`[data-i="${f}"]`).focus({preventScroll:true});
+}
+function turn(i){
+ const s=fleet[i],v=1-s.v,x=s.p%N,y=s.p/N|0,opts=[];
+ for(let p=0;p<64;p++){const t={p,v};if(fits(t,i,fleet))opts.push([Math.abs(p%N-x)+Math.abs((p/N|0)-y),t])}
+ opts.sort((a,b)=>a[0]-b[0]);
+ if(opts[0]){fleet[i]=opts[0][1];drawFleet(i)}else $('bp').querySelector(`[data-i="${i}"]`).classList.add('no');
+}
+function move(i,x,y){const s=fleet[i];x=Math.max(0,Math.min(N-(s.v?1:LEN[i]),x));y=Math.max(0,Math.min(N-(s.v?LEN[i]:1),y));const t={p:y*N+x,v:s.v};if(t.p!==s.p&&fits(t,i,fleet)){fleet[i]=t;return true}}
+{let d=null;const b=$('bp'),pos=e=>{const r=b.getBoundingClientRect(),q=(r.width-12)/N;return[(e.clientX-r.left-6)/q,(e.clientY-r.top-6)/q]};
+ b.addEventListener('pointerdown',e=>{const t=e.target.closest('.s');if(!t)return;const i=+t.dataset.i,[x,y]=pos(e);d={i,ox:x-fleet[i].p%N,oy:y-(fleet[i].p/N|0),x,y,go:false};b.setPointerCapture(e.pointerId)});
+ b.addEventListener('pointermove',e=>{if(!d)return;const[x,y]=pos(e);if(Math.hypot(x-d.x,y-d.y)>.35)d.go=true;if(d.go&&move(d.i,Math.round(x-d.ox),Math.round(y-d.oy))){const s=fleet[d.i];b.querySelector(`[data-i="${d.i}"]`).style.cssText=box(s,d.i)}});
+ b.addEventListener('pointerup',()=>{if(d&&!d.go)turn(d.i);d=null});b.addEventListener('pointercancel',()=>d=null);
+ b.addEventListener('keydown',e=>{const t=e.target.closest('.s');if(!t)return;const i=+t.dataset.i,s=fleet[i],k={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];
+  if(k){e.preventDefault();if(move(i,s.p%N+k[0],(s.p/N|0)+k[1]))drawFleet(i)}else if(e.key==='Enter'||e.key===' '){e.preventDefault();turn(i)}})}
+
+function play(){
+ document.title=!over(S)&&mover(S.n)===me?'Your turn! Broadside':'Broadside sea battle';
+ if(!S.n&&me===1&&!S.f[1])return placing();
+ const foe=1-me,fn=S.who[foe]||'your opponent',Fn=S.who[foe]||'Your opponent',end=over(S),mine=!end&&mover(S.n)===me,shooter=S.n?1-mover(S.n):-1,foeF=S.f[foe]||[];
+ show('play');
+ let news='';
+ if(shooter>=0){const tgt=S.f[1-shooter],h=S.l.filter(c=>tgt.some((s,i)=>cells(s,i).includes(c))).length,before=S.h[shooter].filter(c=>!S.l.includes(c)),dn=LEN.map((_,i)=>i).filter(i=>sunk(tgt,i,S.h[shooter])&&!sunk(tgt,i,before)).map(i=>NAME[i].toLowerCase());
+  news=`${shooter===me?'You':Fn} fired ${S.l.length} and ${h?`hit ${h}`:'missed'}.`+(dn.length?` ${shooter===me?`You sank ${S.who[foe]?fn+"'s":'their'}`:'You lost your'} ${list(dn)}!`:'')}
+ $('head').textContent=end?(lost(S,foe)?'You win!':`${Fn} wins`):mine?'Your turn':S.n||S.who[1]?`Waiting for ${fn}`:'Invite your opponent';
+ $('news').textContent=mine?(news+` Pick ${need()} square${need()>1?'s':''} to fire at.`).trim():news?(end?news:news+' Their shots will show up here.'):S.who[1]?`${fn} is hiding ships and fires first.`:'Keep this page open. The game starts when they join.';
+ $('send').hidden=!!S.who[1];$('msg').value=location.href.split('#')[0]+'#join-'+room;$('copy').textContent=navigator.share?'Send invite':'Copy link';
+ $('again').hidden=!end;$('quit').hidden=end;$('quit').textContent='Start a new game';
+ $('et').textContent=S.who[foe]?`${fn}'s waters`:'Enemy waters';
+ $('et').parentNode.hidden=!S.f[foe];
+ if(S.f[foe]){sea();$('left').innerHTML='<span>Still afloat:</span>'+foeF.map((s,i)=>{const x=sunk(foeF,i,S.h[me]);return`<span class="${x?'x':''}" role="img" aria-label="${NAME[i]} ${x?'sunk':'afloat'}">${ship(i,0)}</span>`}).join('')}
+ $('fire').hidden=!mine;fireLabel();
+ draw($('bm'),{fl:S.f[me],hits:S.h[foe],fresh:shooter===foe?S.l:[],seen:()=>true});
+}
+const need=()=>Math.min(S.k,64-S.h[me].length);
+const fireLabel=()=>{const r=need()-aim.length;$('fire').disabled=r>0;$('fire').textContent=r?`Pick ${r} more`:'Fire!'};
+function sea(){const foe=1-me,end=over(S);draw($('be'),{fl:S.f[foe],hits:S.h[me],fresh:S.n&&1-mover(S.n)===me?S.l:[],seen:i=>end||sunk(S.f[foe],i,S.h[me]),aim,live:!end&&mover(S.n)===me})}
+$('be').addEventListener('click',e=>{const t=e.target.closest('button');if(!t||t.hasAttribute('aria-disabled'))return;const c=+t.dataset.c;
+ if(aim.includes(c))aim=aim.filter(x=>x!==c);else{if(aim.length>=need())aim.shift();aim.push(c)}sea();$('be').querySelector(`[data-c="${c}"]`).focus({preventScroll:true});fireLabel()});
+$('fire').onclick=()=>{if(aim.length!==need())return;S.h[me].push(...aim);S.l=aim;aim=[];S.n++;save();play()};
+$('mix').onclick=()=>{fleet=shuffle();drawFleet()};
+$('done').onclick=()=>{
+ if(setup){const old=S;S={r:old?old.r+1:0,g:Math.random()*2**24|0,k:setup.k,n:0,f:[fleet,null],h:[[],[]],l:[],who:[setup.name,old?old.who[1-me]:'']};me=0;setup=null;if(!room)enter([...crypto.getRandomValues(new Uint8Array(16))].map(x=>(x%36).toString(36)).join(''));save()}
+ else S.f[1]=fleet;
+ aim=[];play()};
+$('begin').onclick=()=>{const n=clean($('nm').value);if(!n){$('err').textContent='Type your first name so your opponent knows who fired.';$('nm').focus();return}store.set('name',n);begin(n,+document.querySelector('[name=k]:checked').value)};
+$('copy').onclick=async()=>{const url=$('msg').value;if(navigator.share){try{await navigator.share({title:'Broadside',text:`${S.who[me]} challenged you to a sea battle!`,url})}catch{}return}try{await navigator.clipboard.writeText(url);$('copy').textContent='Copied'}catch{$('msg').select()}};
+$('again').onclick=()=>begin(S.who[me],S.k);
+$('quit').onclick=()=>{if($('quit').textContent.startsWith('Start')){$('quit').textContent='Tap again to leave this game';return}home()};
+function home(){S=held=setup=room=null;aim=[];socks.forEach(c=>c.end(true));socks=[];netline();store.set('last',null);history.replaceState(null,'',location.pathname+location.search);document.title='Broadside sea battle';show('hero','start');$('nm').value=store.get('name')||''}
+
+/* Someone opened an invite and this phone has no seat in the game yet. */
+function ask(T){
+ held=T;const open=!T.who[1];show('gate','hero');
+ $('gt').textContent=open?`${T.who[0]} challenged you to a sea battle`:'Who are you?';
+ $('gp').textContent=open?`Hide your five ships, then fire ${T.k} shot${T.k>1?'s':''} a turn. First to sink the whole fleet wins.`:'This game already has two players.';
+ $('gn').hidden=!open;if(open){const n=store.get('name')||'';$('nm2').value=n===T.who[0]?'':n}
+ $('gy').hidden=false;$('gy').textContent=open?'Accept the challenge':`I'm ${T.who[1]}`;$('gx').hidden=false;$('gx').textContent=`I'm ${T.who[0]}`}
+$('gy').onclick=()=>{if(!held.who[1]){const n=clean($('nm2').value);if(!n){$('nm2').focus();$('nm2').placeholder='Type your name first';return}held.who[1]=n;store.set('name',n)}S=held;held=null;me=1;fleet=shuffle();save();play()};
+$('gx').onclick=()=>{S=held;held=null;me=0;save();play()};
+function join(id){
+ S=held=setup=null;aim=[];const r=store.get(id),o=r&&unpack(r.m);
+ if(o){S=o;me=r.me;keep();enter(id);play();return}
+ enter(id);show('gate','hero');$('gt').textContent='Finding your game';$('gp').textContent='This takes a few seconds.';for(const i of['gn','gy','gx'])$(i).hidden=true;
+ clearTimeout(lookT);lookT=setTimeout(()=>{$('gt').textContent='Still looking';$('gp').textContent='Check your connection, and ask the person who invited you to open their game. This page keeps trying.'},12000)}
+const go=()=>{const m=/^#join-([a-z0-9]{16})$/.exec(location.hash);if(m&&m[1]!==room){join(m[1]);return true}};
+addEventListener('hashchange',go);
+if(!go()){const l=store.get('last'),r=l&&store.get(l);if(r&&unpack(r.m))join(l);else home()}
+}
+</script>
+</body>
+</html>
